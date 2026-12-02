@@ -10,10 +10,10 @@
 
 ## 여행별 현황
 
-| 여행 | 시기 | 상태 | 인원·기간 |
-|---|---|---|---|
-| [2026 겨울 오사카](countries/japan/trips/2026-winter-osaka/README.md) | 2026 겨울 | 계획 중 | 2인, 3박 4일 |
-| [2026 겨울 후쿠오카](countries/japan/trips/2026-winter-fukuoka/README.md) | 2026 겨울 | 계획 중 | 2인, 3박 4일 |
+| 여행 | 시기 | 상태 | 인원·기간 | 1인 예상 경비 (항공·숙박 제외) |
+|---|---|---|---|---|
+| [2026 겨울 오사카](countries/japan/trips/2026-winter-osaka/README.md) | 2026 겨울 | 계획 중 | 2인, 3박 4일 | 약 4~5.5만 엔 (USJ 익스프레스 포함 시 5.5~7만) |
+| [2026 겨울 후쿠오카](countries/japan/trips/2026-winter-fukuoka/README.md) | 2026 겨울 | 계획 중 | 2인, 3박 4일 | 약 3~4.5만 엔 (료칸 1박 시 +2~4만) |
 
 ## 폴더 구조
 
@@ -31,6 +31,8 @@ countries/
     trips/<연도>-<계절>-<도시>/
       README.md          실제 여행: 항공, 숙소, 일정, 예산
       *.pdf              인쇄용 자료
+docs/
+  index.html             (자동 생성) GitHub Pages로 공개되는 웹 페이지
 site/
   build.py               문서·지도·웹 페이지 생성
   template.html          웹 페이지 틀
@@ -42,8 +44,8 @@ templates/               새 나라·도시·여행을 만들 때 복사할 빈 
 
 휴대폰용 여행 지도: 장소 목록, 도식 지도, 동선, 준비물. 장소마다 구글맵 열기·길찾기 버튼이 있습니다.
 
-- 공개 링크: https://claude.ai/artifact/9R9fbZLgfca2YVMgHfxEj1 (비공개 기본값, 공유는 페이지의 공유 메뉴에서)
-- 원본: [site/index.html](site/index.html)
+- GitHub Pages (누구나 열람): https://hwet-j.github.io/my_travel_info/ — `docs/index.html`
+- claude.ai 아티팩트 (본인 전용): https://claude.ai/artifact/9R9fbZLgfca2YVMgHfxEj1 — `site/index.html`
 
 ## 데이터를 고친 뒤
 

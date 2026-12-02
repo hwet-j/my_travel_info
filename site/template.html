@@ -219,6 +219,7 @@ function prepView(){
   const c=city(),co=c.countryRef;
   let h=`<div class="prep"><h2>${c.name} 기본 정보</h2>${rows(c.info||[])}`;
   for(const [s,r] of Object.entries(c.seasons||{}))h+=`<h2>${c.name} ${DATA.seasons[s]}</h2>${rows(r)}`;
+  if(c.budget)h+=`<h2>${c.budget.title}</h2>${rows(c.budget.rows)}`;
   h+=`<h2>${co.name} 공통</h2>${rows(co.info||[])}`;
   for(const [s,r] of Object.entries(co.seasons||{}))h+=`<h2>${co.name} ${DATA.seasons[s]}</h2>${rows(r)}`;
   if(co.booking&&co.booking.length)h+=`<h2>예약 순서</h2><ol>${co.booking.map(b=>`<li>${b}</li>`).join("")}</ol>`;
