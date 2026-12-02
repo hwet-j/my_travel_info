@@ -6,7 +6,8 @@
 출력 (자동 생성, 직접 고치지 않음)
   countries/<나라>/cities/<도시>/README.md 도시 문서
   countries/<나라>/cities/<도시>/<도시>.kml 구글 '내 지도' 가져오기용
-  site/index.html                         휴대폰용 웹 페이지
+  site/index.html                         휴대폰용 웹 페이지 (claude.ai 아티팩트용)
+  docs/index.html                         같은 페이지 (GitHub Pages용)
 
 실행: python3 site/build.py
 """
@@ -75,6 +76,8 @@ def city_readme(country, city):
         sp = [p for p in city["places"] if p.get("season") == s]
         if sp:
             L += ["", f"{SEASONS[s]} 한정: " + ", ".join(f"{p['id']} {p['name']} ({p.get('period', '')})" for p in sp)]
+    if city.get("budget"):
+        L += ["", f"## {city['budget']['title']}", "", "| 항목 | 금액 |", "|---|---|"] + [f"| {cell(k)} | {cell(v)} |" for k, v in city["budget"]["rows"]]
     for cat, cname in CATS.items():
         ps = [p for p in city["places"] if p["cat"] == cat]
         if not ps: continue
@@ -126,7 +129,13 @@ def main():
             (city["dir"] / "README.md").write_text(city_readme(c, city))
             (city["dir"] / f"{city['id']}.kml").write_text(kml(city))
     tpl = (ROOT / "site/template.html").read_text()
-    (ROOT / "site/index.html").write_text(tpl.replace("/*DATA*/", json.dumps(site_data(countries), ensure_ascii=False)))
+    page = tpl.replace("/*DATA*/", json.dumps(site_data(countries), ensure_ascii=False))
+    (ROOT / "site/index.html").write_text(page)
+    # GitHub Pages용: <html>/<head> 뼈대를 붙여 docs/index.html 로 저장
+    docs = ROOT / "docs"; docs.mkdir(exist_ok=True)
+    head, body = page.split("<style>", 1)
+    (docs / "index.html").write_text('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + head + "<style>" + body.split("</style>", 1)[0] + "</style>\n</head>\n<body>\n" + body.split("</style>", 1)[1] + "</body>\n</html>\n")
+    (docs / ".nojekyll").write_text("")
     for c in countries:
         print(c["name"], {city["name"]: len(city["places"]) for city in c["cities"]})
 
