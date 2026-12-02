@@ -1,0 +1,135 @@
+"""여행 데이터로 문서·지도·웹 페이지를 만듭니다.
+
+입력 (직접 고치는 파일)
+  countries/<나라>/country.json          나라 공통 정보
+  countries/<나라>/cities/<도시>/city.json 도시 정보와 장소 목록 (단일 원본)
+출력 (자동 생성, 직접 고치지 않음)
+  countries/<나라>/cities/<도시>/README.md 도시 문서
+  countries/<나라>/cities/<도시>/<도시>.kml 구글 '내 지도' 가져오기용
+  site/index.html                         휴대폰용 웹 페이지
+
+실행: python3 site/build.py
+"""
+import html, json, pathlib, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+REPO_URL = "https://github.com/hwet-j/my_travel_info/blob/HEAD"  # HEAD = 저장소 기본 브랜치
+CATS = {"s": "관광", "f": "맛집", "h": "온천", "p": "쇼핑", "c": "치이카와", "d": "근교"}
+LEVELS = {"official": "공식", "tourism": "공식 관광 사이트", "media": "여행·맛집 매체", "none": "미확인"}
+SEASONS = {"spring": "봄", "summer": "여름", "autumn": "가을", "winter": "겨울"}
+REQUIRED = ["id", "cat", "name", "q", "area", "go", "stay", "pro", "con", "level"]
+KML_COLOR = {"s": "ffc55724", "f": "ff0b57d4", "h": "ff788a0b", "p": "ffc04274", "c": "ff6f33d4", "d": "ff75645a"}
+
+
+def load():
+    countries, errors = [], []
+    for cfile in sorted(ROOT.glob("countries/*/country.json")):
+        country = json.loads(cfile.read_text())
+        country["dir"] = cfile.parent
+        country["cities"] = []
+        for f in sorted(cfile.parent.glob("cities/*/city.json")):
+            city = json.loads(f.read_text())
+            city["dir"] = f.parent
+            ids = set()
+            for p in city["places"]:
+                miss = [k for k in REQUIRED if not p.get(k)]
+                if miss: errors.append(f"{city['id']} {p.get('id')}: 빠진 값 {miss}")
+                if p["id"] in ids: errors.append(f"{city['id']}: 코드 중복 {p['id']}")
+                if p["cat"] not in CATS: errors.append(f"{city['id']} {p['id']}: 모르는 분류 {p['cat']}")
+                if p.get("season") and p["season"] not in SEASONS: errors.append(f"{p['id']}: 모르는 계절 {p['season']}")
+                ids.add(p["id"])
+            for r in city.get("routes", []):
+                bad = [s for s in r["stops"] if s not in ids]
+                if bad: errors.append(f"{city['id']} 동선 '{r['name']}': 없는 코드 {bad}")
+            city["trips"] = [t for t in sorted(cfile.parent.glob("trips/*/README.md")) if f"cities/{city['id']}/" in t.read_text()]
+            country["cities"].append(city)
+        order = country.get("cityOrder", [])
+        country["cities"].sort(key=lambda c: order.index(c["id"]) if c["id"] in order else len(order))
+        countries.append(country)
+    if errors:
+        sys.exit("데이터 오류:\n" + "\n".join(errors))
+    return countries
+
+
+def cell(s):
+    return (s or "").replace("|", "\\|").replace("\n", " ")
+
+
+def city_readme(country, city):
+    rel = lambda p: "../../" + p.relative_to(country["dir"]).as_posix()
+    L = [f"# {city['name']} ({city.get('nameLocal', '')})", "",
+         "> 이 문서는 `city.json`에서 자동으로 만들어집니다. 내용을 바꾸려면 `city.json`을 고친 뒤 `python3 site/build.py`를 실행하세요.", "",
+         city.get("summary", ""), "",
+         f"- 나라 공통 정보: [{country['name']}](../../README.md)"]
+    for s in city.get("seasons", {}):
+        L.append(f"- 계절: [{country['name']} {SEASONS[s]}](../../seasons/{s}.md)")
+    for t in city["trips"]:
+        L.append(f"- 여행: [{t.parent.name}]({rel(t)})")
+    L += [f"- 구글 '내 지도' 가져오기용: [{city['id']}.kml]({city['id']}.kml)", "",
+          f"**기준점**: {city['base']['label']} ({city['base'].get('note', '')}). 이동 시간은 여기서부터입니다.", "",
+          "**확인 표시**: " + " / ".join(f"{v}" for v in LEVELS.values()) + ". 영업시간·요금은 확인한 날짜 기준이며 바뀔 수 있습니다. 좋은 점·아쉬운 점은 평판과 확인한 사실을 바탕으로 정리한 의견입니다.", "",
+          "## 기본 정보", "", "| 항목 | 내용 |", "|---|---|"]
+    L += [f"| {cell(k)} | {cell(v)} |" for k, v in city.get("info", [])]
+    for s, rows in city.get("seasons", {}).items():
+        L += ["", f"## {SEASONS[s]}", "", "| 항목 | 내용 |", "|---|---|"] + [f"| {cell(k)} | {cell(v)} |" for k, v in rows]
+        sp = [p for p in city["places"] if p.get("season") == s]
+        if sp:
+            L += ["", f"{SEASONS[s]} 한정: " + ", ".join(f"{p['id']} {p['name']} ({p.get('period', '')})" for p in sp)]
+    for cat, cname in CATS.items():
+        ps = [p for p in city["places"] if p["cat"] == cat]
+        if not ps: continue
+        L += ["", f"## {cname}", "", "| 코드 | 장소 | 위치 | 이동 | 머무는 시간 | 영업시간 · 휴무 · 요금 | 좋은 점 | 아쉬운 점 | 확인 |", "|---|---|---|---|---|---|---|---|---|"]
+        for p in ps:
+            biz = " · ".join(x for x in [p.get("hours"), ("휴무 " + p["closed"]) if p.get("closed") else "", p.get("price")] if x) or "-"
+            name = f"[{p['name']}](https://www.google.com/maps/search/?api=1&query={html.escape(p['q']).replace(' ', '+')})"
+            if p.get("note"): name += f"<br>{p['note']}"
+            chk = LEVELS[p["level"]] + (f" {p['checked']}" if p.get("checked") else "")
+            if p.get("src"): chk += "<br>" + ", ".join(f"[{a}]({b})" for a, b in p["src"])
+            L.append(f"| {p['id']} | {cell(name)} | {cell(p['area'])} | {cell(p['go'])} | {cell(p['stay'])} | {cell(biz)} | {cell(p['pro'])} | {cell(p['con'])} | {cell(chk)} |")
+    if city.get("routes"):
+        L += ["", "## 같이 묶기 좋은 동선", "", "| 묶음 | 순서 | 시간 |", "|---|---|---|"]
+        L += [f"| {r['name']} | {' → '.join(r['stops'])} | {r['time']} |" for r in city["routes"]]
+    return "\n".join(L) + "\n"
+
+
+def kml(city):
+    e = html.escape
+    styles = "".join(f'<Style id="{k}"><IconStyle><color>{v}</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>' for k, v in KML_COLOR.items())
+    folders = ""
+    for k, n in CATS.items():
+        ps = [p for p in city["places"] if p["cat"] == k and p.get("lat") is not None]
+        if not ps: continue
+        pm = ""
+        for p in ps:
+            desc = "\n".join(x for x in [f"{p['area']} · {p['go']} · 머무는 시간 {p['stay']}", p.get("note"), p.get("hours") and "영업 " + p["hours"], p.get("closed") and "휴무 " + p["closed"], p.get("price") and "요금 " + p["price"], "좋은 점: " + p["pro"], "아쉬운 점: " + p["con"], "구글맵 검색어: " + p["q"]] if x)
+            pm += f'<Placemark><name>{e(p["id"] + " " + p["name"])}</name><styleUrl>#{k}</styleUrl><description>{e(desc)}</description><Point><coordinates>{p["lng"]},{p["lat"]},0</coordinates></Point></Placemark>'
+        folders += f"<Folder><name>{n}</name>{pm}</Folder>"
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>{e(city["name"])}</name>{styles}{folders}</Document></kml>\n'
+
+
+def site_data(countries):
+    out = {"seasons": SEASONS, "levels": LEVELS, "countries": []}
+    for c in countries:
+        cities = []
+        for city in c["cities"]:
+            d = {k: v for k, v in city.items() if k not in ("dir", "trips")}
+            d["kml"] = f"{REPO_URL}/{(city['dir'] / (city['id'] + '.kml')).relative_to(ROOT).as_posix()}"
+            cities.append(d)
+        out["countries"].append({"id": c["id"], "name": c["name"], "info": c.get("info", []), "seasons": c.get("seasons", {}), "booking": c.get("booking", []), "cities": cities})
+    return out
+
+
+def main():
+    countries = load()
+    for c in countries:
+        for city in c["cities"]:
+            (city["dir"] / "README.md").write_text(city_readme(c, city))
+            (city["dir"] / f"{city['id']}.kml").write_text(kml(city))
+    tpl = (ROOT / "site/template.html").read_text()
+    (ROOT / "site/index.html").write_text(tpl.replace("/*DATA*/", json.dumps(site_data(countries), ensure_ascii=False)))
+    for c in countries:
+        print(c["name"], {city["name"]: len(city["places"]) for city in c["cities"]})
+
+
+if __name__ == "__main__":
+    main()

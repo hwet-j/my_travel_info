@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>후쿠오카 겨울 여행</name><Style id="s"><IconStyle><color>ffc55724</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="f"><IconStyle><color>ff0b57d4</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="h"><IconStyle><color>ff788a0b</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="p"><IconStyle><color>ffc04274</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="c"><IconStyle><color>ff6f33d4</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="d"><IconStyle><color>ff75645a</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Folder><name>관광</name><Placemark><name>K1 구시다 신사</name><styleUrl>#s</styleUrl><description>하카타 · 도보 약 15분 · 머무는 시간 30분
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>후쿠오카</name><Style id="s"><IconStyle><color>ffc55724</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="f"><IconStyle><color>ff0b57d4</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="h"><IconStyle><color>ff788a0b</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="p"><IconStyle><color>ffc04274</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="c"><IconStyle><color>ff6f33d4</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="d"><IconStyle><color>ff75645a</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Folder><name>관광</name><Placemark><name>K1 구시다 신사</name><styleUrl>#s</styleUrl><description>하카타 · 도보 약 15분 · 머무는 시간 30분
 하카타의 수호 신사
+영업 참배 4:00~22:00 (수여소 9:00~17:00)
+요금 무료
 좋은 점: 무료이고 야마카사 장식을 볼 수 있음
 아쉬운 점: 규모가 작아 금방 봄
 구글맵 검색어: 櫛田神社 博多</description><Point><coordinates>130.4103,33.593,0</coordinates></Point></Placemark><Placemark><name>K2 캐널시티 하카타</name><styleUrl>#s</styleUrl><description>하카타 · 도보 약 15분 · 머무는 시간 1.5~2시간
-쇼핑몰, 분수 쇼
+쇼핑몰, 무료 분수 쇼(정시마다). 공사 정보는 이번에 찾지 못함
+영업 숍 10:00~21:00, 레스토랑 11:00~23:00
 좋은 점: 분수 쇼와 다양한 매장, 비 와도 OK
 아쉬운 점: 일부 공사 여부 확인, 시설이 오래됨
 구글맵 검색어: キャナルシティ博多</description><Point><coordinates>130.411,33.5898,0</coordinates></Point></Placemark><Placemark><name>K3 하카타역 크리스마스 마켓</name><styleUrl>#s</styleUrl><description>하카타역 · 도보 0분 · 머무는 시간 1시간
@@ -13,6 +16,7 @@
 아쉬운 점: 12/25까지만 열고 주말 저녁엔 붐빔
 구글맵 검색어: 博多駅前広場</description><Point><coordinates>130.42,33.5897,0</coordinates></Point></Placemark><Placemark><name>K4 나카스 야타이</name><styleUrl>#s</styleUrl><description>나카스 · 전철 약 10분 / 도보 약 20분 · 머무는 시간 1~2시간
 포장마차, 현금 준비
+영업 가게별 (보통 저녁~심야)
 좋은 점: 후쿠오카에서만 할 수 있는 포장마차 경험
 아쉬운 점: 가격이 비싼 편이고 좁으며 비·강풍 땐 쉼
 구글맵 검색어: 中洲屋台</description><Point><coordinates>130.4042,33.5925,0</coordinates></Point></Placemark><Placemark><name>K5 텐진 지하상가·백화점</name><styleUrl>#s</styleUrl><description>텐진 · 전철 약 5분 · 머무는 시간 1~2시간
@@ -25,6 +29,7 @@
 아쉬운 점: 겨울 호숫가 바람이 차가움
 구글맵 검색어: 大濠公園</description><Point><coordinates>130.3765,33.586,0</coordinates></Point></Placemark><Placemark><name>K7 다자이후 텐만구</name><styleUrl>#s</styleUrl><description>다자이후 · 근교 약 40분 · 머무는 시간 2~3시간
 124년 만의 대수리를 마친 본전 공개, 우메가에모치
+영업 6:30~18:30 (12~3월), 1/1~3은 24시간
 좋은 점: 본전 공개와 참배길 먹거리
 아쉬운 점: 정월엔 매우 붐비고 이동이 40분
 구글맵 검색어: 太宰府天満宮</description><Point><coordinates>130.535,33.5215,0</coordinates></Point></Placemark><Placemark><name>K8 이토시마 (후타미가우라)</name><styleUrl>#s</styleUrl><description>이토시마 · 근교 차 약 40분~ · 머무는 시간 반나절~하루
@@ -32,51 +37,69 @@
 좋은 점: 바다 경치와 굴구이를 함께
 아쉬운 점: 렌터카가 거의 필요함
 구글맵 검색어: 二見ヶ浦 糸島</description><Point><coordinates>130.1965,33.6455,0</coordinates></Point></Placemark><Placemark><name>K13 팀랩 포레스트</name><styleUrl>#s</styleUrl><description>모모치 · 전철+도보 약 30분 · 머무는 시간 1~1.5시간
-BOSS E・ZO FUKUOKA 안, 실내
+BOSS E・ZO FUKUOKA 안, 실내. 도진마치역 도보 약 12분
+요금 2,400엔~ (재판매 사이트 기준)
 좋은 점: 실내라 날씨 상관없고 커플에게 인기
 아쉬운 점: 입장료가 있고 대기가 생길 수 있음
 구글맵 검색어: チームラボフォレスト 福岡</description><Point><coordinates>130.362,33.594,0</coordinates></Point></Placemark><Placemark><name>K14 후쿠오카 타워 · 모모치 해변</name><styleUrl>#s</styleUrl><description>모모치 · 전철·버스 약 30분 · 머무는 시간 1시간
 새로 추가
+영업 9:30~22:00 (발권 21:30까지)
+휴무 6월 마지막 주 월·화
+요금 대인 1,000엔
 좋은 점: 바다 쪽 일몰과 야경
 아쉬운 점: 대중교통이 애매해 버스를 타야 함
 구글맵 검색어: 福岡タワー</description><Point><coordinates>130.3515,33.5933,0</coordinates></Point></Placemark></Folder><Folder><name>맛집</name><Placemark><name>M1 신신라멘</name><styleUrl>#f</styleUrl><description>텐진 · 전철 약 10분 · 머무는 시간 30분 + 대기
 820엔 선
+영업 11:00~다음 날 3:00
+휴무 수요일·셋째 화요일 (매체별 차이)
 좋은 점: 얇은 면에 부드러운 돈코츠, 저렴
-아쉬운 점: 줄이 김
+아쉬운 점: 줄이 길고 휴무일이 매체마다 달라 확인 필요
 구글맵 검색어: ShinShin 天神本店</description><Point><coordinates>130.3962,33.5888,0</coordinates></Point></Placemark><Placemark><name>M2 하카타 잇소우</name><styleUrl>#f</styleUrl><description>하카타역 동쪽 · 도보 약 10분 · 머무는 시간 30분 + 대기
 진한 돈코츠
+영업 11:00~23:30, 일요일 ~21:00
+휴무 연말연시
 좋은 점: 거품 낀 진한 국물이 특징
 아쉬운 점: 냄새와 맛이 강해 호불호, 줄
 구글맵 검색어: 博多一幸舎 総本店</description><Point><coordinates>130.424,33.5905,0</coordinates></Point></Placemark><Placemark><name>M3 이치란 본점</name><styleUrl>#f</styleUrl><description>나카스 · 전철 약 10분 · 머무는 시간 30분
 늦은 시간 가능
 좋은 점: 늦게까지 열어 야식으로 편함
 아쉬운 점: 관광객이 많고 맛은 무난
-구글맵 검색어: 一蘭 本社総本店</description><Point><coordinates>130.406,33.5935,0</coordinates></Point></Placemark><Placemark><name>M4 모츠나베 이치타카 / 마에다야</name><styleUrl>#f</styleUrl><description>하카타·텐진 · 도보~전철 · 머무는 시간 1.5시간
-예약 추천
+구글맵 검색어: 一蘭 本社総本店</description><Point><coordinates>130.406,33.5935,0</coordinates></Point></Placemark><Placemark><name>M4 모츠나베 마에다야 (하카타점)</name><styleUrl>#f</styleUrl><description>하카타·텐진 · 도보~전철 · 머무는 시간 1.5시간
+예약 추천. 대명점 등 지점마다 시간이 다름
+영업 11:00~14:30, 17:00~24:00
+휴무 무휴
 좋은 점: 후쿠오카 겨울 대표 음식
 아쉬운 점: 예약 없이는 오래 기다림
-구글맵 검색어: もつ鍋 前田屋 博多</description><Point><coordinates>130.4195,33.5885,0</coordinates></Point></Placemark><Placemark><name>M5 오오야마 / 라쿠텐치</name><styleUrl>#f</styleUrl><description>하카타역·텐진 · 도보~전철 · 머무는 시간 1.5시간
+구글맵 검색어: 博多もつ鍋 前田屋 博多店</description><Point><coordinates>130.4195,33.5885,0</coordinates></Point></Placemark><Placemark><name>M5 오오야마 / 라쿠텐치</name><styleUrl>#f</styleUrl><description>하카타역·텐진 · 도보~전철 · 머무는 시간 1.5시간
 모츠나베 체인
 좋은 점: 지점이 많아 예약 없이도 비교적 쉬움
 아쉬운 점: 체인이라 개성은 덜함
-구글맵 검색어: もつ鍋 おおやま 博多</description><Point><coordinates>130.419,33.5895,0</coordinates></Point></Placemark><Placemark><name>M6 하나미도리 / 토리덴</name><styleUrl>#f</styleUrl><description>하카타·텐진 · 도보~전철 · 머무는 시간 1.5시간
+구글맵 검색어: もつ鍋 おおやま 博多</description><Point><coordinates>130.419,33.5895,0</coordinates></Point></Placemark><Placemark><name>M6 하나미도리 (하카타역앞점)</name><styleUrl>#f</styleUrl><description>하카타·텐진 · 도보~전철 · 머무는 시간 1.5시간
 미즈타키(닭 전골), 예약 추천
+영업 11:30~15:00, 17:00~24:00 (LO 22:30)
+휴무 연말연시
 좋은 점: 진한 닭 육수 전골
 아쉬운 점: 가격이 있고 예약이 필요
-구글맵 검색어: 博多華味鳥</description><Point><coordinates>130.418,33.59,0</coordinates></Point></Placemark><Placemark><name>M7 테츠나베</name><styleUrl>#f</styleUrl><description>나카스 · 전철 약 10분 · 머무는 시간 1시간
+구글맵 검색어: 博多華味鳥 博多駅前店</description><Point><coordinates>130.418,33.59,0</coordinates></Point></Placemark><Placemark><name>M7 테츠나베</name><styleUrl>#f</styleUrl><description>나카스 · 전철 약 10분 · 머무는 시간 1시간
 한입 교자
 좋은 점: 철판 교자와 맥주 조합
 아쉬운 점: 좁고 대기가 있음
 구글맵 검색어: 鉄なべ 中洲本店</description><Point><coordinates>130.407,33.594,0</coordinates></Point></Placemark><Placemark><name>M8 다이치노 우동</name><styleUrl>#f</styleUrl><description>하카타역 주변 · 도보 · 머무는 시간 30분 + 대기
 우엉튀김 우동
+영업 10:00~16:00, 17:00~21:00
+요금 고기 우엉튀김 우동 약 800엔
 좋은 점: 거대한 우엉튀김, 가격이 저렴
-아쉬운 점: 점심 줄
+아쉬운 점: 점심 줄이 길고, 역 지하점은 현금만
 구글맵 검색어: 大地のうどん 博多駅南</description><Point><coordinates>130.418,33.5875,0</coordinates></Point></Placemark><Placemark><name>M9 원조 하카타 멘타이쥬</name><styleUrl>#f</styleUrl><description>나카스 · 전철 약 10분 · 머무는 시간 40분 + 대기
 명란 덮밥, 아침 일찍 영업
-좋은 점: 명란 덮밥 원조, 아침 식사로 좋음
+영업 7:00~22:30 (LO 22:00)
+휴무 무휴 또는 연말연시 (매체별 차이)
+좋은 점: 명란 덮밥 원조, 아침 7시부터 열어 아침 식사로 좋음
 아쉬운 점: 가격이 있고 아침 줄
 구글맵 검색어: 元祖博多めんたい重</description><Point><coordinates>130.4065,33.595,0</coordinates></Point></Placemark><Placemark><name>M10 이토시마 굴구이 (기시 어항)</name><styleUrl>#f</styleUrl><description>이토시마 · 근교 차 약 40분~ · 머무는 시간 1~1.5시간
-대략 10~4월, 10~16·17시. 1kg 1,000엔대 + 숯값
+기시 어항에 굴 오두막 13곳. 가게마다 3월 하순~4월 상순까지
+영업 가게별 (예: 10:00~17:00)
+요금 1kg 1,000엔대 + 숯값
 좋은 점: 제철 굴을 저렴하게 마음껏
 아쉬운 점: 차가 필요하고 옷에 냄새가 뱀
 구글맵 검색어: 岐志漁港 牡蠣小屋</description><Point><coordinates>130.156,33.58,0</coordinates></Point></Placemark><Placemark><name>M11 효탄스시 / 우오덴</name><styleUrl>#f</styleUrl><description>텐진 · 전철 약 5분 · 머무는 시간 1시간 + 대기
@@ -89,12 +112,18 @@ BOSS E・ZO FUKUOKA 안, 실내
 아쉬운 점: 줄이 생김
 구글맵 검색어: イル・フォルノ・デル・ミニョン 博多</description><Point><coordinates>130.4206,33.59,0</coordinates></Point></Placemark></Folder><Folder><name>온천</name><Placemark><name>H15 나카가와 세이류</name><styleUrl>#h</styleUrl><description>나카가와 · 오하시역 + 무료버스 약 25분 · 머무는 시간 3시간
 평일 1,400 / 주말 1,600엔 + 입탕세 70엔, 목요일 휴무 안내
+영업 10:00~22:00 (접수 21:00까지)
+휴무 목요일
+요금 평일 1,400엔, 주말·공휴일 1,600엔 (+입탕세)
 좋은 점: 시내에서 가장 가까운 본격 온천
 아쉬운 점: 온천 마을이 아니라 시설만 있음
-구글맵 검색어: 那珂川清滝</description><Point><coordinates>130.428,33.498,0</coordinates></Point></Placemark><Placemark><name>H16 후츠카이치 온천</name><styleUrl>#h</styleUrl><description>후츠카이치 · 전철 약 30~40분 · 머무는 시간 2시간
+구글맵 검색어: 那珂川清滝</description><Point><coordinates>130.428,33.498,0</coordinates></Point></Placemark><Placemark><name>H16 후츠카이치 온천 하카타유</name><styleUrl>#h</styleUrl><description>후츠카이치 · 전철 약 30~40분 · 머무는 시간 2시간
 다자이후와 묶기 좋음
-좋은 점: 다자이후(K7)와 한 번에 갈 수 있음
-아쉬운 점: 소박한 공중탕 위주
+영업 10:00~21:30 (접수 21:00까지)
+휴무 무휴
+요금 평일 350엔, 주말·공휴일 450엔
+좋은 점: 1860년 창업 목조 건물의 원천 공중탕, 입욕료가 매우 저렴
+아쉬운 점: 주차장이 없고 소박한 공중탕
 구글맵 검색어: 二日市温泉 博多湯</description><Point><coordinates>130.518,33.488,0</coordinates></Point></Placemark></Folder><Folder><name>치이카와</name><Placemark><name>CF1 치이카와랜드 후쿠오카 파르코점</name><styleUrl>#c</styleUrl><description>후쿠오카 PARCO 8층 (텐진 2-11-1) · 전철 약 10분 · 머무는 시간 30분~1시간
 2022-06-11 오픈, 규슈 첫 공식 매장. &#x27;치이카와 클리닉&#x27; 판매 매장
 좋은 점: 텐진역 직결이라 쇼핑 일정에 넣기 쉬움
@@ -113,10 +142,13 @@ BOSS E・ZO FUKUOKA 안, 실내
 아쉬운 점: 볼거리 규모는 작음
 구글맵 검색어: 門司港レトロ</description><Point><coordinates>130.9618,33.9455,0</coordinates></Point></Placemark><Placemark><name>K12 야나가와</name><styleUrl>#d</styleUrl><description>야나가와 · 근교 약 50분 · 머무는 시간 반나절
 뱃놀이(겨울엔 고타츠배), 장어찜밥
+요금 승선 대인 1,800~2,200엔 (매체별 차이)
 좋은 점: 고타츠배라는 겨울만의 경험
 아쉬운 점: 반나절이 통째로 듦
 구글맵 검색어: 柳川 川下り</description><Point><coordinates>130.403,33.164,0</coordinates></Point></Placemark><Placemark><name>H11 유후인 온천 (무소엔 등)</name><styleUrl>#d</styleUrl><description>유후인 · 근교 약 2시간 · 머무는 시간 반나절~1박
 무소엔 어른 1,000엔, 10:00~14:30 (휴무일 확인)
+영업 무소엔 10:00~14:30
+요금 무소엔 어른 1,000엔
 좋은 점: 온천 마을 분위기, 노천탕
 아쉬운 점: 당일 입욕은 시간이 짧음
 구글맵 검색어: 夢想園 由布院</description><Point><coordinates>131.362,33.261,0</coordinates></Point></Placemark><Placemark><name>H12 벳푸 온천</name><styleUrl>#d</styleUrl><description>벳푸 · 근교 약 2시간~ · 머무는 시간 반나절~1박

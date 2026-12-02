@@ -1,18 +1,54 @@
-# 일본 겨울 여행 정보 (오사카 · 후쿠오카)
+# 여행 정보 모음
 
-2인, 각 3박 4일 기준. 2026-11-30 작성.
+나라 → 도시 → 계절 → 실제 여행 순서로 정리한 개인 여행 자료입니다. 새 나라·도시·여행을 계속 추가할 수 있게 구성했습니다. 추가하는 방법은 [GUIDE.md](GUIDE.md)에 있습니다.
 
-| 파일 | 내용 |
-|---|---|
-| **[오사카_후쿠오카_장소_맛집_총정리.md](오사카_후쿠오카_장소_맛집_총정리.md)** | **총정리**: 관광지·맛집·온천·쇼핑의 위치(역), 이동 시간, 소요 시간, 예산, 동선 묶음 |
-| [치이카와_굿즈샵_오사카_후쿠오카.md](치이카와_굿즈샵_오사카_후쿠오카.md) | 치이카와 공식 매장·베이커리·팝업 위치, 이동 시간, 동선 (2026-12-01 검색 기준) |
-| [web/index.html](web/index.html) | 휴대폰용 여행 페이지 (목록·도식 지도·동선·준비, 구글맵 연동). `web/places.py` 수정 후 `python3 web/build.py`로 다시 만듦 |
-| [maps/osaka.kml](maps/osaka.kml), [maps/fukuoka.kml](maps/fukuoka.kml) | 구글 '내 지도'(google.com/mymaps)에 가져오기용 핀 파일 |
-| [오사카_후쿠오카_겨울여행_가이드.md](오사카_후쿠오카_겨울여행_가이드.md) | 전체 가이드: 도시 비교, 변경 사항(면세·출국세·숙박세), 일정, 온천(H), 후쿠오카 관광지(K)·맛집(M), 렌터카, 출처 |
-| [오사카_관광지_맛집_정리.md](오사카_관광지_맛집_정리.md) | 오사카 관광지(S)·맛집(F)·쇼핑(P) 코드표, 난바 숙소 기준 이동 시간 |
-| [오사카_겨울여행_정리.pdf](오사카_겨울여행_정리.pdf) | 오사카 추천 코스 A/B/C 비교 + 코드표 (인쇄용) |
-| [후쿠오카_겨울여행_정리.pdf](후쿠오카_겨울여행_정리.pdf) | 후쿠오카 추천 코스 A/B/C, 유후인 료칸 1박 vs 당일 비교 (인쇄용) |
-| [일본_겨울여행_공통준비.pdf](일본_겨울여행_공통준비.pdf) | 두 도시 공통: 변경 사항, 날짜별 체크, 예약 순서, 예상 경비 (인쇄용) |
+## 색인
 
-일정을 바꿀 때는 코드(예: S3, F12, K7, M4, H11)로 지정하면 됩니다.
-영업시간·가격·휴무는 바뀔 수 있으니 방문 전 공식 사이트에서 확인하세요.
+| 나라 | 도시 | 계절 | 여행 | 테마 |
+|---|---|---|---|---|
+| [일본](countries/japan/README.md) | [오사카](countries/japan/cities/osaka/README.md) · [후쿠오카](countries/japan/cities/fukuoka/README.md) | [겨울](countries/japan/seasons/winter.md) | [2026 겨울 오사카](countries/japan/trips/2026-winter-osaka/README.md) · [2026 겨울 후쿠오카](countries/japan/trips/2026-winter-fukuoka/README.md) | [치이카와 굿즈샵](countries/japan/themes/chiikawa.md) |
+
+## 여행별 현황
+
+| 여행 | 시기 | 상태 | 인원·기간 |
+|---|---|---|---|
+| [2026 겨울 오사카](countries/japan/trips/2026-winter-osaka/README.md) | 2026 겨울 | 계획 중 | 2인, 3박 4일 |
+| [2026 겨울 후쿠오카](countries/japan/trips/2026-winter-fukuoka/README.md) | 2026 겨울 | 계획 중 | 2인, 3박 4일 |
+
+## 폴더 구조
+
+```
+countries/
+  <나라>/
+    README.md            나라 공통 (입국, 세금, 면세, 교통, 렌터카, 예절)
+    country.json         나라 공통 데이터 (웹 페이지 '준비' 탭)
+    seasons/<계절>.md     그 나라의 계절 정보 (spring / summer / autumn / winter)
+    themes/<주제>.md      도시를 넘나드는 주제 (예: 치이카와 굿즈샵)
+    cities/<도시>/
+      city.json          도시 정보와 장소 목록. 이 파일이 원본
+      README.md          (자동 생성) 도시 문서
+      <도시>.kml          (자동 생성) 구글 '내 지도' 가져오기용
+    trips/<연도>-<계절>-<도시>/
+      README.md          실제 여행: 항공, 숙소, 일정, 예산
+      *.pdf              인쇄용 자료
+site/
+  build.py               문서·지도·웹 페이지 생성
+  template.html          웹 페이지 틀
+  index.html             (자동 생성) 휴대폰용 여행 지도 페이지
+templates/               새 나라·도시·여행을 만들 때 복사할 빈 틀
+```
+
+## 웹 페이지
+
+휴대폰용 여행 지도: 장소 목록, 도식 지도, 동선, 준비물. 장소마다 구글맵 열기·길찾기 버튼이 있습니다.
+
+- 공개 링크: https://claude.ai/artifact/9R9fbZLgfca2YVMgHfxEj1 (비공개 기본값, 공유는 페이지의 공유 메뉴에서)
+- 원본: [site/index.html](site/index.html)
+
+## 데이터를 고친 뒤
+
+```bash
+python3 site/build.py
+```
+
+도시 README, KML, 웹 페이지가 한 번에 다시 만들어집니다. 빠진 값, 코드 중복, 동선의 없는 코드가 있으면 오류를 보여 주고 멈춥니다.
