@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>오사카</name><Style id="s"><IconStyle><color>ffc55724</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="f"><IconStyle><color>ff0b57d4</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="h"><IconStyle><color>ff788a0b</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="p"><IconStyle><color>ffc04274</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="c"><IconStyle><color>ff6f33d4</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Style id="d"><IconStyle><color>ff75645a</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style><Folder><name>관광</name><Placemark><name>S1 도톤보리</name><styleUrl>#s</styleUrl><description>미나미 · 도보 15~20분 · 머무는 시간 1~2시간
 글리코 간판, 먹자골목
-영업 상점가별
+영업 거리라 상시 개방 (가게별 영업)
 좋은 점: 오사카 대표 야경과 먹거리가 한곳에 모여 있음
 아쉬운 점: 저녁과 주말에 매우 붐비고 관광지 가격
 구글맵 검색어: 道頓堀 大阪</description><Point><coordinates>135.5013,34.6687,0</coordinates></Point></Placemark><Placemark><name>S2 톤보리 리버크루즈</name><styleUrl>#s</styleUrl><description>미나미 · 도보 15~20분 · 머무는 시간 20분
@@ -12,11 +12,12 @@
 아쉬운 점: 겨울 강바람이 차갑고 주말 저녁(16~20시)은 붐빔
 구글맵 검색어: とんぼりリバークルーズ</description><Point><coordinates>135.5034,34.6689,0</coordinates></Point></Placemark><Placemark><name>S3 호젠지 요코초</name><styleUrl>#s</styleUrl><description>미나미 · 도보 약 15분 · 머무는 시간 30분
 이끼 낀 부동명왕상, 돌길 골목
-영업 상시 개방 (가게별 영업)
+영업 골목이라 상시 개방 (가게별 영업)
 좋은 점: 도톤보리 바로 옆인데 조용하고 밤 분위기가 좋음
 아쉬운 점: 작은 골목이라 30분이면 충분
 구글맵 검색어: 法善寺横丁</description><Point><coordinates>135.5017,34.668,0</coordinates></Point></Placemark><Placemark><name>S4 신사이바시스지 상점가</name><styleUrl>#s</styleUrl><description>미나미 · 도보 20분~ · 머무는 시간 1~2시간
-지붕 있는 아케이드 (쇼핑 P1)
+지붕 있는 아케이드, 약 580m에 약 180곳 (쇼핑 P1)
+영업 가게별 (대개 11:00 전후~20:00~21:00)
 좋은 점: 비와 추위를 피할 수 있고 드럭스토어가 많음
 아쉬운 점: 항상 붐비고 체인점 위주
 구글맵 검색어: 心斎橋筋商店街</description><Point><coordinates>135.5013,34.6735,0</coordinates></Point></Placemark><Placemark><name>S5 구로몬 시장</name><styleUrl>#s</styleUrl><description>닛폰바시 · 도보 약 15분 / 전철 1정거장 · 머무는 시간 1~1.5시간
@@ -27,19 +28,26 @@
 아쉬운 점: 관광객 가격이라 비싸고, 가게별로 문 닫는 시간이 달라 오후엔 한산
 구글맵 검색어: 黒門市場</description><Point><coordinates>135.5066,34.6654,0</coordinates></Point></Placemark><Placemark><name>S6 아메리카무라</name><styleUrl>#s</styleUrl><description>신사이바시 · 도보 약 25분 · 머무는 시간 1시간
 스트리트 패션, 빈티지, 삼각공원
+영업 가게별 (대개 11:00~20:00)
 좋은 점: 빈티지·스트리트 패션 가게가 모여 있고 코가류 타코야키(F3)
 아쉬운 점: 패션에 관심이 없으면 볼거리가 적음
 구글맵 검색어: アメリカ村 大阪</description><Point><coordinates>135.4985,34.672,0</coordinates></Point></Placemark><Placemark><name>S7 덴덴타운</name><styleUrl>#s</styleUrl><description>닛폰바시 · 도보 0~5분 · 머무는 시간 1~2시간
 애니·게임·피규어 거리 (쇼핑 P6)
+영업 거리라 상시 개방 (가게별 영업)
 좋은 점: 숙소 바로 앞, 오사카 최대 서브컬처 거리
 아쉬운 점: 관심이 없으면 그냥 지나치게 됨
 구글맵 검색어: でんでんタウン 日本橋</description><Point><coordinates>135.5062,34.66,0</coordinates></Point></Placemark><Placemark><name>S8 난바 파크스 / 난바 시티</name><styleUrl>#s</styleUrl><description>난바 · 도보 약 15분 · 머무는 시간 1~2시간
 쇼핑몰, 겨울 일루미네이션
+영업 숍 11:00~21:00, 레스토랑 11:00~22:00, 옥상 정원 10:00~24:00
+요금 옥상 정원 무료
 좋은 점: 옥상 정원과 조명이 예쁘고 난카이 난바역 직결
 아쉬운 점: 일반 쇼핑몰이라 특색은 약함
 구글맵 검색어: なんばパークス</description><Point><coordinates>135.5017,34.6617,0</coordinates></Point></Placemark><Placemark><name>S9 돈키호테 도톤보리점</name><styleUrl>#s</styleUrl><description>미나미 · 도보 15~20분 · 머무는 시간 1시간
 기념품·과자 (쇼핑 P2)
-좋은 점: 늦게까지 열고 기념품을 한 번에 살 수 있음
+영업 매장 24시간, 관람차 에비스타워 11:00~22:00 (마지막 탑승 21:30)
+휴무 연중무휴
+요금 관람차 1,000엔
+좋은 점: 24시간 영업에 건물 외벽의 타원형 관람차도 탈 수 있음
 아쉬운 점: 매우 붐비고 계산 줄이 김
 구글맵 검색어: ドン・キホーテ 道頓堀店</description><Point><coordinates>135.5031,34.6691,0</coordinates></Point></Placemark><Placemark><name>S10 오사카성 천수각</name><styleUrl>#s</styleUrl><description>오사카성 · 전철 약 20~25분 · 머무는 시간 1.5~2시간
 천수각 약 1,200엔. 12/28~1/1 휴관
@@ -55,9 +63,12 @@
 좋은 점: 천수각 전체가 잘 보이는 사진 명소, 덜 붐빔
 아쉬운 점: 입장료가 따로 있고 겨울 낮엔 꽃이 없음
 구글맵 검색어: 西の丸庭園</description><Point><coordinates>135.5228,34.6862,0</coordinates></Point></Placemark><Placemark><name>S12 고자부네 놀잇배</name><styleUrl>#s</styleUrl><description>오사카성 · 전철 (S10과 함께) · 머무는 시간 20분
-해자 유람선. 겨울 운휴 여부를 이번에 확인하지 못함
+해자 유람선. 겨울에도 운항
+영업 10:00~16:30 (마지막 출발), 10~15분 간격
+휴무 12/28~1/3 (매체별 차이), 악천후 결항
+요금 대인 1,800엔, 주유패스 무료
 좋은 점: 해자에서 성을 올려다보는 색다른 각도
-아쉬운 점: 겨울에 쉴 수 있고 짧은 코스치고 비쌈
+아쉬운 점: 약 20분 코스치고 비쌈 (주유패스면 무료)
 구글맵 검색어: 大阪城御座船</description><Point><coordinates>135.5276,34.6884,0</coordinates></Point></Placemark><Placemark><name>S13 우메다 스카이빌딩 공중정원</name><styleUrl>#s</styleUrl><description>우메다 · 전철 약 25~30분 · 머무는 시간 1시간
 옥상 야외 전망대
 영업 9:30~22:30 (입장 22:00까지)
@@ -77,12 +88,15 @@
 아쉬운 점: 고층 전망대보다 낮아 전망은 평범
 구글맵 검색어: HEP FIVE 観覧車</description><Point><coordinates>135.5003,34.7038,0</coordinates></Point></Placemark><Placemark><name>S16 한큐·한신 백화점 / 그랜드 프론트</name><styleUrl>#s</styleUrl><description>우메다 · 전철 약 25분 · 머무는 시간 2시간~
 지하 식품관(데파치카), 쇼핑
+영업 대체로 10:00~20:00 (층·시기별 차이)
+휴무 12/31 18:00까지, 1/1~2 휴무 (2026~27 연말연시 정리 사이트 기준)
 좋은 점: 실내라 날씨와 상관없고 먹거리 선물이 많음
 아쉬운 점: 넓어서 생각보다 시간이 오래 걸림
 구글맵 검색어: 阪急うめだ本店</description><Point><coordinates>135.4985,34.703,0</coordinates></Point></Placemark><Placemark><name>S17 나카자키초</name><styleUrl>#s</styleUrl><description>우메다 동쪽 · 전철 약 30분 · 머무는 시간 1~2시간
 레트로 카페·잡화 골목
+영업 가게별 (대개 12:00 전후~18:00), 월요일 휴무 많음
 좋은 점: 우메다 바로 옆인데 한적한 레트로 골목
-아쉬운 점: 가게마다 휴무와 영업시간이 제각각
+아쉬운 점: 개인 가게라 휴무·영업시간이 제각각이고 월요일 휴무가 많음
 구글맵 검색어: 中崎町 カフェ</description><Point><coordinates>135.505,34.7075,0</coordinates></Point></Placemark><Placemark><name>S18 나카노시마 &#x27;빛의 르네상스&#x27;</name><styleUrl>#s</styleUrl><description>나카노시마 · 전철 약 20분 · 머무는 시간 1시간
 2026년 12/11~12/25
 좋은 점: 건물 외벽 프로젝션 매핑을 무료로 볼 수 있음
@@ -112,8 +126,10 @@
 아쉬운 점: 대부분 재건 건물이라 볼거리는 단출함
 구글맵 검색어: 四天王寺</description><Point><coordinates>135.5165,34.6537,0</coordinates></Point></Placemark><Placemark><name>S23 스미요시 타이샤</name><styleUrl>#s</styleUrl><description>스미요시 · 전철 약 20~25분 (에비스초에서 한카이 전차) · 머무는 시간 1시간
 아치형 다리, 정월 참배 명소
+영업 개문 6:30 (10~3월, 매월 1일 6:00), 외곽문 16:00·안쪽 17:00 폐문
+요금 참배 무료
 좋은 점: 숙소 앞 에비스초역에서 노면전차로 한 번에 감
-아쉬운 점: 정월엔 매우 붐빔
+아쉬운 점: 오후 4~5시면 문을 닫고, 정월엔 매우 붐빔
 구글맵 검색어: 住吉大社</description><Point><coordinates>135.493,34.6125,0</coordinates></Point></Placemark><Placemark><name>S24 유니버설 스튜디오 재팬 (USJ)</name><styleUrl>#s</styleUrl><description>베이 · 전철 약 30분 · 머무는 시간 하루
 홀리데이 이벤트 ~1/17. 익스프레스 패스 사전 구매
 영업 날짜별 (공식 캘린더)
@@ -148,10 +164,13 @@
 아쉬운 점: 좌석이 적어 서서 먹을 수 있음
 구글맵 검색어: わなか 千日前本店</description><Point><coordinates>135.503,34.6662,0</coordinates></Point></Placemark><Placemark><name>F2 앗치치혼포</name><styleUrl>#f</styleUrl><description>도톤보리 · 도보 15~20분 · 머무는 시간 대기 포함 30분~
 타코야키
-좋은 점: 도톤보리 한복판이라 동선에 넣기 쉬움
+영업 대개 9:00~다음 날 2:00 (토요일 ~3:00)
+휴무 연중무휴
+좋은 점: 새벽까지 열어 도톤보리 밤 일정 뒤에도 먹을 수 있음
 아쉬운 점: 인기점이라 줄이 김
 구글맵 검색어: あっちち本舗 道頓堀</description><Point><coordinates>135.5003,34.6686,0</coordinates></Point></Placemark><Placemark><name>F3 코가류</name><styleUrl>#f</styleUrl><description>아메리카무라 · 도보 약 25분 · 머무는 시간 15~30분
-타코야키
+1974년 개업. 욧츠바시역 도보 2분
+영업 10:30~20:30 (토·공휴일 전날 ~21:30)
 좋은 점: 아메무라 대표 맛, 마요네즈 듬뿍
 아쉬운 점: 앉을 곳이 적음
 구글맵 검색어: 甲賀流 アメリカ村本店</description><Point><coordinates>135.4983,34.6718,0</coordinates></Point></Placemark><Placemark><name>F4 쿠쿠루</name><styleUrl>#f</styleUrl><description>도톤보리 · 도보 15~20분 · 머무는 시간 15~30분
@@ -166,11 +185,14 @@
 좋은 점: 야마이모야키 등 명물 메뉴, 맛 평가가 높음
 아쉬운 점: 대기 30분~1시간
 구글맵 검색어: 美津の 道頓堀</description><Point><coordinates>135.5025,34.6686,0</coordinates></Point></Placemark><Placemark><name>F6 키지</name><styleUrl>#f</styleUrl><description>우메다 · 전철 약 25분 · 머무는 시간 1시간 + 대기
-오코노미야키, 스카이빌딩 지하 타키미코지
+스카이빌딩 지하 타키미코지 지점. 본점은 우메다 식당가(일요일 휴무)
+영업 11:30~21:30 (LO)
 좋은 점: 공중정원·크리스마스 마켓과 같은 건물
 아쉬운 점: 가게가 좁고 대기가 있음
 구글맵 검색어: お好み焼 きじ 梅田スカイビル</description><Point><coordinates>135.4899,34.7053,0</coordinates></Point></Placemark><Placemark><name>F7 치보 (도톤보리)</name><styleUrl>#f</styleUrl><description>도톤보리 · 도보 15~20분 · 머무는 시간 1시간
 오코노미야키 체인
+영업 11:00~23:00 (LO 22:00)
+휴무 연중무휴
 좋은 점: 대기가 적고 무난한 맛
 아쉬운 점: 체인점이라 특별함은 덜함
 구글맵 검색어: 千房 道頓堀ビル店</description><Point><coordinates>135.502,34.6685,0</coordinates></Point></Placemark><Placemark><name>F9 다루마 (신세카이 총본점)</name><styleUrl>#f</styleUrl><description>신세카이 · 도보 5~10분 · 머무는 시간 1시간
@@ -199,15 +221,19 @@
 좋은 점: 24시간이라 야식으로 좋고 김치·마늘 무한 리필
 아쉬운 점: 맛은 평범하다는 평이 있음
 구글맵 검색어: 金龍ラーメン 道頓堀</description><Point><coordinates>135.5022,34.6687,0</coordinates></Point></Placemark><Placemark><name>F13 이치란 (도톤보리)</name><styleUrl>#f</styleUrl><description>도톤보리 · 도보 15~20분 · 머무는 시간 30분 + 대기
-1인 칸막이 돈코츠
+본관과 도보 1분 거리에 24시간 별관이 있음
+영업 본관 10:00~22:00 또는 24시간 (매체별 차이), 별관은 24시간
 좋은 점: 혼자 먹기 편하고 한국어 주문지가 있음
 아쉬운 점: 가격 대비 평범하다는 평과 대기
 구글맵 검색어: 一蘭 道頓堀店本館</description><Point><coordinates>135.5017,34.6688,0</coordinates></Point></Placemark><Placemark><name>F14 카무쿠라</name><styleUrl>#f</styleUrl><description>도톤보리 · 도보 15~20분 · 머무는 시간 30분
-담백한 국물 라멘
+도톤보리 1초메의 센니치마에점 기준
+영업 센니치마에점 0:00~7:00, 11:00~24:00 (도톤보리점은 미확인)
 좋은 점: 돈코츠가 부담스러울 때 좋은 담백한 맛
 아쉬운 점: 특별한 인상은 적음
 구글맵 검색어: 神座 道頓堀店</description><Point><coordinates>135.5043,34.6687,0</coordinates></Point></Placemark><Placemark><name>F15 규카츠 모토무라 (난바)</name><styleUrl>#f</styleUrl><description>난바·우메다 · 도보 약 15분 · 머무는 시간 40분 + 대기
-직접 구워 먹는 규카츠
+난바 본점(난바 3-3-1 B1). 대기가 길어 오픈 직후 추천
+영업 11:00~23:00 (LO 22:00)
+휴무 연중무휴 (매체 기준)
 좋은 점: 겉바속레어 규카츠를 취향대로 구워 먹음
 아쉬운 점: 대기가 긴 편
 구글맵 검색어: 牛カツもと村 なんば</description><Point><coordinates>135.502,34.666,0</coordinates></Point></Placemark><Placemark><name>F16 홋쿄쿠세이 (신사이바시 본점)</name><styleUrl>#f</styleUrl><description>신사이바시 · 도보 약 25분 · 머무는 시간 1시간
@@ -238,6 +264,8 @@
 아쉬운 점: 화요일 휴무, 대기가 1시간을 넘기도 함
 구글맵 검색어: 春駒 天神橋筋</description><Point><coordinates>135.5115,34.7115,0</coordinates></Point></Placemark><Placemark><name>F20 구로몬 시장 노점</name><styleUrl>#f</styleUrl><description>닛폰바시 · 도보 약 15분 · 머무는 시간 1시간
 성게·참치·가리비 즉석
+영업 가게별, 대략 9:00~17:00
+휴무 일·공휴일 쉬는 가게가 많음
 좋은 점: 골라서 바로 먹는 해산물
 아쉬운 점: 관광객 가격이라 비쌈
 구글맵 검색어: 黒門市場</description><Point><coordinates>135.5064,34.6656,0</coordinates></Point></Placemark><Placemark><name>F21 엔도 스시</name><styleUrl>#f</styleUrl><description>중앙도매시장 · 전철 약 30분 · 머무는 시간 40분
@@ -254,6 +282,7 @@
 아쉬운 점: 예산이 큼
 구글맵 검색어: 玄品 法善寺総本店</description><Point><coordinates>135.5008,34.6684,0</coordinates></Point></Placemark><Placemark><name>F24 우라난바 오뎅 이자카야</name><styleUrl>#f</styleUrl><description>우라난바 · 도보 약 15분 · 머무는 시간 1~2시간
 난바역 동쪽 골목 이자카야 거리
+영업 가게별 (대개 17:00~24:00, 주말 낮 영업 가게 있음)
 좋은 점: 현지 분위기의 작은 가게가 많음
 아쉬운 점: 일본어 메뉴, 흡연 가능한 가게가 있음
 구글맵 검색어: 裏なんば</description><Point><coordinates>135.5035,34.6648,0</coordinates></Point></Placemark><Placemark><name>F31 타코우메 (오뎅 노포)</name><styleUrl>#f</styleUrl><description>도톤보리 · 도보 15~20분 · 머무는 시간 1시간
@@ -275,14 +304,18 @@
 아쉬운 점: 줄이 있고 크기가 커서 들고 다니기 불편
 구글맵 검색어: りくろーおじさんの店 なんば本店</description><Point><coordinates>135.5007,34.6652,0</coordinates></Point></Placemark><Placemark><name>F28 파블로 (신사이바시)</name><styleUrl>#f</styleUrl><description>신사이바시 · 도보 약 20분 · 머무는 시간 15분
 치즈 타르트
+영업 10:00~21:00 (매일)
+요금 PABLO mini 약 490엔
 좋은 점: 반숙 치즈 타르트, 테이크아웃 간편
 아쉬운 점: 다른 도시에서도 흔한 체인
 구글맵 검색어: PABLO 心斎橋本店</description><Point><coordinates>135.5016,34.6733,0</coordinates></Point></Placemark><Placemark><name>F29 한큐 백화점 지하 식품관</name><styleUrl>#f</styleUrl><description>우메다 · 전철 약 25분 · 머무는 시간 30분~
 디저트·도시락
+영업 10:00~20:00 (시기별 차이)
 좋은 점: 디저트와 선물 선택지가 가장 많음
 아쉬운 점: 매우 붐빔
 구글맵 검색어: 阪急うめだ本店 デパ地下</description><Point><coordinates>135.4987,34.7028,0</coordinates></Point></Placemark></Folder><Folder><name>온천</name><Placemark><name>H1 숙소 대욕장</name><styleUrl>#h</styleUrl><description>숙소 · 0분 · 머무는 시간 30분~1시간
-앵커드 바이 리가 오사카 난바
+최상층 대욕장·사우나. 2026-04-03 개업한 새 호텔
+영업 이용 시간 미확인 (체크인 후 프런트에서 확인)
 좋은 점: 이동 없이 매일 이용
 아쉬운 점: 대형 온천만큼 넓지는 않음
 구글맵 검색어: 大阪市浪速区日本橋5-6-16</description><Point><coordinates>135.5056,34.656,0</coordinates></Point></Placemark><Placemark><name>H2 스파월드</name><styleUrl>#h</styleUrl><description>신세카이 · 도보 약 10분 · 머무는 시간 2~3시간
@@ -300,19 +333,23 @@
 좋은 점: 유카타 입고 정원 산책, 분위기가 좋음
 아쉬운 점: 입장료가 높은 편이고 이동 30분
 구글맵 검색어: 空庭温泉 OSAKA BAY TOWER</description><Point><coordinates>135.462,34.669,0</coordinates></Point></Placemark></Folder><Folder><name>쇼핑</name><Placemark><name>P3 난바 다카시마야 / 난바 시티</name><styleUrl>#p</styleUrl><description>난바 · 도보 약 15분 · 머무는 시간 1~2시간
-백화점·쇼핑몰
+백화점·쇼핑몰. 영업시간은 공식 사이트에서 찾지 못함
 좋은 점: 난바역에 붙어 있고 면세 카운터가 편함
 아쉬운 점: 일반 백화점이라 특색은 약함
 구글맵 검색어: 高島屋 大阪店</description><Point><coordinates>135.5022,34.6648,0</coordinates></Point></Placemark><Placemark><name>P4 우메다 백화점가 (루쿠아·다이마루)</name><styleUrl>#p</styleUrl><description>우메다 · 전철 약 25분 · 머무는 시간 2시간~
 한큐, 한신, 다이마루, 루쿠아
+영업 루쿠아 쇼핑층 10:30~20:30, 식당가 11:00~23:00
 좋은 점: 백화점이 모여 있어 한 번에 쇼핑
 아쉬운 점: 넓고 붐벼 시간이 오래 걸림
 구글맵 검색어: ルクア大阪</description><Point><coordinates>135.496,34.7033,0</coordinates></Point></Placemark><Placemark><name>P5 그랜드 프론트 오사카</name><styleUrl>#p</styleUrl><description>우메다 · 전철 약 25분 · 머무는 시간 1~2시간
 라이프스타일 매장
+영업 가게별 (대개 11:00~21:00)
 좋은 점: 오사카역 직결, 비교적 덜 붐빔
 아쉬운 점: 가격대가 있는 편
 구글맵 검색어: グランフロント大阪</description><Point><coordinates>135.4945,34.7045,0</coordinates></Point></Placemark><Placemark><name>P7 린쿠 프리미엄 아울렛</name><styleUrl>#p</styleUrl><description>린쿠타운 · 근교 약 50분 · 머무는 시간 2~3시간
 공항 근처
+영업 10:00~20:00 (계절별 차이), 레스토랑 11:00~21:00
+휴무 연 1회 (2월)
 좋은 점: 브랜드 할인
 아쉬운 점: 귀국일에 넣기엔 시간이 빠듯
 구글맵 검색어: りんくうプレミアム・アウトレット</description><Point><coordinates>135.295,34.405,0</coordinates></Point></Placemark></Folder><Folder><name>치이카와</name><Placemark><name>C1 치이카와랜드 신사이바시 파르코점</name><styleUrl>#c</styleUrl><description>신사이바시 PARCO 6층(개점 당시) · 전철 약 15분 / 도보 약 25분 · 머무는 시간 30분~1시간
@@ -329,6 +366,7 @@
 아쉬운 점: 매장이 작음
 구글맵 검색어: まじかるちいかわストア HEP FIVE</description><Point><coordinates>135.5001,34.7039,0</coordinates></Point></Placemark><Placemark><name>C4 치이카와 파크 스토어 (LUCUA SOUTH)</name><styleUrl>#c</styleUrl><description>LUCUA SOUTH 11층 · 전철 약 25분 · 머무는 시간 30분~1시간
 2026-11-24 그랜드 오픈. 이케부쿠로 &#x27;치이카와 파크&#x27; 굿즈
+영업 루쿠아 사우스 캐릭터숍 10:00~20:00
 좋은 점: 새 매장, JR 오사카역 직결
 아쉬운 점: 막 열어서 정리권이나 혼잡 가능성이 큼
 구글맵 검색어: ルクア大阪</description><Point><coordinates>135.4957,34.7031,0</coordinates></Point></Placemark><Placemark><name>C5 치이카와 베이커리 OSAKA</name><styleUrl>#c</styleUrl><description>KITTE 오사카 3층 · 전철 약 25분 · 머무는 시간 30분
@@ -337,19 +375,26 @@
 좋은 점: 한정 빵과 굿즈를 함께
 아쉬운 점: 인기 빵은 일찍 품절될 수 있음
 구글맵 검색어: KITTE大阪</description><Point><coordinates>135.4945,34.701,0</coordinates></Point></Placemark><Placemark><name>C6 치이카와 라멘 부타</name><styleUrl>#c</styleUrl><description>신사이바시 PARCO · 전철 약 15분 · 머무는 시간 1시간
-라멘 음식점, 굿즈 판매 범위는 확인 필요
+신사이바시 PARCO B2. 사전 예약 우선제
+영업 11:00~23:00 (입장 22:00까지, 2024 개점 시점)
+휴무 신사이바시 PARCO에 준함
 좋은 점: C1과 같은 건물이라 함께 들르기 좋음
-아쉬운 점: 식당이라 대기가 있을 수 있음
+아쉬운 점: 굿즈만 사러 들어갈 수 없고 식사해야 함. 지금도 영업하는지 확인 필요
 구글맵 검색어: ちいかわラーメン 豚 心斎橋</description><Point><coordinates>135.5013,34.6743,0</coordinates></Point></Placemark></Folder><Folder><name>근교</name><Placemark><name>S28 교토</name><styleUrl>#d</styleUrl><description>교토 · 근교 약 1시간 · 머무는 시간 하루
 후시미이나리, 기요미즈데라, 기온, 아라시야마
+영업 기요미즈데라 6:00~18:00 무렵 (계절별 폐문 차이)
+요금 기요미즈데라 500엔
 좋은 점: 일본 전통 사찰과 거리를 하루에 봄
 아쉬운 점: 왕복 2시간에 많이 걷고, 17시쯤 어두워짐
 구글맵 검색어: 清水寺</description><Point><coordinates>135.785,34.9949,0</coordinates></Point></Placemark><Placemark><name>S29 나라</name><styleUrl>#d</styleUrl><description>나라 · 근교 약 40분 (킨테츠 난바 직통) · 머무는 시간 반나절
 사슴공원, 도다이지
+영업 도다이지 대불전 8:00~17:00 (11~2월은 16:30까지라는 곳도 있음)
+요금 대불전 800엔
 좋은 점: 갈아타지 않고 가고 반나절이면 충분
 아쉬운 점: 사슴이 과자를 노리고 걷는 거리가 많음
 구글맵 검색어: 奈良公園</description><Point><coordinates>135.843,34.6851,0</coordinates></Point></Placemark><Placemark><name>S31 고베</name><styleUrl>#d</styleUrl><description>고베 · 근교 약 40분 (한신 난바선 직통) · 머무는 시간 반나절~하루
 고베규, 하버랜드 야경, 기타노 이진칸
+영업 지역이라 상시 (가게별 영업)
 좋은 점: 갈아타지 않고 가고 야경과 고베규
 아쉬운 점: 볼거리가 흩어져 있어 이동이 많음
 구글맵 검색어: 三宮 神戸</description><Point><coordinates>135.195,34.695,0</coordinates></Point></Placemark><Placemark><name>H4 아리마 온천</name><styleUrl>#d</styleUrl><description>고베 기타구 · 근교 약 1시간 · 머무는 시간 반나절

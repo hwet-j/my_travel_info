@@ -372,12 +372,17 @@
    "con": "넓어서 길을 잃기 쉬움",
    "lat": 33.5908,
    "lng": 130.399,
-   "hours": "",
-   "closed": "",
+   "hours": "가게 10:00~20:00 (음식점 ~21:00)",
+   "closed": "1/1, 2월·8월 (연 3일)",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "official",
+   "src": [
+    [
+     "텐진지하가 공식 자료",
+     "https://www.tenchika.com/up/topics/06d66fba2067e976f896cf69d23404887053576d.pdf"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "K6",
@@ -393,12 +398,17 @@
    "con": "겨울 호숫가 바람이 차가움",
    "lat": 33.586,
    "lng": 130.3765,
-   "hours": "",
-   "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "hours": "공원은 상시 산책 가능, 일본정원 9:00~17:00 (10~4월)",
+   "closed": "일본정원 월요일·12/29~1/3",
+   "price": "공원 무료, 일본정원 250엔",
+   "level": "tourism",
+   "src": [
+    [
+     "후쿠오카 관광 (Crossroad Fukuoka)",
+     "https://www.crossroadfukuoka.jp/spot/12303"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "K7",
@@ -440,7 +450,7 @@
    "con": "렌터카가 거의 필요함",
    "lat": 33.6455,
    "lng": 130.1965,
-   "hours": "",
+   "hours": "해안이라 상시 (카페·굴 오두막은 가게별)",
    "closed": "",
    "price": "",
    "level": "none",
@@ -487,12 +497,17 @@
    "con": "마을이 넓어 이동이 많음",
    "lat": 33.315,
    "lng": 131.474,
-   "hours": "",
+   "hours": "8:00~17:00",
    "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "price": "7곳 공통권 대인 2,200엔 (2일 유효), 1곳 450엔",
+   "level": "media",
+   "src": [
+    [
+     "Walker+",
+     "https://www.walkerplus.com/spot/ar1044s388801/price.html"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "K11",
@@ -508,7 +523,7 @@
    "con": "볼거리 규모는 작음",
    "lat": 33.9455,
    "lng": 130.9618,
-   "hours": "",
+   "hours": "지역이라 상시 (가게별 영업)",
    "closed": "",
    "price": "",
    "level": "none",
@@ -657,16 +672,25 @@
    "stay": "30분",
    "when": "언제나",
    "note": "늦은 시간 가능",
-   "pro": "늦게까지 열어 야식으로 편함",
+   "pro": "24시간이라 시간 상관없이 갈 수 있고 본점 한정 분위기",
    "con": "관광객이 많고 맛은 무난",
    "lat": 33.5935,
    "lng": 130.406,
-   "hours": "",
-   "closed": "",
+   "hours": "24시간",
+   "closed": "연중무휴 (점검 휴무 있음)",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "official",
+   "src": [
+    [
+     "이치란 공식 보도자료 (2024)",
+     "https://en.ichiran.com/press-release/20240215_ICHIRAN_PressRelease_SohontenRenewal.pdf"
+    ],
+    [
+     "Crossroad Fukuoka",
+     "https://www.crossroadfukuoka.jp/inbound-shop/15138"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "M4",
@@ -697,23 +721,32 @@
   {
    "id": "M5",
    "cat": "f",
-   "name": "오오야마 / 라쿠텐치",
-   "q": "もつ鍋 おおやま 博多",
+   "name": "모츠나베 오오야마 (KITTE 하카타)",
+   "q": "博多もつ鍋おおやま KITTE博多",
    "area": "하카타역·텐진",
    "go": "도보~전철",
    "stay": "1.5시간",
    "when": "저녁",
-   "note": "모츠나베 체인",
+   "note": "하카타역 직결. B1 카운터점은 16시 이후 자리값 380엔",
    "pro": "지점이 많아 예약 없이도 비교적 쉬움",
    "con": "체인이라 개성은 덜함",
    "lat": 33.5895,
    "lng": 130.419,
-   "hours": "",
-   "closed": "",
+   "hours": "11:00~23:00 (LO 22:30)",
+   "closed": "부정기",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "icotto",
+     "https://icotto.jp/restaurants/38316"
+    ],
+    [
+     "ぐるなび",
+     "https://gurunavi.com/ja/f158507/rev/rst"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "M6",
@@ -752,15 +785,20 @@
    "when": "저녁",
    "note": "한입 교자",
    "pro": "철판 교자와 맥주 조합",
-   "con": "좁고 대기가 있음",
+   "con": "좁고 대기가 있으며 휴무일이 매체마다 달라 확인 필요",
    "lat": 33.594,
    "lng": 130.407,
-   "hours": "",
-   "closed": "",
+   "hours": "평일 17:00~24:00, 주말·공휴일 11:30~24:00",
+   "closed": "없음 또는 화요일 (매체별 차이)",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "HotPepper",
+     "https://www.hotpepper.jp/strJ000558185/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "M8",
@@ -855,17 +893,22 @@
    "go": "전철 약 5분",
    "stay": "1시간 + 대기",
    "when": "점심/저녁",
-   "note": "스시·해산물",
+   "note": "텐진 천합빌딩 2·3층. 같은 계열의 회전초밥점(솔라리아 스테이지 B2, 11:00~21:00)도 있음",
    "pro": "가격 대비 신선한 스시",
    "con": "대기가 있음",
    "lat": 33.5915,
    "lng": 130.3998,
-   "hours": "",
-   "closed": "",
+   "hours": "11:30~14:30 LO, 17:00~20:00 LO",
+   "closed": "부정기",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "るるぶ",
+     "https://rurubu.jp/andmore/spot/80038116"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "M12",
@@ -881,12 +924,43 @@
    "con": "줄이 생김",
    "lat": 33.59,
    "lng": 130.4206,
-   "hours": "",
+   "hours": "미확인 (하카타역 1층 중앙 개찰구 부근)",
+   "closed": "",
+   "price": "무게 단위 판매, 예: 플레인 46g 약 103엔",
+   "level": "media",
+   "src": [
+    [
+     "trvlogue",
+     "https://www.trvlogue.com/ja/hakata-mignon-croissants"
+    ]
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "M13",
+   "cat": "f",
+   "name": "후키야 (하카타 본점)",
+   "q": "お好み焼 ふきや 博多本店",
+   "area": "하카타역 하카타구치",
+   "go": "도보 약 2분",
+   "stay": "1시간",
+   "when": "점심/저녁",
+   "note": "오사카 목록(F8)에서 옮김. 후키야는 오사카가 아니라 후쿠오카 쪽 가게로 확인됨",
+   "pro": "하카타역 바로 앞이라 들르기 쉬운 오코노미야키",
+   "con": "대표 맛집이라기보다 편한 선택지",
+   "hours": "11:00~22:00",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "Mapple",
+     "https://www.mapple.net/article/5893/"
+    ]
+   ],
+   "checked": "2026-12-02",
+   "lat": 33.5905,
+   "lng": 130.4195
   },
   {
    "id": "H11",
@@ -917,7 +991,7 @@
   {
    "id": "H12",
    "cat": "d",
-   "name": "벳푸 온천",
+   "name": "벳푸 온천 (다케가와라 온천 등)",
    "q": "竹瓦温泉",
    "area": "벳푸",
    "go": "근교 약 2시간~",
@@ -928,12 +1002,17 @@
    "con": "이동이 김",
    "lat": 33.279,
    "lng": 131.502,
-   "hours": "",
-   "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "hours": "다케가와라 6:30~22:30, 모래찜질 8:00~22:30",
+   "closed": "다케가와라 셋째 수요일",
+   "price": "일반탕 300엔, 모래찜질 1,500엔",
+   "level": "media",
+   "src": [
+    [
+     "るるぶ",
+     "https://rurubu.jp/andmore/spot/80040540"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "H13",
@@ -944,17 +1023,26 @@
    "go": "근교 버스 약 2시간 30분",
    "stay": "1박 추천",
    "when": "오후 도착",
-   "note": "노천탕 순회 패스",
+   "note": "입탕 수형 하나로 노천탕 3곳. 2026-07~2027-03 40주년 기념 디자인 수형 판매",
    "pro": "가장 조용하고 전통적인 온천 마을",
    "con": "버스 편수가 적고 눈길",
    "lat": 33.076,
    "lng": 131.139,
    "hours": "",
    "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "price": "노천탕 순회 입탕 수형 1,300~1,500엔 (매체별 차이)",
+   "level": "media",
+   "src": [
+    [
+     "Jorudan (2022 리뉴얼)",
+     "https://sp.jorudan.co.jp/onsen/news/jrd_220627_1/"
+    ],
+    [
+     "Jorudan (40주년)",
+     "https://sp.jorudan.co.jp/onsen/news/jrd_261023_1/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "H14",
@@ -967,15 +1055,20 @@
    "when": "낮",
    "note": "누문과 도서관",
    "pro": "가깝고 일정이 여유로움",
-   "con": "볼거리가 적음",
+   "con": "볼거리가 적고, 12월 중순엔 점검 휴무가 있음",
    "lat": 33.195,
    "lng": 130.019,
-   "hours": "",
-   "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "hours": "원탕 6:30~23:00 무렵 (매체별 차이)",
+   "closed": "무휴 (12월 중순 점검 휴무)",
+   "price": "원탕 대인 500엔",
+   "level": "media",
+   "src": [
+    [
+     "るるぶ",
+     "https://rurubu.jp/andmore/spot/80038922"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "H15",
