@@ -1,0 +1,281 @@
+<title>오사카·후쿠오카 여행 지도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel companion, read on a phone while walking
+   IDEA a subway line map: each city is a coloured line, places are stations you tap
+   PICTURE the city's line of stops in the header band, then the tap-able schematic map
+   COLOUR white ground, near-black ink; Osaka vermilion, Fukuoka orange; category colours on badges
+   TYPE Noto Sans KR 800 for titles, 400/600 for text
+   LAYOUT colour band with title + line of stops, sticky tabs, then one column of cards (two on wide) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#15171c,#eceef2);--soft:light-dark(#5b606b,#a8adb8);--line:light-dark(#e3e5ea,#2b2f37);--panel:light-dark(#f5f6f8,#1b1e24);--city:#d93a26;--city-ink:#fff;--cs:light-dark(#2457c5,#7aa2ff);--cf:light-dark(#d4570b,#ff9a52);--ch:light-dark(#0b8a78,#4fd1bd);--cp:light-dark(#7442c0,#b590ff);--cc:light-dark(#d4336f,#ff7fae);--cd:light-dark(#5a6475,#a6b0c2);--pro:light-dark(#0b7a4b,#5fd39a);--con:light-dark(#b4232c,#ff8a8f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+body[data-city=fukuoka]{--city:#e06a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.hero{background:var(--city);color:var(--city-ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:22px}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.hero p{margin:0;opacity:.92;font-size:15px}
+.stops{display:flex;align-items:flex-start;margin-top:22px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.stop{flex:1 0 74px;position:relative;text-align:center;font-size:13px;line-height:1.3;padding-top:24px}
+.stop::before{content:"";position:absolute;top:8px;left:0;right:0;height:6px;background:rgba(255,255,255,.55)}
+.stop:first-child::before{left:50%}.stop:last-child::before{right:50%}
+.stop i{position:absolute;top:2px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--city);border:4px solid #fff;z-index:1}
+.stop.home i{background:#fff;box-shadow:0 0 0 3px var(--city),0 0 0 6px #fff;width:20px;height:20px;margin-left:-10px;top:1px}
+.stop b{display:block;font-weight:800}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.barin{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:10px}
+.seg{display:flex;background:var(--panel);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--soft);font:600 15px/1 inherit;padding:10px 14px;border-radius:8px;min-height:40px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.city button[aria-pressed=true]{background:var(--city);color:#fff}
+.views{flex:1 1 300px}
+.views button{flex:1}
+main{padding-block:18px 48px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 13px;font:600 14px/1 inherit;min-height:38px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--k,var(--soft))}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 220px;font:16px inherit;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);min-height:40px}
+.count{color:var(--soft);font-size:14px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 15px 13px;background:var(--bg);scroll-margin-top:90px}
+.card.sel{border-color:var(--city);box-shadow:0 0 0 2px var(--city)}
+.top{display:flex;gap:10px;align-items:flex-start}
+.code{flex:none;background:var(--k);color:#fff;font:800 13px/1 inherit;border-radius:6px;padding:6px 7px;margin-top:2px;white-space:nowrap}
+.top h3{flex:1;margin:0;font-size:18px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.star{flex:none;border:0;background:none;font-size:22px;line-height:1;color:var(--soft);cursor:pointer;width:40px;height:36px;margin:-6px -8px 0 0}
+.star[aria-pressed=true]{color:#f2a900}
+.meta{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.meta b{color:var(--ink);font-weight:600}
+.note{margin:6px 0 0;font-size:14px}
+.pc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px;font-size:15px}
+.pc li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline}
+.pc span{font-size:13px;font-weight:800;white-space:nowrap}
+.pro span{color:var(--pro)}.con span{color:var(--con)}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{flex:1 1 130px;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 8px;font:600 14px/1.2 inherit;min-height:42px;display:flex;align-items:center;justify-content:center}
+.btn.main{background:var(--city);border-color:var(--city);color:#fff}
+.mapbox{position:relative;height:min(62vh,560px);min-height:340px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.mapbox text{font:600 13px "Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink)}
+.mapbox text.ref{font-weight:800;fill:var(--soft)}
+.pt{cursor:pointer}
+.maphint{font-size:13px;color:var(--soft);margin:8px 0 14px}
+.split{display:grid;gap:14px}
+@media(min-width:960px){.split{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.split .side{position:sticky;top:76px}}
+.route{border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:12px}
+.route h3{margin:0;font-size:18px;font-weight:800}
+.route .meta{margin-top:2px}
+.line{list-style:none;margin:12px 0 0;padding:0 0 0 6px}
+.line li{position:relative;padding:0 0 12px 24px;font-size:15px}
+.line li::before{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;border:3px solid var(--city);background:var(--bg)}
+.line li::after{content:"";position:absolute;left:5px;top:19px;bottom:-3px;width:3px;background:var(--city)}
+.line li:last-child::after{display:none}
+.line a{text-decoration:none;font-weight:600}
+.line small{color:var(--soft);font-size:13px}
+.prep h2{font-size:22px;margin:22px 0 10px;font-weight:800;letter-spacing:-.01em}
+.prep h2:first-child{margin-top:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{white-space:nowrap;font-weight:800;background:var(--panel)}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.prep ol{padding-left:20px;margin:6px 0}
+.small{font-size:13px;color:var(--soft)}
+footer{padding-block:0 40px;font-size:13px;color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px}.seg button{padding:10px 9px;font-size:14px}.views{flex-basis:200px}header.hero{padding-bottom:16px}.stops{margin-top:16px}.hero h1{font-size:30px}}
+</style>
+
+<header class="hero pad"><div class="wrap">
+  <h1>오사카·후쿠오카<br>겨울 여행 지도</h1>
+  <p id="sub">2인 · 각 3박 4일 · 2026년 12월 정리</p>
+  <div class="stops" id="stops"></div>
+</div></header>
+
+<nav class="bar pad"><div class="wrap barin">
+  <div class="seg city" role="group" aria-label="도시">
+    <button id="c-osaka" data-city="osaka">오사카</button>
+    <button id="c-fukuoka" data-city="fukuoka">후쿠오카</button>
+  </div>
+  <div class="seg views" role="group" aria-label="보기">
+    <button data-view="list">목록</button>
+    <button data-view="map">지도</button>
+    <button data-view="route">동선</button>
+    <button data-view="prep">준비</button>
+  </div>
+</div></nav>
+
+<main class="pad"><div class="wrap" id="main"></div></main>
+<footer class="pad"><div class="wrap">
+  <p>✔ 표시가 붙은 날짜·요금은 이전에 웹에서 확인한 값입니다. 이동·소요 시간, 장단점은 일반적인 평판과 정리 자료를 바탕으로 쓴 대략값이니 영업시간·휴무·가격은 방문 전 구글맵에서 확인하세요. 지도는 위치 관계를 보여 주는 도식이고, 정확한 위치는 각 장소의 구글맵 버튼으로 엽니다.</p>
+</div></footer>
+
+<script>
+{
+const DATA = /*DATA*/;
+const CITY = {
+  osaka:{name:"오사카",base:"大阪市浪速区日本橋5-6-16",baseName:"숙소",
+    stops:[["간사이공항",""],["덴가차야","환승"],["에비스초","숙소",1],["닛폰바시","구로몬"],["난바","도톤보리"],["우메다","키타"]],
+    views:[["도톤보리 · 난바",[34.6625,34.6765,135.4955,135.5095]],["숙소 · 미나미",[34.645,34.680,135.494,135.516]],["오사카 시내",[34.600,34.715,135.420,135.540]],["근교",[34.38,35.02,135.15,135.87]]],
+    refs:[["에비스초 (숙소)",34.6560,135.5056,1],["난바",34.6663,135.5008],["닛폰바시",34.6667,135.5062],["신사이바시",34.6752,135.5007],["우메다",34.7025,135.4978],["텐노지",34.6467,135.5138],["교토",35.0030,135.7680],["나라",34.6840,135.8280],["고베",34.6940,135.1980]],
+    lines:[["미도스지",[[34.660,135.5003],[34.676,135.5007],[34.705,135.4985]]],["사카이스지",[[34.650,135.5063],[34.690,135.5068]]],["도톤보리강",[[34.6745,135.4950],[34.6690,135.4995],[34.6688,135.5072],[34.6705,135.5100]]]]},
+  fukuoka:{name:"후쿠오카",base:"博多駅",baseName:"하카타역",
+    stops:[["후쿠오카공항",""],["하카타","기준",1],["기온","구시다"],["나카스","야타이"],["텐진","쇼핑"],["오호리","공원"]],
+    views:[["하카타 · 텐진",[33.5835,33.5985,130.394,130.426]],["후쿠오카 시내",[33.475,33.615,130.340,130.545]],["규슈 근교",[33.03,33.98,129.98,131.56]]],
+    refs:[["하카타역",33.5897,130.4207,1],["텐진",33.5911,130.3989],["나카스카와바타",33.5945,130.4060],["기온",33.5925,130.4140],["공항",33.5859,130.4510],["유후인",33.2700,131.3500],["벳푸",33.2846,131.4912]],
+    lines:[["나카강",[[33.580,130.4030],[33.5925,130.4045],[33.6010,130.4042]]],["지하철 공항선",[[33.5859,130.4510],[33.5897,130.4207],[33.5925,130.4140],[33.5945,130.4060],[33.5911,130.3989],[33.5860,130.3780]]]]}
+};
+const CATS=[["all","전체"],["s","관광"],["f","맛집"],["h","온천"],["p","쇼핑"],["c","치이카와"],["d","근교"],["star","★ 저장"]];
+const KV={s:"--cs",f:"--cf",h:"--ch",p:"--cp",c:"--cc",d:"--cd"};
+const st={city:"osaka",view:"list",cat:"all",q:"",mv:0,sel:null};
+let stars=new Set();
+try{stars=new Set(JSON.parse(localStorage.getItem("trip-stars")||"[]"))}catch(e){}
+const saveStars=()=>{try{localStorage.setItem("trip-stars",JSON.stringify([...stars]))}catch(e){}};
+const enc=encodeURIComponent;
+const gm=p=>"https://www.google.com/maps/search/?api=1&query="+enc(p.q);
+const dir=p=>"https://www.google.com/maps/dir/?api=1&origin="+enc(CITY[st.city].base)+"&destination="+enc(p.q)+"&travelmode="+(p.go.startsWith("도보")?"walking":"transit");
+const places=()=>DATA[st.city].places;
+const byId=id=>places().find(p=>p.id===id);
+const match=p=>(st.cat==="all"||(st.cat==="star"?stars.has(p.id):p.cat===st.cat))&&(!st.q||(p.id+p.name+p.area+p.note+p.pro+p.con).toLowerCase().includes(st.q.toLowerCase()));
+const $=s=>document.querySelector(s);
+
+function card(p){
+  const on=stars.has(p.id);
+  return `<article class="card${st.sel===p.id?" sel":""}" id="p-${p.id}">
+  <div class="top"><span class="code" style="--k:var(${KV[p.cat]})">${p.id}</span><h3>${p.name}</h3>
+  <button class="star" data-star="${p.id}" aria-pressed="${on}" aria-label="저장">${on?"★":"☆"}</button></div>
+  <p class="meta">${p.area} · <b>${p.go}</b> · 머무는 시간 <b>${p.stay}</b>${p.when?" · "+p.when:""}</p>
+  ${p.note?`<p class="note">${p.note}</p>`:""}
+  <ul class="pc"><li class="pro"><span>좋은 점</span>${p.pro}</li><li class="con"><span>아쉬운 점</span>${p.con}</li></ul>
+  <div class="btns"><a class="btn main" href="${gm(p)}" target="_blank" rel="noopener">구글맵에서 보기</a><a class="btn" href="${dir(p)}" target="_blank" rel="noopener">${CITY[st.city].baseName}에서 길찾기</a></div>
+  </article>`;
+}
+function tools(){
+  return `<div class="tools">${CATS.map(([k,n])=>`<button class="chip" data-cat="${k}" aria-pressed="${st.cat===k}">${KV[k]?`<i style="--k:var(${KV[k]})"></i>`:""}${n}</button>`).join("")}
+  <input class="search" id="q" type="search" placeholder="이름·지역·특징 검색" value="${st.q.replace(/"/g,"&quot;")}"></div>`;
+}
+function listView(){
+  const xs=places().filter(match);
+  return tools()+`<p class="count">${xs.length}곳 · 기준점: ${CITY[st.city].baseName}</p><div class="grid" id="cards">${xs.map(card).join("")||'<p class="small">조건에 맞는 곳이 없습니다. ★ 저장은 카드 오른쪽 별을 눌러 추가합니다.</p>'}</div>`;
+}
+function mapView(){
+  const c=CITY[st.city];
+  return `<div class="tools">${c.views.map((v,i)=>`<button class="chip" data-mv="${i}" aria-pressed="${st.mv===i}">${v[0]}</button>`).join("")}</div>
+  <div class="split"><div><div class="mapbox" id="mapbox"><svg id="svg" role="img" aria-label="${c.name} 장소 도식 지도"></svg></div>
+  <p class="maphint">점을 누르면 정보가 나옵니다. 위치 관계만 보여 주는 도식이라 실제 길은 구글맵 버튼으로 확인하세요.</p>${tools()}</div>
+  <div class="side" id="side"></div></div>`;
+}
+function drawMap(){
+  const s=$("#svg");if(!s)return;
+  const W=s.clientWidth,H=s.clientHeight,c=CITY[st.city],[la0,la1,lo0,lo1]=c.views[st.mv][1];
+  const cl=Math.cos((la0+la1)/2*Math.PI/180),k=Math.min((W-40)/((lo1-lo0)*cl),(H-40)/(la1-la0));
+  const cx=(lo0+lo1)/2,cy=(la0+la1)/2;
+  const X=lo=>W/2+(lo-cx)*cl*k,Y=la=>H/2-(la-cy)*k;
+  const inV=(la,lo)=>{const x=X(lo),y=Y(la);return x>8&&x<W-8&&y>8&&y<H-8};
+  let h="";const boxes=[];
+  const tw=t=>[...t].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?13.5:8),0)+4;
+  const free=(x,y,w)=>{const b=[x-2,y-14,x+w,y+4];if(b[0]<2||b[2]>W-2||b[1]<2||b[3]>H-2)return null;if(boxes.some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3])))return null;boxes.push(b);return b};
+  const lab=(x,y,t,cls,style)=>{const w=tw(t);for(const[dx,dy]of[[10,-7],[10,15],[-w-10,-7],[-w-10,15],[-w/2,-14],[-w/2,26]])if(free(x+dx,y+dy,w))return `<text${cls?` class="${cls}"`:""}${style?` style="${style}"`:""} x="${x+dx}" y="${y+dy}">${t}</text>`;return ""};
+  for(let i=1;i<6;i++)h+=`<line x1="${W*i/6}" y1="0" x2="${W*i/6}" y2="${H}" stroke="var(--line)"/><line x1="0" y1="${H*i/6}" x2="${W}" y2="${H*i/6}" stroke="var(--line)"/>`;
+  c.lines.forEach(([n,pts])=>{const d=pts.map((p,i)=>(i?"L":"M")+X(p[1]).toFixed(1)+" "+Y(p[0]).toFixed(1)).join("");
+    const blue=/강/.test(n);h+=`<path d="${d}" fill="none" stroke="${blue?"#5aa9e6":"var(--soft)"}" stroke-opacity=".45" stroke-width="${blue?7:4}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const m=pts.find(q=>inV(q[0],q[1]));if(m)h+=lab(X(m[1]),Y(m[0]),n,"ref")});
+  c.refs.forEach(([n,la,lo,home])=>{if(!inV(la,lo))return;const x=X(lo),y=Y(la);
+    h+=home?`<rect x="${x-9}" y="${y-9}" width="18" height="18" rx="4" fill="var(--city)" stroke="#fff" stroke-width="3"/>`+lab(x+4,y,n,"ref","fill:var(--city)")
+    :`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="var(--bg)" stroke="var(--soft)" stroke-width="2"/>`+lab(x,y,n,"ref")});
+  const xs=places().filter(p=>p.lat!=null&&match(p)&&inV(p.lat,p.lng));
+  const sel=xs.find(p=>p.id===st.sel);let tag="";
+  if(sel){const x=X(sel.lng),y=Y(sel.lat),t=sel.id+" "+sel.name,w=tw(t);let tx=x+12;if(tx+w>W-4)tx=Math.max(4,x-12-w);
+    boxes.push([tx-6,y-27,tx+w+4,y-3]);tag=`<rect x="${tx-5}" y="${y-26}" width="${w+8}" height="22" rx="6" fill="var(--ink)"/><text x="${tx}" y="${y-10}" style="fill:var(--bg);stroke:none">${t}</text>`}
+  const labels={};xs.forEach(p=>{if(p!==sel)labels[p.id]=lab(X(p.lng),Y(p.lat),p.id)});
+  xs.sort((a,b)=>(a.id===st.sel)-(b.id===st.sel)).forEach(p=>{const x=X(p.lng),y=Y(p.lat),on=p.id===st.sel;
+    h+=`<g class="pt" data-pt="${p.id}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?11:7}" fill="var(${KV[p.cat]})" stroke="${on?"var(--ink)":"var(--bg)"}" stroke-width="2.5"/></g>`});
+  xs.forEach(p=>{if(p!==sel&&labels[p.id])h+=labels[p.id]});
+  h+=tag;
+  s.innerHTML=h;
+  const side=$("#side"),p=st.sel&&byId(st.sel);
+  const hidden=places().filter(q=>match(q)&&(q.lat==null||!inV(q.lat,q.lng))).length;
+  side.innerHTML=(p?card(p):`<div class="card"><h3 style="margin:0;font-size:18px">지도에서 점을 눌러 보세요</h3><p class="meta">이 화면에 ${xs.length}곳이 있습니다.${hidden?` 다른 범위에 ${hidden}곳이 더 있으니 위 버튼으로 범위를 바꿔 보세요.`:""}</p></div>`)
+    +`<p class="count" style="margin-top:12px">이 화면의 장소</p><div class="tools">${xs.map(q=>`<button class="chip" data-pick="${q.id}" aria-pressed="${q.id===st.sel}"><i style="--k:var(${KV[q.cat]})"></i>${q.id} ${q.name}</button>`).join("")}</div>`;
+}
+function routeView(){
+  const rs=DATA[st.city].routes;
+  return `<p class="count">걷거나 전철로 이어 가기 좋은 묶음입니다. '구글맵으로 동선 열기'를 누르면 순서대로 경로가 열리고, 앱에서 이동 수단을 고르면 됩니다.</p>
+  <div class="grid">${rs.map(r=>{const ps=r.stops.map(byId);
+  const url="https://www.google.com/maps/dir/"+ps.map(p=>enc(p.q)).join("/");
+  return `<section class="route"><h3>${r.name}</h3><p class="meta">약 ${r.time} · ${ps.length}곳</p>
+  <ol class="line">${ps.map(p=>`<li><a href="#${st.city}-map" data-go="${p.id}">${p.id} ${p.name}</a><br><small>${p.stay} · ${p.pro}</small></li>`).join("")}</ol>
+  <div class="btns"><a class="btn main" href="${url}" target="_blank" rel="noopener">구글맵으로 동선 열기</a></div></section>`}).join("")}</div>`;
+}
+const PREP={
+ osaka:`<h2>오사카 기본 정보</h2><div class="tbl"><table>
+ <tr><th>숙소</th><td>앵커드 바이 리가 오사카 난바, 닛폰바시 5-6-16 ✔. 에비스초역 도보 약 2분. 체크인 15:00 / 체크아웃 11:00, 대욕장 있음 ✔</td></tr>
+ <tr><th>항공</th><td>인천 12:10 → 간사이 14:10 / 간사이 15:30 → 인천 17:55</td></tr>
+ <tr><th>공항 이동</th><td>난카이 라피트 또는 공항급행 → <b>덴가차야역</b>에서 사카이스지선 환승 → 에비스초역. 마지막 날 11:30 숙소 출발</td></tr>
+ <tr><th>주유패스</th><td>1일 3,500엔, 2일 5,000엔 ✔. 오사카성·공중정원·리버크루즈·HEP 관람차. JR 사용 불가 ✔</td></tr>
+ <tr><th>숙박세</th><td>1인 1박 5,000엔 미만 면제 / ~15,000엔 200엔 / ~20,000엔 400엔 / 그 이상 500엔 ✔</td></tr>
+ <tr><th>렌터카</th><td>비추천. 주차비·정체, 근교도 전철이 편함</td></tr></table></div>`,
+ fukuoka:`<h2>후쿠오카 기본 정보</h2><div class="tbl"><table>
+ <tr><th>숙소</th><td>미정. 처음이면 하카타, 쇼핑·밤거리 위주면 텐진 추천</td></tr>
+ <tr><th>공항 이동</th><td>국제선 → 하카타역 직행버스 약 15~25분, 또는 무료 셔틀로 국내선 이동 후 지하철 2정거장</td></tr>
+ <tr><th>유후인</th><td>고속버스 편도 2,990~3,250엔 ✔, 약 2시간 ✔, 사전 예약 필수. 유후인노모리 열차는 전석 지정이라 빨리 매진</td></tr>
+ <tr><th>렌터카</th><td>필요한 하루만. 국제운전면허증(제네바, 1년 이내) + 한국 면허증 + 여권 ✔. 스노타이어 포함 여부 확인</td></tr>
+ <tr><th>KEP 고속도로 패스</th><td>2일 6,200 / 3일 8,400 / 4일 10,600엔 ✔, 2027-03-31 판매 종료 ✔</td></tr></table></div>`
+};
+function prepView(){
+  const kml=st.city==="osaka"?"osaka.kml":"fukuoka.kml";
+  return `<div class="prep">${PREP[st.city]}
+  <h2>출발 전 공통 체크</h2><div class="tbl"><table>
+  <tr><th>면세</th><td>2026-11-01부터 세금 포함 가격으로 결제하고 출국 때 공항 세관에서 환급 ✔. 짐 부치기 전에 확인, 여권 필요, 한 매장 하루 5,000엔(세금 별도) 이상</td></tr>
+  <tr><th>출국세</th><td>2026-07-01부터 1인 3,000엔 ✔. 보통 항공권에 포함</td></tr>
+  <tr><th>반입 금지</th><td>551 부타만, 육포, 소시지 등 육류는 한국 반입 불가</td></tr>
+  <tr><th>이벤트</th><td>오사카: 우메다 크리스마스 마켓 11/13~12/25 ✔, 빛의 르네상스 12/11~12/25 ✔, 미도스지 11/3~12/31 ✔, USJ 홀리데이 ~1/17 ✔<br>후쿠오카: 하카타역 11/7~12/25 ✔, 텐진중앙공원 11/12~12/25 ✔, 시청 앞 11/14~12/26 ✔</td></tr>
+  <tr><th>연말연시</th><td>12/31~1/3 휴무 많음. 오사카성 천수각 12/28~1/1 휴관</td></tr>
+  <tr><th>날씨</th><td>오사카 약 2~10°C, 후쿠오카 약 4~11°C, 17시경 일몰</td></tr>
+  <tr><th>현금</th><td>야타이·굴구이·시장 노점용 1인 1~2만 엔</td></tr></table></div>
+  <h2>예약 순서</h2><ol><li>항공권, 숙소 (료칸은 가장 먼저)</li><li>USJ 입장권·익스프레스, 유후인노모리</li><li>라피트, 유후인 버스, 렌터카(스노타이어)</li><li>모츠나베·미즈타키·복어 식당</li><li>Visit Japan Web, 여행자 보험, eSIM, 국제운전면허증</li></ol>
+  <h2>구글 지도 앱에 모든 장소 넣기</h2>
+  <p>이 페이지의 장소를 구글 '내 지도'에 한 번에 넣으면 구글 지도 앱에서도 모든 핀을 볼 수 있습니다.</p>
+  <ol><li>PC 브라우저에서 저장소의 <a href="https://github.com/hwet-j/my_travel_info/blob/hwet/sleepy-tesla-tw6t2v/maps/${kml}" target="_blank" rel="noopener">maps/${kml}</a> 파일을 내려받습니다.</li>
+  <li>google.com/mymaps 에서 '새 지도 만들기'를 누릅니다.</li>
+  <li>레이어의 '가져오기'를 눌러 내려받은 KML 파일을 올립니다.</li>
+  <li>휴대폰 구글 지도 앱의 '저장됨' → '지도'에서 그 지도를 엽니다.</li></ol>
+  <p class="small">KML에는 오사카 ${DATA.osaka.places.filter(p=>p.lat!=null).length}곳, 후쿠오카 ${DATA.fukuoka.places.filter(p=>p.lat!=null).length}곳이 분류별 레이어로 들어 있습니다. 핀 위치는 대략값이라 가게 정확한 위치는 이름으로 다시 검색하세요.</p></div>`;
+}
+function render(){
+  document.body.dataset.city=st.city;
+  const c=CITY[st.city];
+  $("#stops").innerHTML=c.stops.map(([n,s,home])=>`<div class="stop${home?" home":""}"><i></i><b>${n}</b>${s}</div>`).join("");
+  $("#sub").textContent=st.city==="osaka"?"2인 · 3박 4일 · 숙소 에비스초 기준 · 2026년 12월 정리":"2인 · 3박 4일 · 하카타역 기준 · 2026년 12월 정리";
+  document.querySelectorAll("[data-city]").forEach(b=>b.tagName==="BUTTON"&&b.setAttribute("aria-pressed",b.dataset.city===st.city));
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===st.view));
+  $("#main").innerHTML={list:listView,map:mapView,route:routeView,prep:prepView}[st.view]();
+  ro.disconnect();if(st.view==="map"){ro.observe($("#mapbox"));drawMap()}
+}
+function setHash(){const h="#"+st.city+"-"+st.view;if(location.hash!==h)history.replaceState(null,"",h)}
+function fromHash(){const m=/^#(osaka|fukuoka)-(list|map|route|prep)$/.exec(location.hash);if(m){st.city=m[1];st.view=m[2]}}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a,g.pt");if(!t)return;const d=t.dataset;
+  if(d.city&&t.tagName==="BUTTON"){if(st.city!==d.city){st.city=d.city;st.sel=null;st.mv=0}render();setHash();scrollTo(0,0)}
+  else if(d.view){st.view=d.view;render();setHash();scrollTo(0,0)}
+  else if(d.cat){st.cat=d.cat;render()}
+  else if(d.mv){st.mv=+d.mv;render()}
+  else if(d.star){stars.has(d.star)?stars.delete(d.star):stars.add(d.star);saveStars();st.view==="map"?drawMap():render()}
+  else if(d.pt||d.pick){st.sel=d.pt||d.pick;drawMap();if(innerWidth<960)$("#side").scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(d.go){e.preventDefault();const p=byId(d.go);st.view="map";st.sel=p.id;st.cat="all";
+    const c=CITY[st.city];st.mv=Math.max(0,c.views.findIndex(v=>{const[a,b,x,y]=v[1];return p.lat>a&&p.lat<b&&p.lng>x&&p.lng<y}));render();setHash();scrollTo(0,0)}
+});
+document.addEventListener("input",e=>{if(e.target.id==="q"){st.q=e.target.value;
+  if(st.view==="list"){const xs=places().filter(match);$("#cards").innerHTML=xs.map(card).join("")||'<p class="small">조건에 맞는 곳이 없습니다.</p>';$(".count").textContent=xs.length+"곳 · 기준점: "+CITY[st.city].baseName}else drawMap()}});
+const ro=new ResizeObserver(()=>drawMap());
+addEventListener("hashchange",()=>{fromHash();render()});
+fromHash();render();
+}
+</script>
