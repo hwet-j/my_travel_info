@@ -326,7 +326,7 @@
    "con": "저녁과 주말에 매우 붐비고 관광지 가격",
    "lat": 34.6687,
    "lng": 135.5013,
-   "hours": "상점가별",
+   "hours": "거리라 상시 개방 (가게별 영업)",
    "closed": "",
    "price": "",
    "level": "none",
@@ -373,7 +373,7 @@
    "con": "작은 골목이라 30분이면 충분",
    "lat": 34.668,
    "lng": 135.5017,
-   "hours": "상시 개방 (가게별 영업)",
+   "hours": "골목이라 상시 개방 (가게별 영업)",
    "closed": "",
    "price": "",
    "level": "none",
@@ -389,17 +389,22 @@
    "go": "도보 20분~",
    "stay": "1~2시간",
    "when": "언제나",
-   "note": "지붕 있는 아케이드 (쇼핑 P1)",
+   "note": "지붕 있는 아케이드, 약 580m에 약 180곳 (쇼핑 P1)",
    "pro": "비와 추위를 피할 수 있고 드럭스토어가 많음",
    "con": "항상 붐비고 체인점 위주",
    "lat": 34.6735,
    "lng": 135.5013,
-   "hours": "",
+   "hours": "가게별 (대개 11:00 전후~20:00~21:00)",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "tourism",
+   "src": [
+    [
+     "오사카 관광국",
+     "https://osaka-info.jp/spot/shinsaibashi-suji-shopping-street/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S5",
@@ -441,12 +446,17 @@
    "con": "패션에 관심이 없으면 볼거리가 적음",
    "lat": 34.672,
    "lng": 135.4985,
-   "hours": "",
+   "hours": "가게별 (대개 11:00~20:00)",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "LIVE JAPAN",
+     "https://livejapan.com/ja/in-kansai/in-pref-osaka/in-namba_dotonbori_shinsaibashi/article-a2000307/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S7",
@@ -462,7 +472,7 @@
    "con": "관심이 없으면 그냥 지나치게 됨",
    "lat": 34.66,
    "lng": 135.5062,
-   "hours": "",
+   "hours": "거리라 상시 개방 (가게별 영업)",
    "closed": "",
    "price": "",
    "level": "none",
@@ -483,12 +493,21 @@
    "con": "일반 쇼핑몰이라 특색은 약함",
    "lat": 34.6617,
    "lng": 135.5017,
-   "hours": "",
+   "hours": "숍 11:00~21:00, 레스토랑 11:00~22:00, 옥상 정원 10:00~24:00",
    "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "price": "옥상 정원 무료",
+   "level": "media",
+   "src": [
+    [
+     "るるぶ",
+     "https://rurubu.jp/andmore/spot/80027986"
+    ],
+    [
+     "Walker+",
+     "https://summer.walkerplus.com/odekake/detail/ar0727s16092/data.html"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S9",
@@ -500,16 +519,21 @@
    "stay": "1시간",
    "when": "밤",
    "note": "기념품·과자 (쇼핑 P2)",
-   "pro": "늦게까지 열고 기념품을 한 번에 살 수 있음",
+   "pro": "24시간 영업에 건물 외벽의 타원형 관람차도 탈 수 있음",
    "con": "매우 붐비고 계산 줄이 김",
    "lat": 34.6691,
    "lng": 135.5031,
-   "hours": "",
-   "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "hours": "매장 24시간, 관람차 에비스타워 11:00~22:00 (마지막 탑승 21:30)",
+   "closed": "연중무휴",
+   "price": "관람차 1,000엔",
+   "level": "official",
+   "src": [
+    [
+     "돈키호테 공식 (관람차)",
+     "https://donki.com/kanransha"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S10",
@@ -578,17 +602,22 @@
    "go": "전철 (S10과 함께)",
    "stay": "20분",
    "when": "낮",
-   "note": "해자 유람선. 겨울 운휴 여부를 이번에 확인하지 못함",
+   "note": "해자 유람선. 겨울에도 운항",
    "pro": "해자에서 성을 올려다보는 색다른 각도",
-   "con": "겨울에 쉴 수 있고 짧은 코스치고 비쌈",
+   "con": "약 20분 코스치고 비쌈 (주유패스면 무료)",
    "lat": 34.6884,
    "lng": 135.5276,
-   "hours": "",
-   "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "hours": "10:00~16:30 (마지막 출발), 10~15분 간격",
+   "closed": "12/28~1/3 (매체별 차이), 악천후 결항",
+   "price": "대인 1,800엔, 주유패스 무료",
+   "level": "tourism",
+   "src": [
+    [
+     "오사카 관광국",
+     "https://osaka-info.jp/spot/golden-wasen-osaka-castle-gozabune/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S13",
@@ -688,12 +717,21 @@
    "con": "넓어서 생각보다 시간이 오래 걸림",
    "lat": 34.703,
    "lng": 135.4985,
-   "hours": "",
-   "closed": "",
+   "hours": "대체로 10:00~20:00 (층·시기별 차이)",
+   "closed": "12/31 18:00까지, 1/1~2 휴무 (2026~27 연말연시 정리 사이트 기준)",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "Walker+",
+     "https://summer.walkerplus.com/odekake/detail/ar0727s73355/data.html"
+    ],
+    [
+     "FUN! JAPAN 연말연시",
+     "https://fun-japan.jp/jp/articles/7669"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S17",
@@ -706,15 +744,20 @@
    "when": "낮",
    "note": "레트로 카페·잡화 골목",
    "pro": "우메다 바로 옆인데 한적한 레트로 골목",
-   "con": "가게마다 휴무와 영업시간이 제각각",
+   "con": "개인 가게라 휴무·영업시간이 제각각이고 월요일 휴무가 많음",
    "lat": 34.7075,
    "lng": 135.505,
-   "hours": "",
+   "hours": "가게별 (대개 12:00 전후~18:00), 월요일 휴무 많음",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "kinarino",
+     "https://kinarino.jp/cat8/37847"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S18",
@@ -861,15 +904,20 @@
    "when": "낮",
    "note": "아치형 다리, 정월 참배 명소",
    "pro": "숙소 앞 에비스초역에서 노면전차로 한 번에 감",
-   "con": "정월엔 매우 붐빔",
+   "con": "오후 4~5시면 문을 닫고, 정월엔 매우 붐빔",
    "lat": 34.6125,
    "lng": 135.493,
-   "hours": "",
+   "hours": "개문 6:30 (10~3월, 매월 1일 6:00), 외곽문 16:00·안쪽 17:00 폐문",
    "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "price": "참배 무료",
+   "level": "tourism",
+   "src": [
+    [
+     "오사카 관광국",
+     "https://osaka-info.jp/special/universal/tourism/住吉大社/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S24",
@@ -991,12 +1039,17 @@
    "con": "왕복 2시간에 많이 걷고, 17시쯤 어두워짐",
    "lat": 34.9949,
    "lng": 135.785,
-   "hours": "",
+   "hours": "기요미즈데라 6:00~18:00 무렵 (계절별 폐문 차이)",
    "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "price": "기요미즈데라 500엔",
+   "level": "tourism",
+   "src": [
+    [
+     "교토시 관광협회",
+     "https://ja.kyoto.travel/times/morning/article/single.php?id=85"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S29",
@@ -1012,12 +1065,17 @@
    "con": "사슴이 과자를 노리고 걷는 거리가 많음",
    "lat": 34.6851,
    "lng": 135.843,
-   "hours": "",
+   "hours": "도다이지 대불전 8:00~17:00 (11~2월은 16:30까지라는 곳도 있음)",
    "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "price": "대불전 800엔",
+   "level": "media",
+   "src": [
+    [
+     "airtrip",
+     "https://www.airtrip.jp/travel-column/6299"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "S31",
@@ -1033,7 +1091,7 @@
    "con": "볼거리가 흩어져 있어 이동이 많음",
    "lat": 34.695,
    "lng": 135.195,
-   "hours": "",
+   "hours": "지역이라 상시 (가게별 영업)",
    "closed": "",
    "price": "",
    "level": "none",
@@ -1102,16 +1160,25 @@
    "stay": "대기 포함 30분~",
    "when": "오후",
    "note": "타코야키",
-   "pro": "도톤보리 한복판이라 동선에 넣기 쉬움",
+   "pro": "새벽까지 열어 도톤보리 밤 일정 뒤에도 먹을 수 있음",
    "con": "인기점이라 줄이 김",
    "lat": 34.6686,
    "lng": 135.5003,
-   "hours": "",
-   "closed": "",
+   "hours": "대개 9:00~다음 날 2:00 (토요일 ~3:00)",
+   "closed": "연중무휴",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "ぐるなび",
+     "https://gurunavi.com/en/kd4h000/rst"
+    ],
+    [
+     "SAVOR JAPAN",
+     "https://savorjapan.com/0006123586"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F3",
@@ -1122,17 +1189,22 @@
    "go": "도보 약 25분",
    "stay": "15~30분",
    "when": "낮",
-   "note": "타코야키",
+   "note": "1974년 개업. 욧츠바시역 도보 2분",
    "pro": "아메무라 대표 맛, 마요네즈 듬뿍",
    "con": "앉을 곳이 적음",
    "lat": 34.6718,
    "lng": 135.4983,
-   "hours": "",
+   "hours": "10:30~20:30 (토·공휴일 전날 ~21:30)",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "Time Out Osaka",
+     "https://www.timeout.jp/osaka/ja/レストラン/kougaryu-honten-amemura"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F4",
@@ -1195,17 +1267,22 @@
    "go": "전철 약 25분",
    "stay": "1시간 + 대기",
    "when": "점심/저녁",
-   "note": "오코노미야키, 스카이빌딩 지하 타키미코지",
+   "note": "스카이빌딩 지하 타키미코지 지점. 본점은 우메다 식당가(일요일 휴무)",
    "pro": "공중정원·크리스마스 마켓과 같은 건물",
    "con": "가게가 좁고 대기가 있음",
    "lat": 34.7053,
    "lng": 135.4899,
-   "hours": "",
+   "hours": "11:30~21:30 (LO)",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "HotPepper",
+     "https://www.hotpepper.jp/strJ000109405/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F7",
@@ -1221,33 +1298,17 @@
    "con": "체인점이라 특별함은 덜함",
    "lat": 34.6685,
    "lng": 135.502,
-   "hours": "",
-   "closed": "",
+   "hours": "11:00~23:00 (LO 22:00)",
+   "closed": "연중무휴",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
-  },
-  {
-   "id": "F8",
-   "cat": "f",
-   "name": "후키야",
-   "q": "お好み焼き ふきや 大阪",
-   "area": "여러 지점",
-   "go": "지점별",
-   "stay": "1시간",
-   "when": "언제나",
-   "note": "현지인 체인 (가게 정보 확인 필요)",
-   "pro": "현지인이 많이 가는 가성비 체인",
-   "con": "이번 정리에서 지점을 확인하지 못함",
-   "lat": null,
-   "lng": null,
-   "hours": "",
-   "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "ぐるなび",
+     "https://gurunavi.com/en/k001000/rst"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F9",
@@ -1362,17 +1423,26 @@
    "go": "도보 15~20분",
    "stay": "30분 + 대기",
    "when": "언제나",
-   "note": "1인 칸막이 돈코츠",
+   "note": "본관과 도보 1분 거리에 24시간 별관이 있음",
    "pro": "혼자 먹기 편하고 한국어 주문지가 있음",
    "con": "가격 대비 평범하다는 평과 대기",
    "lat": 34.6688,
    "lng": 135.5017,
-   "hours": "",
+   "hours": "본관 10:00~22:00 또는 24시간 (매체별 차이), 별관은 24시간",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "ぐるなび 본관",
+     "https://gurunavi.com/ja/ke47600/rev/rst"
+    ],
+    [
+     "ぐるなび 별관",
+     "https://gurunavi.com/en/ke47500/rst"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F14",
@@ -1383,17 +1453,22 @@
    "go": "도보 15~20분",
    "stay": "30분",
    "when": "야식",
-   "note": "담백한 국물 라멘",
+   "note": "도톤보리 1초메의 센니치마에점 기준",
    "pro": "돈코츠가 부담스러울 때 좋은 담백한 맛",
    "con": "특별한 인상은 적음",
    "lat": 34.6687,
    "lng": 135.5043,
-   "hours": "",
+   "hours": "센니치마에점 0:00~7:00, 11:00~24:00 (도톤보리점은 미확인)",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "エキテン",
+     "https://www.ekiten.jp/shop_643181/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F15",
@@ -1404,17 +1479,22 @@
    "go": "도보 약 15분",
    "stay": "40분 + 대기",
    "when": "점심/저녁",
-   "note": "직접 구워 먹는 규카츠",
+   "note": "난바 본점(난바 3-3-1 B1). 대기가 길어 오픈 직후 추천",
    "pro": "겉바속레어 규카츠를 취향대로 구워 먹음",
    "con": "대기가 긴 편",
    "lat": 34.666,
    "lng": 135.502,
-   "hours": "",
-   "closed": "",
+   "hours": "11:00~23:00 (LO 22:00)",
+   "closed": "연중무휴 (매체 기준)",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "Airbnb 체험 정보",
+     "https://www.airbnb.jp/things-to-do/places/1918254"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F16",
@@ -1534,12 +1614,17 @@
    "con": "관광객 가격이라 비쌈",
    "lat": 34.6656,
    "lng": 135.5064,
-   "hours": "",
-   "closed": "",
+   "hours": "가게별, 대략 9:00~17:00",
+   "closed": "일·공휴일 쉬는 가게가 많음",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "るるぶ",
+     "https://rurubu.jp/andmore/spot/80028577"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F21",
@@ -1607,12 +1692,17 @@
    "con": "일본어 메뉴, 흡연 가능한 가게가 있음",
    "lat": 34.6648,
    "lng": 135.5035,
-   "hours": "",
+   "hours": "가게별 (대개 17:00~24:00, 주말 낮 영업 가게 있음)",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "ぐるなび 예",
+     "https://gurunavi.com/ja/k201468/rst"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F31",
@@ -1649,7 +1739,7 @@
    "go": "도보 15~20분",
    "stay": "1.5시간",
    "when": "저녁",
-   "note": "와규 전문점 (가게 미정)",
+   "note": "와규 전문점 (가게 미정). 가게를 정하면 영업시간을 확인할게요",
    "pro": "겨울에 어울리는 따뜻한 와규 요리",
    "con": "가게를 정해야 함, 예산이 큼",
    "lat": null,
@@ -1727,12 +1817,17 @@
    "con": "다른 도시에서도 흔한 체인",
    "lat": 34.6733,
    "lng": 135.5016,
-   "hours": "",
+   "hours": "10:00~21:00 (매일)",
    "closed": "",
-   "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "price": "PABLO mini 약 490엔",
+   "level": "media",
+   "src": [
+    [
+     "보도자료 (san-tatsu)",
+     "https://san-tatsu.jp/pressrelease/496891/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "F29",
@@ -1748,12 +1843,17 @@
    "con": "매우 붐빔",
    "lat": 34.7028,
    "lng": 135.4987,
-   "hours": "",
+   "hours": "10:00~20:00 (시기별 차이)",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "fashionsnap",
+     "https://www.fashionsnap.com/article/2021-08-26/hankyu-umeda-b1/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "H1",
@@ -1764,17 +1864,26 @@
    "go": "0분",
    "stay": "30분~1시간",
    "when": "밤",
-   "note": "앵커드 바이 리가 오사카 난바",
+   "note": "최상층 대욕장·사우나. 2026-04-03 개업한 새 호텔",
    "pro": "이동 없이 매일 이용",
    "con": "대형 온천만큼 넓지는 않음",
    "lat": 34.656,
    "lng": 135.5056,
-   "hours": "",
+   "hours": "이용 시간 미확인 (체크인 후 프런트에서 확인)",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "楽天トラベル (2026-04-03 개업)",
+     "https://travel.rakuten.co.jp/mytrip/news/2026-05-15"
+    ],
+    [
+     "Trip.com",
+     "https://us.trip.com/hotels/osaka-hotel-detail-132248293/anchored-by-rihga-osaka-namba/"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "H2",
@@ -1837,7 +1946,7 @@
    "go": "도보 약 15분",
    "stay": "1~2시간",
    "when": "낮",
-   "note": "백화점·쇼핑몰",
+   "note": "백화점·쇼핑몰. 영업시간은 공식 사이트에서 찾지 못함",
    "pro": "난바역에 붙어 있고 면세 카운터가 편함",
    "con": "일반 백화점이라 특색은 약함",
    "lat": 34.6648,
@@ -1863,12 +1972,21 @@
    "con": "넓고 붐벼 시간이 오래 걸림",
    "lat": 34.7033,
    "lng": 135.496,
-   "hours": "",
+   "hours": "루쿠아 쇼핑층 10:30~20:30, 식당가 11:00~23:00",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "무인양품 루쿠아점 (관 영업시간 준함)",
+     "https://www.muji.com/jp/ja/shop/detail/045278"
+    ],
+    [
+     "happyell",
+     "https://happyell.co.jp/spot/lucua"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "P5",
@@ -1884,12 +2002,17 @@
    "con": "가격대가 있는 편",
    "lat": 34.7045,
    "lng": 135.4945,
-   "hours": "",
+   "hours": "가게별 (대개 11:00~21:00)",
    "closed": "",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "Walker+",
+     "https://www.walkerplus.com/spot/ar0727s46224/data.html"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "P7",
@@ -1905,12 +2028,17 @@
    "con": "귀국일에 넣기엔 시간이 빠듯",
    "lat": 34.405,
    "lng": 135.295,
-   "hours": "",
-   "closed": "",
+   "hours": "10:00~20:00 (계절별 차이), 레스토랑 11:00~21:00",
+   "closed": "연 1회 (2월)",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "Walker+",
+     "https://www.walkerplus.com/spot/ar0727s04601/data.html"
+    ]
+   ],
+   "checked": "2026-12-02"
   },
   {
    "id": "C1",
@@ -2008,7 +2136,7 @@
    "con": "막 열어서 정리권이나 혼잡 가능성이 큼",
    "lat": 34.7031,
    "lng": 135.4957,
-   "hours": "",
+   "hours": "루쿠아 사우스 캐릭터숍 10:00~20:00",
    "closed": "",
    "price": "",
    "level": "media",
@@ -2016,6 +2144,10 @@
     [
      "FUN! JAPAN",
      "https://www.fun-japan.jp/jp/articles/14792"
+    ],
+    [
+     "happyell",
+     "https://happyell.co.jp/spot/lucua"
     ]
    ],
    "checked": "2026-12-02"
@@ -2055,17 +2187,22 @@
    "go": "전철 약 15분",
    "stay": "1시간",
    "when": "점심",
-   "note": "라멘 음식점, 굿즈 판매 범위는 확인 필요",
+   "note": "신사이바시 PARCO B2. 사전 예약 우선제",
    "pro": "C1과 같은 건물이라 함께 들르기 좋음",
-   "con": "식당이라 대기가 있을 수 있음",
+   "con": "굿즈만 사러 들어갈 수 없고 식사해야 함. 지금도 영업하는지 확인 필요",
    "lat": 34.6743,
    "lng": 135.5013,
-   "hours": "",
-   "closed": "",
+   "hours": "11:00~23:00 (입장 22:00까지, 2024 개점 시점)",
+   "closed": "신사이바시 PARCO에 준함",
    "price": "",
-   "level": "none",
-   "src": [],
-   "checked": ""
+   "level": "media",
+   "src": [
+    [
+     "GAME Watch",
+     "https://game.watch.impress.co.jp/docs/news/2045118.html"
+    ]
+   ],
+   "checked": "2026-12-02"
   }
  ]
 }
