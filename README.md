@@ -46,7 +46,7 @@ templates/               새 나라·도시·여행을 만들 때 복사할 빈 
 
 ## 안드로이드 앱
 
-[android/](android/README.md): 이 저장소의 `data/`를 GitHub에서 바로 읽어 와서, 데이터만 푸시하면 앱을 다시 설치하지 않아도 최신 정보가 보입니다. APK는 [Releases](https://github.com/hwet-j/my_travel_info/releases)에서 받습니다.
+[android/](android/README.md): 이 저장소의 `data/`를 GitHub에서 바로 읽어 와서, 데이터만 푸시하면 앱을 다시 설치하지 않아도 최신 정보가 보입니다. APK는 [releases/](releases/README.md)에서 받습니다.
 
 ## 웹 페이지
 
