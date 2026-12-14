@@ -1,9 +1,16 @@
 package io.github.hwetj.travel
 
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isDialog
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Rule
 import org.junit.Test
@@ -12,7 +19,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** 실제 앱을 띄워 주요 화면을 스크린샷으로 남긴다: ./gradlew recordRoborazziDebug */
+/** 실제 앱을 띄워 주요 화면을 스크린샷으로 남긴다: ./gradlew testDebugUnitTest -Proborazzi.test.record=true */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w393dp-h852dp-xxhdpi")
@@ -24,29 +31,63 @@ class ScreensTest {
         rule.onRoot().captureRoboImage("build/shots/$name.png")
     }
 
-    @Test fun walkThrough() {
-        rule.waitUntil(15_000) { rule.onAllNodesWithTextCount("여행 노트") > 0 }
-        shot("1-home")
+    private fun AndroidComposeTestRule<*, *>.waitText(t: String) =
+        waitUntil(15_000) { onAllNodes(hasText(t)).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun back() = rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+
+    @Test fun browse() {
+        rule.waitText("여행 노트")
+        shot("01-home")
         rule.onNodeWithText("오사카", substring = false).performClick()
-        shot("2-city-places")
+        shot("02-city-places")
         rule.onNodeWithText("톤보리 리버크루즈").performClick()
-        shot("3-place")
-        rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        rule.onNodeWithText("동선").performClick()
-        shot("4-city-routes")
+        shot("03-place")
+        back()
+        rule.onNodeWithText("지도").performClick()
+        rule.mainClock.advanceTimeBy(500)
+        shot("04-city-map")
         rule.onNodeWithText("정보").performClick()
-        shot("5-city-info")
+        shot("05-city-info")
+    }
+
+    @Test fun searchByMenu() {
+        rule.waitText("여행 노트")
+        rule.onNodeWithText("검색").performClick()
+        shot("06-search-empty")
+        rule.onNode(hasSetTextAction()).performTextInput("돈코츠")
+        shot("07-search-menu")
+        rule.onNode(hasSetTextAction()).performTextInput(" 하카타")
+        shot("08-search-two-words")
+    }
+
+    @Test fun plans() {
+        rule.waitText("여행 노트")
+        rule.onNodeWithText("일정").performClick()
+        shot("09-plans")
+        rule.onAllNodesWithText("복사").onFirst().performClick()
+        shot("10-plan-day1")
+        rule.onNodeWithText("3일차").performClick()
+        shot("11-plan-day3")
+        // 대화상자가 열린 동안에는 Robolectric 이 '한가함' 상태를 못 잡아서 프레임을 직접 넘김
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithText("우메다 스카이빌딩 공중정원").performClick()
+        repeat(30) { rule.mainClock.advanceTimeByFrame() }
+        com.github.takahirom.roborazzi.captureScreenRoboImage("build/shots/12-stop-edit.png")
+    }
+
+    @Test fun tools() {
+        rule.waitText("여행 노트")
+        rule.onNodeWithText("도구").performClick()
+        shot("13-tools")
     }
 
     @Config(qualifiers = "+night")
     @Test fun darkMode() {
-        rule.waitUntil(15_000) { rule.onAllNodesWithTextCount("여행 노트") > 0 }
-        shot("6-home-dark")
+        rule.waitText("여행 노트")
+        shot("14-home-dark")
         rule.onNodeWithText("후쿠오카", substring = false).performClick()
         rule.onNodeWithText("맛집").performClick()
-        shot("7-city-dark")
+        shot("15-city-dark")
     }
-
-    private fun androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>.onAllNodesWithTextCount(t: String): Int =
-        onAllNodes(androidx.compose.ui.test.hasText(t)).fetchSemanticsNodes().size
 }

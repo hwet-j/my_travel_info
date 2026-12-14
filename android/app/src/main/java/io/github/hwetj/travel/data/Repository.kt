@@ -59,6 +59,8 @@ class Repository(private val context: Context) {
     }
 
     suspend fun refresh(current: TravelData?): Pair<RefreshResult, TravelData?> = withContext(Dispatchers.IO) {
+        // 화면 테스트에서는 네트워크를 쓰지 않음 (app/build.gradle.kts 의 test 설정)
+        if (System.getProperty("travel.offline") == "true") return@withContext RefreshResult.Failed("offline") to null
         try {
             val index = fetch("index.json")
             if (current != null && versionOf(index) == current.version) {

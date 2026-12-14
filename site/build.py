@@ -40,6 +40,13 @@ def load():
                 if p["cat"] not in CATS: errors.append(f"{city['id']} {p['id']}: 모르는 분류 {p['cat']}")
                 if p.get("season") and p["season"] not in SEASONS: errors.append(f"{p['id']}: 모르는 계절 {p['season']}")
                 ids.add(p["id"])
+            dids = {x["id"] for x in city.get("districts", [])}
+            for p in city["places"]:
+                if dids and p.get("district") not in dids: errors.append(f"{city['id']} {p['id']}: 모르는 지역 {p.get('district')}")
+            for it in city.get("itineraries", []):
+                for di, day in enumerate(it["days"]):
+                    for st in day["stops"]:
+                        if st[1] and st[1] not in ids: errors.append(f"{city['id']} 일정 '{it['title']}' {di+1}일차: 없는 코드 {st[1]}")
             for r in city.get("routes", []):
                 bad = [s for s in r["stops"] if s not in ids]
                 if bad: errors.append(f"{city['id']} 동선 '{r['name']}': 없는 코드 {bad}")
@@ -87,6 +94,9 @@ def city_readme(country, city):
             biz = " · ".join(x for x in [p.get("hours"), ("휴무 " + p["closed"]) if p.get("closed") else "", p.get("price")] if x) or "-"
             name = f"[{p['name']}](https://www.google.com/maps/search/?api=1&query={html.escape(p['q']).replace(' ', '+')})"
             if p.get("note"): name += f"<br>{p['note']}"
+            if p.get("station"): name += f"<br>🚉 {p['station']}"
+            if p.get("items"): name += "<br>" + ", ".join(a + (f" {b}" if b else "") for a, b in p["items"])
+            if p.get("tip"): name += f"<br>팁: {p['tip']}"
             chk = LEVELS[p["level"]] + (f" {p['checked']}" if p.get("checked") else "")
             if p.get("src"): chk += "<br>" + ", ".join(f"[{a}]({b})" for a, b in p["src"])
             L.append(f"| {p['id']} | {cell(name)} | {cell(p['area'])} | {cell(p['go'])} | {cell(p['stay'])} | {cell(biz)} | {cell(p['pro'])} | {cell(p['con'])} | {cell(chk)} |")
@@ -139,6 +149,7 @@ def app_data(countries):
     for c in countries:
         ce = {"id": c["id"], "name": c["name"], "currency": c.get("currency", ""), "info": c.get("info", []),
               "seasons": c.get("seasons", {}), "booking": c.get("booking", []), "cities": [],
+              "emergency": c.get("emergency", []), "checklist": c.get("checklist", []),
               "trips": [trip_summary(t) for t in sorted(c["dir"].glob("trips/*/README.md"))]}
         for city in c["cities"]:
             d = {k: v for k, v in city.items() if k not in ("dir", "trips")}

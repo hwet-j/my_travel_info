@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.hwetj.travel"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         resourceConfigurations += listOf("ko")
         // 앱이 최신 데이터를 읽어 오는 곳 (기본 브랜치)
         buildConfigField("String", "DATA_BASE_URL", "\"https://raw.githubusercontent.com/hwet-j/my_travel_info/HEAD/data/\"")
@@ -58,6 +58,7 @@ val robolectricDeps by tasks.registering(Copy::class) {
 tasks.withType<Test>().configureEach {
     dependsOn(robolectricDeps)
     systemProperty("robolectric.offline", "true")
+    systemProperty("travel.offline", "true")
     systemProperty("robolectric.dependency.dir", layout.buildDirectory.dir("robolectric-deps").get().asFile.absolutePath)
 }
 
@@ -72,6 +73,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
 
     // 화면 스크린샷 테스트 (에뮬레이터 없이 PC에서 앱 화면을 그림)
     testImplementation("junit:junit:4.13.2")

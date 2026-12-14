@@ -1,0 +1,178 @@
+package io.github.hwetj.travel.ui
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.drawable.BitmapDrawable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import io.github.hwetj.travel.data.City
+import io.github.hwetj.travel.data.Place
+import io.github.hwetj.travel.data.TravelData
+import org.osmdroid.config.Configuration
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.BoundingBox
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.CustomZoomButtonsController
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.Marker
+import java.io.File
+
+/** 도시 지도: OpenStreetMap 위에 장소를 분류 색으로 찍고, 누르면 아래 카드로 보여 준다 */
+@Composable
+fun CityMap(data: TravelData, city: City, nav: Nav, modifier: Modifier = Modifier) {
+    var selected by remember(city.key) { mutableStateOf<Place?>(null) }
+    var cat by rememberSaveable(city.key) { mutableStateOf("all") }
+    var area by rememberSaveable(city.key) { mutableIntStateOf(if (city.mapViews.size > 1) 1 else 0) }
+    var mapRef by remember { mutableStateOf<MapView?>(null) }
+    val colors = data.categories.keys.associateWith { badgeColor(it).toArgb() }
+    val accent = cityColor(city.color)
+
+    Box(modifier.clipToBounds()) {
+        AndroidView(
+            factory = { ctx ->
+                Configuration.getInstance().apply {
+                    userAgentValue = ctx.packageName
+                    osmdroidBasePath = File(ctx.filesDir, "osmdroid")
+                    osmdroidTileCache = File(ctx.cacheDir, "osmdroid-tiles")
+                }
+                MapView(ctx).apply {
+                    setTileSource(TileSourceFactory.MAPNIK)
+                    setMultiTouchControls(true)
+                    zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
+                    minZoomLevel = 5.0
+                    maxZoomLevel = 19.0
+                    controller.setZoom(14.0)
+                    mapRef = this
+                }
+            },
+            update = { map ->
+                map.overlays.clear()
+                val density = map.resources.displayMetrics.density
+                city.places.filter { it.lat != null && it.lng != null && (cat == "all" || it.cat == cat) }.forEach { p ->
+                    val m = Marker(map)
+                    m.position = GeoPoint(p.lat!!, p.lng!!)
+                    m.icon = BitmapDrawable(map.resources, dot(colors[p.cat] ?: 0xFF5A6475.toInt(), (if (selected?.id == p.id) 30 else 22) * density))
+                    m.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                    m.setOnMarkerClickListener { _, _ -> selected = p; true }
+                    map.overlays.add(m)
+                }
+                map.invalidate()
+            },
+            onRelease = { it.onDetach() },
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        // 처음과 범위를 바꿀 때 화면 맞추기
+        LaunchedEffect(area, mapRef) {
+            val map = mapRef ?: return@LaunchedEffect
+            val v = city.mapViews.getOrNull(area) ?: return@LaunchedEffect
+            map.post { map.zoomToBoundingBox(BoundingBox(v.north, v.east, v.south, v.west), false, 40) }
+        }
+
+        Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(city.mapViews.indices.toList()) { i -> MapChip(city.mapViews[i].name, area == i) { area = i } }
+            }
+            Spacer(Modifier.height(6.dp))
+            LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                item { MapChip("전체", cat == "all") { cat = "all" } }
+                items(data.categories.toList().filter { (k, _) -> city.places.any { it.cat == k } }) { (k, n) ->
+                    MapChip(n, cat == k) { cat = k }
+                }
+            }
+        }
+
+        Text(
+            "© OpenStreetMap contributors",
+            fontSize = 10.sp,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.align(Alignment.BottomStart).padding(6.dp).background(MaterialTheme.colorScheme.background.copy(alpha = 0.7f)).padding(horizontal = 4.dp),
+        )
+
+        selected?.let { p ->
+            Row(
+                Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth()
+                    .shadow(6.dp, RoundedCornerShape(18.dp)).clip(RoundedCornerShape(18.dp))
+                    .background(MaterialTheme.colorScheme.surface).padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CodeBadge(p.id, badgeColor(p.cat))
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(p.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        listOf(city.district(p.district)?.name ?: p.area, p.hours).filter { it.isNotEmpty() }.joinToString(" · "),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Button(onClick = { nav.place(city.key, p.id) }, colors = ButtonDefaults.buttonColors(containerColor = accent)) { Text("자세히") }
+                IconButton(onClick = { selected = null }) { Icon(Icons.Filled.Close, "닫기") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MapChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Text(
+        label,
+        style = MaterialTheme.typography.bodySmall,
+        fontWeight = FontWeight.SemiBold,
+        color = if (selected) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.shadow(2.dp, RoundedCornerShape(50)).clip(RoundedCornerShape(50))
+            .background(if (selected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surface)
+            .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 7.dp),
+    )
+}
+
+private fun dot(color: Int, sizePx: Float): Bitmap {
+    val s = sizePx.toInt().coerceAtLeast(8)
+    val bmp = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
+    val c = Canvas(bmp)
+    val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    p.color = 0xFFFFFFFF.toInt(); c.drawCircle(s / 2f, s / 2f, s / 2f, p)
+    p.color = color; c.drawCircle(s / 2f, s / 2f, s / 2f - s * 0.16f, p)
+    return bmp
+}

@@ -137,7 +137,7 @@ const byId=id=>places().find(p=>p.id===id);
 const key=id=>st.city+":"+id;
 const gm=p=>"https://www.google.com/maps/search/?api=1&query="+enc(p.q);
 const dir=p=>"https://www.google.com/maps/dir/?api=1&origin="+enc(city().base.query)+"&destination="+enc(p.q)+"&travelmode="+(p.go.startsWith("도보")?"walking":"transit");
-const match=p=>(st.cat==="all"||(st.cat==="star"?stars.has(key(p.id)):st.cat==="season"?!!p.season:p.cat===st.cat))&&(!st.q||[p.id,p.name,p.area,p.note,p.pro,p.con,p.hours].join(" ").toLowerCase().includes(st.q.toLowerCase()));
+const match=p=>(st.cat==="all"||(st.cat==="star"?stars.has(key(p.id)):st.cat==="season"?!!p.season:p.cat===st.cat))&&(!st.q||[p.id,p.name,p.q,p.area,p.station,p.note,p.pro,p.con,p.hours,p.tip,(p.tags||[]).join(" "),(p.items||[]).map(x=>x[0]).join(" ")].join(" ").toLowerCase().includes(st.q.toLowerCase()));
 const $=s=>document.querySelector(s);
 
 function card(p){
@@ -159,7 +159,7 @@ function card(p){
 function tools(){
   const cats=CATS.filter(([k])=>k==="all"||k==="star"||(k==="season"?places().some(p=>p.season):places().some(p=>p.cat===k)));
   return `<div class="tools">${cats.map(([k,n])=>`<button class="chip" data-cat="${k}" aria-pressed="${st.cat===k}">${KV[k]?`<i style="--k:var(${KV[k]})"></i>`:""}${n}</button>`).join("")}
-  <input class="search" id="q" type="search" placeholder="이름·지역·특징 검색" value="${st.q.replace(/"/g,"&quot;")}"></div>`;
+  <input class="search" id="q" type="search" placeholder="이름·메뉴·역·키워드 검색" value="${st.q.replace(/"/g,"&quot;")}"></div>`;
 }
 const countLine=xs=>`${xs.length}곳 · 기준점: ${city().base.label} · 영업정보 확인 ${places().filter(p=>p.level!=="none").length}/${places().length}곳`;
 function listView(){

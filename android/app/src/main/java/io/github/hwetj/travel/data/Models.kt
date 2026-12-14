@@ -19,6 +19,8 @@ data class TravelData(
 
 data class Row(val label: String, val value: String)
 
+data class ChecklistGroup(val group: String, val items: List<String>)
+
 data class Country(
     val id: String,
     val name: String,
@@ -28,6 +30,8 @@ data class Country(
     val booking: List<String>,
     val cities: List<City>,
     val trips: List<Trip>,
+    val emergency: List<Row>,
+    val checklist: List<ChecklistGroup>,
 )
 
 data class Trip(val id: String, val title: String, val status: String, val url: String)
@@ -37,6 +41,15 @@ data class Base(val label: String, val query: String, val note: String)
 data class Route(val name: String, val time: String, val stops: List<String>)
 
 data class Budget(val title: String, val rows: List<Row>)
+
+data class District(val id: String, val name: String, val desc: String, val tags: List<String>)
+
+data class MapArea(val name: String, val south: Double, val north: Double, val west: Double, val east: Double)
+
+/** 저장소에 있는 추천 일정 (앱에서 복사해 내 일정으로 편집) */
+data class ItineraryTemplate(val id: String, val title: String, val source: String, val days: List<TemplateDay>)
+data class TemplateDay(val title: String, val stops: List<TemplateStop>)
+data class TemplateStop(val time: String, val placeId: String?, val title: String, val memo: String)
 
 data class City(
     val id: String,
@@ -50,13 +63,19 @@ data class City(
     val seasons: Map<String, List<Row>>,
     val routes: List<Route>,
     val budget: Budget?,
+    val districts: List<District>,
+    val mapViews: List<MapArea>,
+    val itineraries: List<ItineraryTemplate>,
     val places: List<Place>,
 ) {
     val key: String get() = "$countryId-$id"
     fun place(id: String): Place? = places.firstOrNull { it.id == id }
+    fun district(id: String): District? = districts.firstOrNull { it.id == id }
 }
 
 data class Source(val label: String, val url: String)
+
+data class Item(val name: String, val price: String)
 
 data class Place(
     val id: String,
@@ -78,18 +97,23 @@ data class Place(
     val sources: List<Source>,
     val season: String,
     val period: String,
+    val district: String,
+    val station: String,
+    val tags: List<String>,
+    val items: List<Item>,
+    val tip: String,
+    val lat: Double?,
+    val lng: Double?,
 ) {
     val walk: Boolean get() = go.startsWith("도보")
-    fun matches(q: String): Boolean {
-        if (q.isBlank()) return true
-        val t = q.trim().lowercase()
-        return listOf(id, name, area, note, pro, con, hours).any { it.lowercase().contains(t) }
-    }
+    val isFood: Boolean get() = cat == "f"
 }
 
 // ---- JSON 파싱 ----
 
 private fun JSONObject.str(k: String) = optString(k, "").let { if (it == "null") "" else it }
+
+private fun JSONObject.dbl(k: String): Double? = if (has(k) && !isNull(k)) optDouble(k).takeIf { !it.isNaN() } else null
 
 private fun JSONObject.strMap(k: String): Map<String, String> {
     val o = optJSONObject(k) ?: return emptyMap()
@@ -112,11 +136,13 @@ private fun JSONObject.seasonRows(k: String): Map<String, List<Row>> {
 private fun JSONArray?.strings(): List<String> =
     if (this == null) emptyList() else (0 until length()).map { optString(it) }
 
+private inline fun <T> JSONArray?.objs(f: (JSONObject) -> T): List<T> =
+    if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it)?.let(f) }
+
 fun parseCity(o: JSONObject, countryId: String): City {
     val b = o.optJSONObject("base") ?: JSONObject()
-    val routes = o.optJSONArray("routes")
     val bud = o.optJSONObject("budget")
-    val pl = o.optJSONArray("places") ?: JSONArray()
+    val views = o.optJSONObject("map")?.optJSONArray("views")
     return City(
         id = o.str("id"),
         countryId = countryId,
@@ -127,14 +153,26 @@ fun parseCity(o: JSONObject, countryId: String): City {
         base = Base(b.str("label"), b.str("query"), b.str("note")),
         info = o.optJSONArray("info").rows(),
         seasons = o.seasonRows("seasons"),
-        routes = if (routes == null) emptyList() else (0 until routes.length()).map { i ->
-            val r = routes.getJSONObject(i)
-            Route(r.str("name"), r.str("time"), r.optJSONArray("stops").strings())
-        },
+        routes = o.optJSONArray("routes").objs { r -> Route(r.str("name"), r.str("time"), r.optJSONArray("stops").strings()) },
         budget = bud?.let { Budget(it.str("title"), it.optJSONArray("rows").rows()) },
-        places = (0 until pl.length()).map { i ->
-            val p = pl.getJSONObject(i)
+        districts = o.optJSONArray("districts").objs { d -> District(d.str("id"), d.str("name"), d.str("desc"), d.optJSONArray("tags").strings()) },
+        mapViews = if (views == null) emptyList() else (0 until views.length()).mapNotNull { i ->
+            val v = views.optJSONArray(i) ?: return@mapNotNull null
+            val bb = v.optJSONArray(1) ?: return@mapNotNull null
+            MapArea(v.optString(0), bb.optDouble(0), bb.optDouble(1), bb.optDouble(2), bb.optDouble(3))
+        },
+        itineraries = o.optJSONArray("itineraries").objs { it ->
+            ItineraryTemplate(it.str("id"), it.str("title"), it.str("source"), it.optJSONArray("days").objs { d ->
+                val stops = d.optJSONArray("stops")
+                TemplateDay(d.str("title"), if (stops == null) emptyList() else (0 until stops.length()).mapNotNull { j ->
+                    val s = stops.optJSONArray(j) ?: return@mapNotNull null
+                    TemplateStop(s.optString(0), if (s.isNull(1)) null else s.optString(1), s.optString(2), s.optString(3))
+                })
+            })
+        },
+        places = o.optJSONArray("places").objs { p ->
             val src = p.optJSONArray("src")
+            val items = p.optJSONArray("items")
             Place(
                 id = p.str("id"), cat = p.str("cat"), name = p.str("name"), query = p.str("q"),
                 area = p.str("area"), go = p.str("go"), stay = p.str("stay"), whenText = p.str("when"),
@@ -146,6 +184,14 @@ fun parseCity(o: JSONObject, countryId: String): City {
                     Source(a.optString(0), a.optString(1))
                 },
                 season = p.str("season"), period = p.str("period"),
+                district = p.str("district"), station = p.str("station"),
+                tags = p.optJSONArray("tags").strings(),
+                items = if (items == null) emptyList() else (0 until items.length()).mapNotNull { j ->
+                    val a = items.optJSONArray(j) ?: return@mapNotNull null
+                    Item(a.optString(0), a.optString(1))
+                },
+                tip = p.str("tip"),
+                lat = p.dbl("lat"), lng = p.dbl("lng"),
             )
         },
     )
@@ -154,43 +200,34 @@ fun parseCity(o: JSONObject, countryId: String): City {
 /** index.json 과 도시 파일들(file 경로 → 내용)로 전체 데이터를 만든다 */
 fun parseTravelData(indexJson: String, cityFiles: Map<String, String>): TravelData {
     val idx = JSONObject(indexJson)
-    val countries = idx.optJSONArray("countries") ?: JSONArray()
     return TravelData(
         version = idx.str("version"),
         updatedAt = idx.str("updatedAt"),
         seasons = idx.strMap("seasons"),
         levels = idx.strMap("levels"),
         categories = idx.strMap("categories"),
-        countries = (0 until countries.length()).map { i ->
-            val c = countries.getJSONObject(i)
+        countries = idx.optJSONArray("countries").objs { c ->
             val cid = c.str("id")
-            val cityRefs = c.optJSONArray("cities") ?: JSONArray()
-            val trips = c.optJSONArray("trips") ?: JSONArray()
             Country(
                 id = cid, name = c.str("name"), currency = c.str("currency"),
                 info = c.optJSONArray("info").rows(),
                 seasons = c.seasonRows("seasons"),
                 booking = c.optJSONArray("booking").strings(),
-                cities = (0 until cityRefs.length()).mapNotNull { j ->
-                    val file = cityRefs.getJSONObject(j).str("file")
-                    cityFiles[file]?.let { parseCity(JSONObject(it), cid) }
-                },
-                trips = (0 until trips.length()).map { j ->
-                    val t = trips.getJSONObject(j)
-                    Trip(t.str("id"), t.str("title"), t.str("status"), t.str("url"))
-                },
+                cities = c.optJSONArray("cities").objs { ref ->
+                    cityFiles[ref.str("file")]?.let { parseCity(JSONObject(it), cid) }
+                }.filterNotNull(),
+                trips = c.optJSONArray("trips").objs { t -> Trip(t.str("id"), t.str("title"), t.str("status"), t.str("url")) },
+                emergency = c.optJSONArray("emergency").rows(),
+                checklist = c.optJSONArray("checklist").objs { g -> ChecklistGroup(g.str("group"), g.optJSONArray("items").strings()) },
             )
         },
     )
 }
 
 /** index.json 에 적힌 도시 파일 경로 목록 */
-fun cityFilesOf(indexJson: String): List<String> {
-    val countries = JSONObject(indexJson).optJSONArray("countries") ?: return emptyList()
-    return (0 until countries.length()).flatMap { i ->
-        val cities = countries.getJSONObject(i).optJSONArray("cities") ?: JSONArray()
-        (0 until cities.length()).map { cities.getJSONObject(it).optString("file") }
-    }
-}
+fun cityFilesOf(indexJson: String): List<String> =
+    JSONObject(indexJson).optJSONArray("countries").objs { c ->
+        c.optJSONArray("cities").objs { it.optString("file") }
+    }.flatten()
 
 fun versionOf(indexJson: String): String = JSONObject(indexJson).optString("version", "")
