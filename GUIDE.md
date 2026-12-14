@@ -14,7 +14,8 @@
 - 폴더·파일 이름은 영문 소문자와 `-`만 씁니다 (`countries/japan/cities/osaka`). 내용은 한국어.
 - 계절 이름: `spring`, `summer`, `autumn`, `winter`
 - 여행 폴더 이름: `2026-winter-osaka`, 두 도시를 이어 가면 `2027-spring-tokyo-kyoto`
-- 도시 `README.md`, `<도시>.kml`, `site/index.html`은 **자동 생성**이라 직접 고치지 않습니다.
+- 도시 `README.md`, `<도시>.kml`, `site/index.html`, `docs/index.html`, `data/`는 **자동 생성**이라 직접 고치지 않습니다.
+- 데이터를 고친 뒤 `python3 site/build.py` → 커밋 → 푸시하면 앱(APK)에도 반영됩니다. `data/`도 꼭 같이 커밋하세요.
 
 ## 2. 새 도시 추가
 

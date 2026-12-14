@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 노선도 모양: 굵은 선 위 세 개의 역, 가운데가 숙소 -->
+    <path android:fillColor="#FFFFFF" android:pathData="M30,52h48v6h-48z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M33,55m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M75,55m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M54,55m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0"/>
+    <path android:fillColor="#FFD93A26" android:pathData="M54,55m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0"/>
+</vector>

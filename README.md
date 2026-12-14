@@ -31,6 +31,10 @@ countries/
     trips/<연도>-<계절>-<도시>/
       README.md          실제 여행: 항공, 숙소, 일정, 예산
       *.pdf              인쇄용 자료
+data/
+  index.json             (자동 생성) 앱이 읽는 목록과 버전
+  cities/<나라>-<도시>.json (자동 생성) 앱이 읽는 도시 데이터
+android/                 안드로이드 앱 (Kotlin, Jetpack Compose)
 docs/
   index.html             (자동 생성) GitHub Pages로 공개되는 웹 페이지
 site/
@@ -39,6 +43,10 @@ site/
   index.html             (자동 생성) 휴대폰용 여행 지도 페이지
 templates/               새 나라·도시·여행을 만들 때 복사할 빈 틀
 ```
+
+## 안드로이드 앱
+
+[android/](android/README.md): 이 저장소의 `data/`를 GitHub에서 바로 읽어 와서, 데이터만 푸시하면 앱을 다시 설치하지 않아도 최신 정보가 보입니다. APK는 [Releases](https://github.com/hwet-j/my_travel_info/releases)에서 받습니다.
 
 ## 웹 페이지
 
@@ -53,4 +61,4 @@ templates/               새 나라·도시·여행을 만들 때 복사할 빈 
 python3 site/build.py
 ```
 
-도시 README, KML, 웹 페이지가 한 번에 다시 만들어집니다. 빠진 값, 코드 중복, 동선의 없는 코드가 있으면 오류를 보여 주고 멈춥니다.
+도시 README, KML, 웹 페이지, 앱 데이터(`data/`)가 한 번에 다시 만들어집니다. 푸시하면 앱에도 반영됩니다. 빠진 값, 코드 중복, 동선의 없는 코드가 있으면 오류를 보여 주고 멈춥니다.

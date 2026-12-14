@@ -8,10 +8,11 @@
   countries/<나라>/cities/<도시>/<도시>.kml 구글 '내 지도' 가져오기용
   site/index.html                         휴대폰용 웹 페이지 (claude.ai 아티팩트용)
   docs/index.html                         같은 페이지 (GitHub Pages용)
+  data/index.json, data/cities/*.json     앱(APK)이 GitHub에서 읽어 가는 데이터
 
 실행: python3 site/build.py
 """
-import html, json, pathlib, sys
+import datetime, hashlib, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO_URL = "https://github.com/hwet-j/my_travel_info/blob/HEAD"  # HEAD = 저장소 기본 브랜치
@@ -122,6 +123,45 @@ def site_data(countries):
     return out
 
 
+def trip_summary(readme):
+    text = readme.read_text()
+    title = next((l[2:].strip() for l in text.splitlines() if l.startswith("# ")), readme.parent.name)
+    status = re.search(r"^\| 상태 \| (.+?) \|", text, re.M)
+    return {"id": readme.parent.name, "title": title, "status": status.group(1).strip() if status else "",
+            "url": f"{REPO_URL}/{readme.relative_to(ROOT).as_posix()}"}
+
+
+def app_data(countries):
+    """앱(APK)이 GitHub에서 읽는 데이터: data/index.json + data/cities/<나라>-<도시>.json"""
+    out = ROOT / "data"; (out / "cities").mkdir(parents=True, exist_ok=True)
+    index = {"schema": 1, "seasons": SEASONS, "levels": LEVELS, "categories": CATS, "countries": []}
+    files = {}
+    for c in countries:
+        ce = {"id": c["id"], "name": c["name"], "currency": c.get("currency", ""), "info": c.get("info", []),
+              "seasons": c.get("seasons", {}), "booking": c.get("booking", []), "cities": [],
+              "trips": [trip_summary(t) for t in sorted(c["dir"].glob("trips/*/README.md"))]}
+        for city in c["cities"]:
+            d = {k: v for k, v in city.items() if k not in ("dir", "trips")}
+            d["kml"] = f"{REPO_URL}/{(city['dir'] / (city['id'] + '.kml')).relative_to(ROOT).as_posix()}"
+            name = f"cities/{c['id']}-{city['id']}.json"
+            files[name] = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+            ce["cities"].append({"id": city["id"], "name": city["name"], "nameLocal": city.get("nameLocal", ""),
+                                 "color": city.get("color", ""), "summary": city.get("summary", ""),
+                                 "placeCount": len(city["places"]), "file": name})
+        index["countries"].append(ce)
+    body = json.dumps(index, ensure_ascii=False, sort_keys=True) + "".join(files[k] for k in sorted(files))
+    version = hashlib.sha1(body.encode()).hexdigest()[:12]
+    old = out / "index.json"
+    prev = json.loads(old.read_text()) if old.exists() else {}
+    index["version"] = version
+    index["updatedAt"] = prev.get("updatedAt") if prev.get("version") == version else datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for f in (out / "cities").glob("*.json"):
+        if f"cities/{f.name}" not in files: f.unlink()
+    for name, text in files.items(): (out / name).write_text(text)
+    old.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")
+    return version
+
+
 def main():
     countries = load()
     for c in countries:
@@ -136,6 +176,7 @@ def main():
     head, body = page.split("<style>", 1)
     (docs / "index.html").write_text('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + head + "<style>" + body.split("</style>", 1)[0] + "</style>\n</head>\n<body>\n" + body.split("</style>", 1)[1] + "</body>\n</html>\n")
     (docs / ".nojekyll").write_text("")
+    print("data version", app_data(countries))
     for c in countries:
         print(c["name"], {city["name"]: len(city["places"]) for city in c["cities"]})
 
