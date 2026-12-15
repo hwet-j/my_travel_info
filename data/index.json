@@ -85,7 +85,7 @@
      "nameLocal": "大阪",
      "color": "#d93a26",
      "summary": "대도시 관광, 쇼핑, USJ, 야경. 겨울엔 일루미네이션과 크리스마스 마켓",
-     "placeCount": 72,
+     "placeCount": 85,
      "file": "cities/japan-osaka.json"
     },
     {
@@ -94,7 +94,7 @@
      "nameLocal": "福岡",
      "color": "#e06a00",
      "summary": "작고 편한 도시, 먹방, 근교 온천. 겨울엔 모츠나베·미즈타키·굴구이",
-     "placeCount": 34,
+     "placeCount": 65,
      "file": "cities/japan-fukuoka.json"
     }
    ],
@@ -179,6 +179,6 @@
    ]
   }
  ],
- "version": "a460f045da85",
- "updatedAt": "2026-12-14T21:44:39Z"
+ "version": "4915386979f3",
+ "updatedAt": "2026-12-15T05:54:40Z"
 }

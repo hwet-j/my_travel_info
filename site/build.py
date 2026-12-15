@@ -97,6 +97,7 @@ def city_readme(country, city):
             if p.get("station"): name += f"<br>🚉 {p['station']}"
             if p.get("items"): name += "<br>" + ", ".join(a + (f" {b}" if b else "") for a, b in p["items"])
             if p.get("tip"): name += f"<br>팁: {p['tip']}"
+            if p.get("phone"): name += f"<br>☎ {p['phone']}"
             chk = LEVELS[p["level"]] + (f" {p['checked']}" if p.get("checked") else "")
             if p.get("src"): chk += "<br>" + ", ".join(f"[{a}]({b})" for a, b in p["src"])
             L.append(f"| {p['id']} | {cell(name)} | {cell(p['area'])} | {cell(p['go'])} | {cell(p['stay'])} | {cell(biz)} | {cell(p['pro'])} | {cell(p['con'])} | {cell(chk)} |")

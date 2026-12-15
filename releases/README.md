@@ -2,7 +2,8 @@
 
 | 버전 | 파일 | 날짜 | 바뀐 점 |
 |---|---|---|---|
-| 1.1.0 | [travel-note.apk](https://github.com/hwet-j/my_travel_info/raw/HEAD/releases/travel-note.apk) | 2026-12-14 | 일정 만들기·편집, 메뉴·역·키워드 검색, 지도, 근처 장소, 환율·체크리스트 |
+| 1.2.0 | [travel-note.apk](https://github.com/hwet-j/my_travel_info/raw/HEAD/releases/travel-note.apk) | 2026-12-15 | 장소 상세에 주소·전화(눌러서 +81로 바로 걸기) 표시 |
+| 1.1.0 | (교체됨) | 2026-12-14 | 일정 만들기·편집, 메뉴·역·키워드 검색, 지도, 근처 장소, 환율·체크리스트 |
 | 1.0.0 | (교체됨) | 2026-12-14 | 첫 버전 |
 
 ## 설치

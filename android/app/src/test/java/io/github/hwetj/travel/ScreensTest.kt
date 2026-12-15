@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -59,6 +60,16 @@ class ScreensTest {
         shot("07-search-menu")
         rule.onNode(hasSetTextAction()).performTextInput(" 하카타")
         shot("08-search-two-words")
+    }
+
+    @Test fun placeContact() {
+        rule.waitText("여행 노트")
+        rule.onNodeWithText("검색").performClick()
+        rule.onNode(hasSetTextAction()).performTextInput("닭껍질")
+        rule.onNodeWithText("가와야 게고점 (닭껍질 꼬치)").performClick()
+        shot("16-place-new")
+        rule.onNodeWithText("092-", substring = true).performScrollTo()
+        shot("17-place-contact")
     }
 
     @Test fun plans() {

@@ -102,6 +102,8 @@ data class Place(
     val tags: List<String>,
     val items: List<Item>,
     val tip: String,
+    val phone: String,
+    val address: String,
     val lat: Double?,
     val lng: Double?,
 ) {
@@ -191,6 +193,7 @@ fun parseCity(o: JSONObject, countryId: String): City {
                     Item(a.optString(0), a.optString(1))
                 },
                 tip = p.str("tip"),
+                phone = p.str("phone"), address = p.str("address"),
                 lat = p.dbl("lat"), lng = p.dbl("lng"),
             )
         },

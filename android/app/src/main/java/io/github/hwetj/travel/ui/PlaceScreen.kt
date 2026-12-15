@@ -1,5 +1,7 @@
 package io.github.hwetj.travel.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -135,6 +137,15 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (place.station.isNotEmpty()) LabeledLine("가까운 역", place.station, MaterialTheme.colorScheme.onSurfaceVariant)
                 LabeledLine("위치", place.area, MaterialTheme.colorScheme.onSurfaceVariant)
+                if (place.address.isNotEmpty()) LabeledLine("주소", place.address, MaterialTheme.colorScheme.onSurfaceVariant)
+                if (place.phone.isNotEmpty()) {
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + intlPhone(place.phone)))) }
+                    }, verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("전화", style = SmallLabel, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(62.dp).padding(top = 3.dp))
+                        Text(place.phone, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, textDecoration = TextDecoration.Underline, modifier = Modifier.weight(1f))
+                    }
+                }
             }
 
             if (place.tip.isNotEmpty() || place.note.isNotEmpty()) {
@@ -217,4 +228,10 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
             adding = false
         }
     }
+}
+
+/** 일본 국내 번호(092-…)를 해외에서 걸 수 있는 +81 형식으로 바꿉니다. */
+internal fun intlPhone(p: String): String {
+    val d = p.filter { it.isDigit() || it == '+' }
+    return if (d.startsWith("0")) "+81" + d.drop(1) else d
 }
