@@ -94,7 +94,7 @@
      "nameLocal": "福岡",
      "color": "#e06a00",
      "summary": "작고 편한 도시, 먹방, 근교 온천. 겨울엔 모츠나베·미즈타키·굴구이",
-     "placeCount": 65,
+     "placeCount": 71,
      "file": "cities/japan-fukuoka.json"
     }
    ],
@@ -166,8 +166,8 @@
    "trips": [
     {
      "id": "2026-winter-fukuoka",
-     "title": "2026 겨울 후쿠오카 (2인, 3박 4일)",
-     "status": "계획 중 (항공편·숙소 미정)",
+     "title": "2027년 1월 후쿠오카 (3박 4일, 단체 식사 2회 + 혼자 자유 일정)",
+     "status": "일정 확정 (1/6~1/9), 1/8 단체 저녁 예약 완료",
      "url": "https://github.com/hwet-j/my_travel_info/blob/HEAD/countries/japan/trips/2026-winter-fukuoka/README.md"
     },
     {
@@ -179,6 +179,6 @@
    ]
   }
  ],
- "version": "4915386979f3",
- "updatedAt": "2026-12-15T05:54:40Z"
+ "version": "32cffd95a224",
+ "updatedAt": "2026-12-18T01:03:31Z"
 }

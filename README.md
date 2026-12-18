@@ -6,14 +6,14 @@
 
 | 나라 | 도시 | 계절 | 여행 | 테마 |
 |---|---|---|---|---|
-| [일본](countries/japan/README.md) | [오사카](countries/japan/cities/osaka/README.md) · [후쿠오카](countries/japan/cities/fukuoka/README.md) | [겨울](countries/japan/seasons/winter.md) | [2026 겨울 오사카](countries/japan/trips/2026-winter-osaka/README.md) · [2026 겨울 후쿠오카](countries/japan/trips/2026-winter-fukuoka/README.md) | [치이카와 굿즈샵](countries/japan/themes/chiikawa.md) |
+| [일본](countries/japan/README.md) | [오사카](countries/japan/cities/osaka/README.md) · [후쿠오카](countries/japan/cities/fukuoka/README.md) | [겨울](countries/japan/seasons/winter.md) | [2026 겨울 오사카](countries/japan/trips/2026-winter-osaka/README.md) · [2027년 1월 후쿠오카](countries/japan/trips/2026-winter-fukuoka/README.md) | [치이카와 굿즈샵](countries/japan/themes/chiikawa.md) |
 
 ## 여행별 현황
 
 | 여행 | 시기 | 상태 | 인원·기간 | 1인 예상 경비 (항공·숙박 제외) |
 |---|---|---|---|---|
 | [2026 겨울 오사카](countries/japan/trips/2026-winter-osaka/README.md) | 2026 겨울 | 계획 중 | 2인, 3박 4일 | 약 4~5.5만 엔 (USJ 익스프레스 포함 시 5.5~7만) |
-| [2026 겨울 후쿠오카](countries/japan/trips/2026-winter-fukuoka/README.md) | 2026 겨울 | 계획 중 | 2인, 3박 4일 | 약 3~4.5만 엔 (료칸 1박 시 +2~4만) |
+| [2027년 1월 후쿠오카](countries/japan/trips/2026-winter-fukuoka/README.md) | 2027-01-06~09 | 일정 확정 | 단체 식사 2회 + 혼자, 3박 4일 | 혼자 쓰는 돈 약 3.2~3.8만 엔 (단체 식사 제외) |
 
 ## 폴더 구조
 
