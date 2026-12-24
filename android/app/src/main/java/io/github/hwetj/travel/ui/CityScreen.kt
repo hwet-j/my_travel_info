@@ -186,7 +186,7 @@ private fun PlacesTab(vm: TravelViewModel, data: TravelData, city: City, accent:
                         }
                     }
                     items(ps, key = { it.id }) { p ->
-                        PlaceRow(city, p, "${city.key}:${p.id}" in stars, { vm.toggleStar("${city.key}:${p.id}") }, { nav.place(city.key, p.id) })
+                        PlaceRow(city, p, "${city.key}:${p.id}" in stars, { vm.toggleStar("${city.key}:${p.id}") }, { nav.place(city.key, p.id) }, vm = vm)
                     }
                 }
             }
@@ -195,7 +195,7 @@ private fun PlacesTab(vm: TravelViewModel, data: TravelData, city: City, accent:
                 Text("${list.size}곳", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
             }
             items(list, key = { it.id }) { p ->
-                PlaceRow(city, p, "${city.key}:${p.id}" in stars, { vm.toggleStar("${city.key}:${p.id}") }, { nav.place(city.key, p.id) }, reason = reasons[p.id].orEmpty())
+                PlaceRow(city, p, "${city.key}:${p.id}" in stars, { vm.toggleStar("${city.key}:${p.id}") }, { nav.place(city.key, p.id) }, reason = reasons[p.id].orEmpty(), vm = vm)
             }
         }
     }

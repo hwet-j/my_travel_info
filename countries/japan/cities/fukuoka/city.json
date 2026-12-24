@@ -174,6 +174,10 @@
   [
    "KEP 고속도로 패스",
    "2일 6,200 / 3일 8,400 / 4일 10,600엔 ✔, 2027-03-31 판매 종료 ✔. 렌터카 회사에서 신청"
+  ],
+  [
+   "먹고 싶은 것",
+   "사과사탕: 링고도(M28) / 로손 명란 오니기리 225엔 ✔ (M29) / 간식: 우메가에모찌(M30), 딸기 찹쌀떡(M32), 명란 바게트(M31) / 초밥: 효탄스시(M11), 다츠미 스시(M26) / 회: 오징어 활어회(M25), 참깨 고등어(M22)"
   ]
  ],
  "seasons": {
@@ -309,6 +313,24 @@
     "K31",
     "M16",
     "M14"
+   ]
+  },
+  {
+   "name": "게고 사과사탕 + 텐진 카페",
+   "time": "2시간",
+   "stops": [
+    "K5",
+    "CF2",
+    "M28"
+   ]
+  },
+  {
+   "name": "다자이후 떡 간식",
+   "time": "반나절",
+   "stops": [
+    "K7",
+    "M30",
+    "K26"
    ]
   }
  ],
@@ -809,7 +831,13 @@
      "무료"
     ]
    ],
-   "tip": "4시부터 22시까지 참배 가능"
+   "tip": "4시부터 22시까지 참배 가능",
+   "img": {
+    "f": "97d7c7540a.jpg",
+    "by": "Pontafon",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kushidajinjafukuoka01.jpg"
+   }
   },
   {
    "id": "K2",
@@ -854,7 +882,13 @@
      ""
     ]
    ],
-   "tip": "분수 쇼는 정시마다"
+   "tip": "분수 쇼는 정시마다",
+   "img": {
+    "f": "94f0be5125.jpg",
+    "by": "Fukuoka Photo",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Canalcityhakata2019.jpg"
+   }
   },
   {
    "id": "K3",
@@ -897,7 +931,13 @@
      ""
     ]
    ],
-   "tip": "12/25까지. 평일은 16시부터"
+   "tip": "12/25까지. 평일은 16시부터",
+   "img": {
+    "f": "3264946e3c.jpg",
+    "by": "ぱちょぴ",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:JR_Hakata_City_2011_Jan.jpg"
+   }
   },
   {
    "id": "K4",
@@ -944,7 +984,13 @@
      ""
     ]
    ],
-   "tip": "현금 준비. 비·강풍엔 쉼. 자리 오래 차지하지 않기"
+   "tip": "현금 준비. 비·강풍엔 쉼. 자리 오래 차지하지 않기",
+   "img": {
+    "f": "4f0c181587.jpg",
+    "by": "ｍｍｒｙ0241",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nakasu-yatai.JPG"
+   }
   },
   {
    "id": "K5",
@@ -989,7 +1035,13 @@
      ""
     ]
    ],
-   "tip": "치이카와랜드(CF1)는 위쪽 PARCO 8층"
+   "tip": "치이카와랜드(CF1)는 위쪽 PARCO 8층",
+   "img": {
+    "f": "ff729c9ce7.jpg",
+    "by": "MaedaAkihiko",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tenjin-underground-mall.jpg"
+   }
   },
   {
    "id": "K6",
@@ -1035,7 +1087,13 @@
      "250엔"
     ]
    ],
-   "tip": "일본정원은 월요일 휴무"
+   "tip": "일본정원은 월요일 휴무",
+   "img": {
+    "f": "fc82f2015b.jpg",
+    "by": "STA3816",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ohori_Park_02.jpg"
+   }
   },
   {
    "id": "K7",
@@ -1084,7 +1142,13 @@
      ""
     ]
    ],
-   "tip": "겨울엔 18:30 폐문. 정월엔 매우 붐빔. 1/7 밤 21시경 '오니스베' 불 축제"
+   "tip": "겨울엔 18:30 폐문. 정월엔 매우 붐빔. 1/7 밤 21시경 '오니스베' 불 축제",
+   "img": {
+    "f": "b4b0bf46a2.jpg",
+    "by": "ScribblingGeek",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Dazaifu_Tenmangu_Shrine_Honden_(Main_Prayer_Hall).jpg"
+   }
   },
   {
    "id": "K8",
@@ -1125,7 +1189,13 @@
      ""
     ]
    ],
-   "tip": "렌터카가 편함. 일몰 시간이 가장 예쁨"
+   "tip": "렌터카가 편함. 일몰 시간이 가장 예쁨",
+   "img": {
+    "f": "de21fbbc47.jpg",
+    "by": "Okojisan",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%E7%B3%B8%E5%B3%B6%E5%B8%82%E6%A1%9C%E4%BA%95%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6.jpg"
+   }
   },
   {
    "id": "K9",
@@ -1171,7 +1241,13 @@
      ""
     ]
    ],
-   "tip": "아침 긴린코 물안개가 유명. 버스는 사전 예약"
+   "tip": "아침 긴린코 물안개가 유명. 버스는 사전 예약",
+   "img": {
+    "f": "2f90f8cb7a.jpg",
+    "by": "by Reggaeman",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Lake_Kinrin.JPG"
+   }
   },
   {
    "id": "K10",
@@ -1211,7 +1287,13 @@
      "2,200엔"
     ]
    ],
-   "tip": "공통권 2일 유효"
+   "tip": "공통권 2일 유효",
+   "img": {
+    "f": "377a8eec46.jpg",
+    "by": "Bpcon98",
+    "lic": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Umi_Jigoku_(Sea_Hell)_in_Beppu.jpg"
+   }
   },
   {
    "id": "K11",
@@ -1250,7 +1332,13 @@
      ""
     ]
    ],
-   "tip": "고쿠라까지 신칸센이면 빠름"
+   "tip": "고쿠라까지 신칸센이면 빠름",
+   "img": {
+    "f": "0b6cdf1dca.jpg",
+    "by": "jason199567",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85%E6%AD%A3%E9%9D%A2.jpg"
+   }
   },
   {
    "id": "K12",
@@ -1297,7 +1385,13 @@
      ""
     ]
    ],
-   "tip": "겨울엔 고타츠(이불 난로)가 있는 배"
+   "tip": "겨울엔 고타츠(이불 난로)가 있는 배",
+   "img": {
+    "f": "7d1a827d05.jpg",
+    "by": "663highland",
+    "lic": "CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Fukuoka_Yanagawa03bs3200.jpg"
+   }
   },
   {
    "id": "K13",
@@ -1339,7 +1433,15 @@
      "2,400엔~"
     ]
    ],
-   "tip": "페이페이돔 옆 BOSS E・ZO 안"
+   "tip": "페이페이돔 옆 BOSS E・ZO 안",
+   "img": {
+    "f": "92caeea760.jpg",
+    "by": "Nryate",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fukuoka_Skyline_of_Seaside_Momochi.jpg",
+    "ref": true,
+    "cap": "모모치 해변 지역"
+   }
   },
   {
    "id": "K14",
@@ -1384,7 +1486,13 @@
      "무료"
     ]
    ],
-   "tip": "생일 전후 3일은 본인 무료 (증명서)"
+   "tip": "생일 전후 3일은 본인 무료 (증명서)",
+   "img": {
+    "f": "806d5dec21.jpg",
+    "by": "陳 ポーハン",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fukuoka_Tower_2010-01-18.jpg"
+   }
   },
   {
    "id": "M1",
@@ -1430,7 +1538,15 @@
      ""
     ]
    ],
-   "tip": "새벽 3시까지. 면 굵기(카타사) 선택"
+   "tip": "새벽 3시까지. 면 굵기(카타사) 선택",
+   "img": {
+    "f": "025f75729a.jpg",
+    "by": "Hykw-a4",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hakataramen222.jpg",
+    "ref": true,
+    "cap": "하카타 라멘"
+   }
   },
   {
    "id": "M2",
@@ -1471,7 +1587,15 @@
      ""
     ]
    ],
-   "tip": "국물이 아주 진함"
+   "tip": "국물이 아주 진함",
+   "img": {
+    "f": "bdaebf5364.jpg",
+    "by": "Masahiko OHKUBO",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hakata-style_ramen.jpg",
+    "ref": true,
+    "cap": "하카타 라멘"
+   }
   },
   {
    "id": "M3",
@@ -1521,7 +1645,13 @@
      ""
     ]
    ],
-   "tip": "24시간. 1층에 '이치란 야타이'도 있음"
+   "tip": "24시간. 1층에 '이치란 야타이'도 있음",
+   "img": {
+    "f": "fd71ad457f.jpg",
+    "by": "そらみみ",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Headquarters_of_Ichiran_Ramen.jpg"
+   }
   },
   {
    "id": "M4",
@@ -1567,7 +1697,15 @@
      ""
     ]
    ],
-   "tip": "마무리로 짬뽕면이나 죽을 넣어 먹음"
+   "tip": "마무리로 짬뽕면이나 죽을 넣어 먹음",
+   "img": {
+    "f": "a53a56840c.jpg",
+    "by": "w:ja:利用者:Hykw-a4",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Motsunabe.jpg",
+    "ref": true,
+    "cap": "모츠나베"
+   }
   },
   {
    "id": "M5",
@@ -1612,7 +1750,15 @@
      ""
     ]
    ],
-   "tip": "B1 카운터점은 16시 이후 자리값 380엔"
+   "tip": "B1 카운터점은 16시 이후 자리값 380엔",
+   "img": {
+    "f": "a53a56840c.jpg",
+    "by": "w:ja:利用者:Hykw-a4",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Motsunabe.jpg",
+    "ref": true,
+    "cap": "모츠나베"
+   }
   },
   {
    "id": "M6",
@@ -1657,7 +1803,15 @@
      ""
     ]
    ],
-   "tip": "첫 국물은 그대로 마셔 보는 게 정석"
+   "tip": "첫 국물은 그대로 마셔 보는 게 정석",
+   "img": {
+    "f": "293efb5285.jpg",
+    "by": "Diego Delso",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Restaurante-shabu-shabu-Yokohama19.jpg",
+    "ref": true,
+    "cap": "전골"
+   }
   },
   {
    "id": "M7",
@@ -1698,7 +1852,15 @@
      ""
     ]
    ],
-   "tip": "좁아서 2인이 가기 좋음"
+   "tip": "좁아서 2인이 가기 좋음",
+   "img": {
+    "f": "51b818cfe8.jpg",
+    "by": "작가 표기 없음",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Potstickers_RTE.jpg",
+    "ref": true,
+    "cap": "군만두"
+   }
   },
   {
    "id": "M8",
@@ -1739,7 +1901,15 @@
      "약 800엔"
     ]
    ],
-   "tip": "지하점은 현금만"
+   "tip": "지하점은 현금만",
+   "img": {
+    "f": "f0c7365084.jpg",
+    "by": "Nissy-KITAQ",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hakata_udon.JPG",
+    "ref": true,
+    "cap": "하카타 우동"
+   }
   },
   {
    "id": "M9",
@@ -1836,7 +2006,15 @@
      ""
     ]
    ],
-   "tip": "더러워져도 되는 옷. 겉옷은 비닐에 넣어 두기"
+   "tip": "더러워져도 되는 옷. 겉옷은 비닐에 넣어 두기",
+   "img": {
+    "f": "e5757113ca.jpg",
+    "by": "DJC1970",
+    "lic": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Chargrilled_oysters.jpg",
+    "ref": true,
+    "cap": "굴구이"
+   }
   },
   {
    "id": "M11",
@@ -1876,7 +2054,15 @@
      ""
     ]
    ],
-   "tip": "같은 계열 회전초밥점(솔라리아 스테이지 B2)도 있음"
+   "tip": "같은 계열 회전초밥점(솔라리아 스테이지 B2)도 있음",
+   "img": {
+    "f": "8da1ab5025.jpg",
+    "by": "Yumi Kimura",
+    "lic": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Various_sushi,_beautiful_October_night_at_midnight.jpg",
+    "ref": true,
+    "cap": "초밥"
+   }
   },
   {
    "id": "M12",
@@ -1917,7 +2103,15 @@
      "46g 약 103엔"
     ]
    ],
-   "tip": "구운 직후가 가장 맛있음"
+   "tip": "구운 직후가 가장 맛있음",
+   "img": {
+    "f": "ee293918a3.jpg",
+    "by": "JidGom",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Croissant.jpg",
+    "ref": true,
+    "cap": "크루아상"
+   }
   },
   {
    "id": "M13",
@@ -1956,7 +2150,15 @@
      ""
     ]
    ],
-   "tip": "역 바로 앞이라 이동 전 식사로 좋음"
+   "tip": "역 바로 앞이라 이동 전 식사로 좋음",
+   "img": {
+    "f": "ec9b12bf0d.jpg",
+    "by": "ume-y",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg",
+    "ref": true,
+    "cap": "오코노미야키"
+   }
   },
   {
    "id": "H11",
@@ -1996,7 +2198,13 @@
      "1,000엔"
     ]
    ],
-   "tip": "14:30까지라 오전에 도착하는 게 좋음"
+   "tip": "14:30까지라 오전에 도착하는 게 좋음",
+   "img": {
+    "f": "e82a3e2fe4.jpg",
+    "by": "Yasuhiro from Tokyo, Japan",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Yufuin_Onsen_-Mus%C5%8Den_02.jpg"
+   }
   },
   {
    "id": "H12",
@@ -2040,7 +2248,13 @@
      "1,500엔"
     ]
    ],
-   "tip": "셋째 수요일 휴무"
+   "tip": "셋째 수요일 휴무",
+   "img": {
+    "f": "10a89f76ee.jpg",
+    "by": "大分帰省中",
+    "lic": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Beppu_Takegawara_Onsen_1.jpg"
+   }
   },
   {
    "id": "H13",
@@ -2086,7 +2300,13 @@
      "1,300~1,500엔"
     ]
    ],
-   "tip": "버스 편수가 적어 1박 추천"
+   "tip": "버스 편수가 적어 1박 추천",
+   "img": {
+    "f": "36373bdffa.jpg",
+    "by": "hiroooooki from Tokyo, Japan",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kurokawa_Onsen_-%E6%B8%A9%E6%B3%89%E8%A1%97.jpg"
+   }
   },
   {
    "id": "H14",
@@ -2131,7 +2351,13 @@
      "무료"
     ]
    ],
-   "tip": "12월 중순 점검 휴무"
+   "tip": "12월 중순 점검 휴무",
+   "img": {
+    "f": "c5e51a3a6f.jpg",
+    "by": "Atsasebo",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Takeoonsen_rohmon.jpg"
+   }
   },
   {
    "id": "H15",
@@ -2176,7 +2402,15 @@
      ""
     ]
    ],
-   "tip": "목요일 휴무"
+   "tip": "목요일 휴무",
+   "img": {
+    "f": "36373bdffa.jpg",
+    "by": "hiroooooki from Tokyo, Japan",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kurokawa_Onsen_-%E6%B8%A9%E6%B3%89%E8%A1%97.jpg",
+    "ref": true,
+    "cap": "규슈의 온천 마을"
+   }
   },
   {
    "id": "H16",
@@ -2217,7 +2451,15 @@
      "350/450엔"
     ]
    ],
-   "tip": "다자이후와 같은 날 묶기 좋음"
+   "tip": "다자이후와 같은 날 묶기 좋음",
+   "img": {
+    "f": "10a89f76ee.jpg",
+    "by": "大分帰省中",
+    "lic": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Beppu_Takegawara_Onsen_1.jpg",
+    "ref": true,
+    "cap": "규슈의 대중 온천"
+   }
   },
   {
    "id": "CF1",
@@ -2265,7 +2507,13 @@
      ""
     ]
    ],
-   "tip": "후쿠오카 유일 상설점이라 주말엔 붐빔"
+   "tip": "후쿠오카 유일 상설점이라 주말엔 붐빔",
+   "img": {
+    "f": "bbcc6641da.jpg",
+    "by": "新幹線",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fukuoka-Parco_20180916.jpg"
+   }
   },
   {
    "id": "K15",
@@ -2307,7 +2555,13 @@
    ],
    "checked": "2026-12-15",
    "closed": "",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "9fa80a282e.jpg",
+    "by": "Suicasmo",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fukuoka_Castle_20221231.jpg"
+   }
   },
   {
    "id": "K16",
@@ -2354,7 +2608,13 @@
      "https://museum.city.fukuoka.jp/"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "89e001eb6d.jpg",
+    "by": "Nkmr844",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:FukuokaCity_Museum_2018.jpg"
+   }
   },
   {
    "id": "K17",
@@ -2401,7 +2661,15 @@
     ]
    ],
    "checked": "2026-12-15",
-   "closed": ""
+   "closed": "",
+   "img": {
+    "f": "b61807eb46.jpg",
+    "by": "Hirho",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Noko_hunadamari_20210922.jpg",
+    "ref": true,
+    "cap": "노코노시마 선착장"
+   }
   },
   {
    "id": "K18",
@@ -2448,7 +2716,13 @@
      "https://www.walkerplus.com/"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "b834876693.jpg",
+    "by": "そらみみ (Soramimi)",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Marine_World_Uminonakamichi_2.JPG"
+   }
   },
   {
    "id": "K19",
@@ -2489,7 +2763,13 @@
     ]
    ],
    "checked": "2026-12-15",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "a427749748.jpg",
+    "by": "ぱちょぴ（pacyopi）",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hakata_port_tower_2011.jpg"
+   }
   },
   {
    "id": "K20",
@@ -2531,7 +2811,13 @@
     ]
    ],
    "checked": "2026-12-15",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "3f4ac891b0.jpg",
+    "by": "Saigen Jiro",
+    "lic": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sumiyoshi-jinja_(Fukuoka)_haiden-1.JPG"
+   }
   },
   {
    "id": "K21",
@@ -2569,7 +2855,13 @@
    ],
    "checked": "2026-12-15",
    "closed": "",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "fc8a11900f.jpg",
+    "by": "Pontafon",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Touchouji01.jpg"
+   }
   },
   {
    "id": "K22",
@@ -2620,7 +2912,13 @@
      "https://www.crossroadfukuoka.jp/spot/10019"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "4f508904e4.jpg",
+    "by": "そらみみ",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hakata-Machiya_Furusato_Museum_20170918.jpg"
+   }
   },
   {
    "id": "K23",
@@ -2661,7 +2959,13 @@
     ]
    ],
    "checked": "2026-12-15",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "f0321ad34f.jpg",
+    "by": "Benford Choi",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%E3%82%A2%E3%82%AF%E3%83%AD%E3%82%B9%E7%A6%8F%E5%B2%A1_(Acros_Fukuoka)_-_panoramio.jpg"
+   }
   },
   {
    "id": "K24",
@@ -2700,7 +3004,13 @@
    ],
    "checked": "2026-12-15",
    "closed": "",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "f685199d1e.jpg",
+    "by": "そらみみ (Soramimi)",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ferris_wheel_and_nemophila_in_Umino_Nakamichi_Seaside_Park.JPG"
+   }
   },
   {
    "id": "K25",
@@ -2741,7 +3051,13 @@
    ],
    "checked": "2026-12-15",
    "closed": "",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "b61b273af6.jpg",
+    "by": "Saigen Jiro",
+    "lic": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Shikanoshima_Island,_enkei.jpg"
+   }
   },
   {
    "id": "K26",
@@ -2784,7 +3100,13 @@
     ]
    ],
    "checked": "2026-12-15",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "3db33d7852.jpg",
+    "by": "ノボホショコロトソ",
+    "lic": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kyushu_National_Museum_%E4%B9%9D%E5%B7%9E%E5%9B%BD%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8_01.jpg"
+   }
   },
   {
    "id": "K27",
@@ -2830,7 +3152,15 @@
     ]
    ],
    "checked": "2026-12-15",
-   "closed": ""
+   "closed": "",
+   "img": {
+    "f": "dc734a1659.jpg",
+    "by": "STA3816",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nakasu02.jpg",
+    "ref": true,
+    "cap": "나카스 강변"
+   }
   },
   {
    "id": "K28",
@@ -2868,7 +3198,13 @@
     ]
    ],
    "checked": "2026-12-15",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "3ea3676fd7.jpg",
+    "by": "Pontafon",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Baysideplace001.jpg"
+   }
   },
   {
    "id": "K29",
@@ -2958,7 +3294,13 @@
     ]
    ],
    "checked": "2026-12-15",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "102396e703.jpg",
+    "by": "そらみみ (Soramimi)",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:View_of_Kangetsubashi_Bridge_from_Ukimido_Hall_of_Ohori_Park.JPG"
+   }
   },
   {
    "id": "K31",
@@ -3008,7 +3350,13 @@
     ]
    ],
    "checked": "2026-12-15",
-   "price": ""
+   "price": "",
+   "img": {
+    "f": "736b23db08.jpg",
+    "by": "LWY from Yanagibashi Rengo Ichiba in Haruyoshi, Chuo, Fukuok",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Yanagibashi_Rengo_Ichiba_by_LWY_in_Fukuoka.jpg"
+   }
   },
   {
    "id": "M14",
@@ -3059,7 +3407,15 @@
     ]
    ],
    "checked": "2026-12-15",
-   "closed": ""
+   "closed": "",
+   "img": {
+    "f": "4ff0272429.jpg",
+    "by": "No machine-readable author provided. Schellack assumed (base",
+    "lic": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Tonkotsu_ramen.JPG",
+    "ref": true,
+    "cap": "돈코츠 라멘"
+   }
   },
   {
    "id": "M15",
@@ -3106,7 +3462,15 @@
      "https://www.crossroadfukuoka.jp/"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "53d45eb35c.jpg",
+    "by": "Kanko* from Nagasaki, JAPAN",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:TonkotsuRamen.jpg",
+    "ref": true,
+    "cap": "돈코츠 라멘"
+   }
   },
   {
    "id": "M16",
@@ -3157,7 +3521,15 @@
      "https://www.gltjp.com/ja/directory/item/14415/"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "025f75729a.jpg",
+    "by": "Hykw-a4",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hakataramen222.jpg",
+    "ref": true,
+    "cap": "하카타 라멘"
+   }
   },
   {
    "id": "M17",
@@ -3208,7 +3580,15 @@
      "https://www.hotpepper.jp/strJ003776002/"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "761360528b.jpg",
+    "by": "Ocdp",
+    "lic": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Typical_yakitori_001.jpg",
+    "ref": true,
+    "cap": "닭꼬치"
+   }
   },
   {
    "id": "M18",
@@ -3258,7 +3638,15 @@
      "https://gurunavi.com/ja/f039800/rev/rst"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "91edc7dbf3.jpg",
+    "by": "663highland",
+    "lic": "CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Chikuyotei_Unadon01s2100.jpg",
+    "ref": true,
+    "cap": "장어덮밥"
+   }
   },
   {
    "id": "M19",
@@ -3305,7 +3693,15 @@
     ]
    ],
    "checked": "2026-12-15",
-   "closed": ""
+   "closed": "",
+   "img": {
+    "f": "f6bec8e1a2.jpg",
+    "by": "Yaco*",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tempura_01.jpg",
+    "ref": true,
+    "cap": "튀김"
+   }
   },
   {
    "id": "M20",
@@ -3356,7 +3752,15 @@
      "https://macaro-ni.jp/337?page=3"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "f0c7365084.jpg",
+    "by": "Nissy-KITAQ",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hakata_udon.JPG",
+    "ref": true,
+    "cap": "하카타 우동"
+   }
   },
   {
    "id": "M21",
@@ -3407,7 +3811,15 @@
     ]
    ],
    "checked": "2026-12-15",
-   "closed": ""
+   "closed": "",
+   "img": {
+    "f": "117b9940b9.jpg",
+    "by": "udono",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Udon_by_udono.jpg",
+    "ref": true,
+    "cap": "우동"
+   }
   },
   {
    "id": "M22",
@@ -3457,7 +3869,15 @@
      "https://gurunavi.com/ja/fbf5104/rev/rst"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "8b4da182ed.jpg",
+    "by": "MichaelMaggs",
+    "lic": "CC BY-SA 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Sashimi_for_sale.JPG",
+    "ref": true,
+    "cap": "회"
+   }
   },
   {
    "id": "CF2",
@@ -3503,7 +3923,15 @@
      "https://ssl.tabelog.com/en/fukuoka/A4001/A400103/40027221/"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "55ddb076cf.jpg",
+    "by": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Tamron 28-7",
+    "lic": "GFDL 1.2",
+    "url": "https://commons.wikimedia.org/wiki/File:Latte.jpg",
+    "ref": true,
+    "cap": "라테"
+   }
   },
   {
    "id": "CF3",
@@ -3545,7 +3973,15 @@
      "https://rurubu.jp/andmore/spot/80038189"
     ]
    ],
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "img": {
+    "f": "1c072567df.jpg",
+    "by": "Maxstein5",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Latte_with_winged_tulip_art.jpg",
+    "ref": true,
+    "cap": "라테"
+   }
   },
   {
    "id": "P1",
@@ -3583,7 +4019,13 @@
    ],
    "checked": "2026-12-15",
    "price": "",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "41d8efb38a.jpg",
+    "by": "Kittehakata",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:JR_Hakata_City_2016.jpg"
+   }
   },
   {
    "id": "P2",
@@ -3633,7 +4075,15 @@
    ],
    "checked": "2026-12-15",
    "closed": "",
-   "price": ""
+   "price": "",
+   "img": {
+    "f": "41d8efb38a.jpg",
+    "by": "Kittehakata",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:JR_Hakata_City_2016.jpg",
+    "ref": true,
+    "cap": "하카타역"
+   }
   },
   {
    "id": "P3",
@@ -3670,7 +4120,15 @@
    ],
    "checked": "2026-12-15",
    "price": "",
-   "items": []
+   "items": [],
+   "img": {
+    "f": "dc734a1659.jpg",
+    "by": "STA3816",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nakasu02.jpg",
+    "ref": true,
+    "cap": "나카스 거리"
+   }
   },
   {
    "id": "M23",
@@ -3732,7 +4190,15 @@
     ]
    ],
    "checked": "2026-12-18",
-   "closed": ""
+   "closed": "",
+   "img": {
+    "f": "f339281dec.jpg",
+    "by": "663highland",
+    "lic": "CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Kaiseki_Kai_Tsugaru_Owani_Onsen_Aomori_pref_Japan03s.jpg",
+    "ref": true,
+    "cap": "가이세키"
+   }
   },
   {
    "id": "M24",
@@ -3784,7 +4250,15 @@
      "https://r.gnavi.co.jp/f004700/"
     ]
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "img": {
+    "f": "293efb5285.jpg",
+    "by": "Diego Delso",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Restaurante-shabu-shabu-Yokohama19.jpg",
+    "ref": true,
+    "cap": "전골"
+   }
   },
   {
    "id": "M25",
@@ -3828,7 +4302,15 @@
      "https://r.gnavi.co.jp/mjeuvxs00000/"
     ]
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "img": {
+    "f": "8b4da182ed.jpg",
+    "by": "MichaelMaggs",
+    "lic": "CC BY-SA 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Sashimi_for_sale.JPG",
+    "ref": true,
+    "cap": "회"
+   }
   },
   {
    "id": "M26",
@@ -3880,7 +4362,15 @@
      "https://retty.me/restaurant/100000722005/"
     ]
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "img": {
+    "f": "dc0a73d0e7.jpg",
+    "by": "Nandaro",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sushi_Kanagawa_Japan_(2013).JPG",
+    "ref": true,
+    "cap": "초밥"
+   }
   },
   {
    "id": "M27",
@@ -3930,7 +4420,15 @@
      "https://ssl.tabelog.com/en/fukuoka/A4001/A400103/40050758/"
     ]
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "img": {
+    "f": "37418224a2.jpg",
+    "by": "ayustety from Tokyo, Japan",
+    "lic": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tonkatsu_by_ayustety_in_Tokyo.jpg",
+    "ref": true,
+    "cap": "돈카츠"
+   }
   },
   {
    "id": "K32",
@@ -3975,6 +4473,302 @@
    "checked": "2026-12-18",
    "closed": "",
    "items": []
+  },
+  {
+   "id": "M28",
+   "cat": "f",
+   "name": "링고도 게고점 (사과사탕)",
+   "q": "林檎堂 警固店",
+   "area": "게고",
+   "district": "tenjin",
+   "go": "지하철+도보 약 20분",
+   "stay": "15~20분",
+   "when": "오후",
+   "note": "구마모토에서 시작한 사과사탕(링고아메) 전문점. 기본 맛이 8가지",
+   "pro": "한 입 크기로 자른 컵이 있고 건물 안 의자와 테이블에서 바로 먹을 수 있음",
+   "con": "저녁 7시 반이면 닫음",
+   "hours": "11:00~19:30",
+   "closed": "부정기",
+   "price": "통째 600엔~, 컵 680엔~",
+   "address": "福岡市中央区警固1-15-38 CAITAC SQUARE GARDEN 1F",
+   "phone": "092-733-0505",
+   "station": "텐진미나미역·야쿠인오도리역 도보 10분",
+   "tags": [
+    "사과사탕",
+    "링고아메",
+    "링고",
+    "디저트",
+    "포장"
+   ],
+   "items": [
+    [
+     "플레인",
+     "통째 600엔~ / 컵 680엔~"
+    ],
+    [
+     "시나몬 슈거",
+     "통째 700엔~ / 컵 780엔~"
+    ],
+    [
+     "얼그레이",
+     "통째 700엔~ / 컵 780엔~"
+    ],
+    [
+     "더블베리 화이트초코",
+     "통째 800엔~ / 컵 880엔~"
+    ]
+   ],
+   "tip": "다이칸야마 Candy apple 텐진점은 공식 매장 목록에 후쿠오카가 없어 문을 닫은 것으로 보임. 사과사탕은 이곳이 확실함",
+   "level": "official",
+   "checked": "2026-12-24",
+   "src": [
+    [
+     "공식 매장 목록",
+     "https://ringo-dou.com/shops/"
+    ],
+    [
+     "공식 note (가격)",
+     "https://note.com/ringodou_/n/n708ee01314d2"
+    ]
+   ],
+   "lat": 33.5854,
+   "lng": 130.3945,
+   "img": {
+    "f": "83cad94062.jpg",
+    "by": "Constantin Barbu",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Candy_apples_in_a_row.jpg",
+    "ref": true,
+    "cap": "사과사탕"
+   }
+  },
+  {
+   "id": "M29",
+   "cat": "f",
+   "name": "로손 (숙성 명란 오니기리)",
+   "q": "ローソン 博多駅",
+   "area": "하카타역 주변",
+   "district": "hakata",
+   "go": "도보 약 3분",
+   "stay": "5분",
+   "when": "언제나 (아침·야식)",
+   "note": "데마키 오니기리 '숙성 가라시멘타이코'. 명란의 본고장에서 먹는 편의점 명란 삼각김밥",
+   "pro": "어디서나 살 수 있고 싸게 한 끼 해결",
+   "con": "매장마다 재고와 영업시간이 다름",
+   "hours": "매장마다 다름 (24시간인 곳이 많음)",
+   "price": "225엔 (세금 포함, 2026-09-29 인하)",
+   "station": "하카타역 주변 여러 곳",
+   "tags": [
+    "로손",
+    "편의점",
+    "명란",
+    "오니기리",
+    "삼각김밥",
+    "아침",
+    "야식"
+   ],
+   "items": [
+    [
+     "숙성 명란 (熟成辛子明太子)",
+     "225엔"
+    ],
+    [
+     "숙성 생명란 프리미엄 (熟成生たらこ)",
+     "275엔"
+    ]
+   ],
+   "tip": "제대로 된 명란 한 상은 원조 하카타 멘타이쥬(M9)에서",
+   "level": "official",
+   "checked": "2026-12-24",
+   "src": [
+    [
+     "로손 공식 오니기리 (가격)",
+     "https://www.lawson.co.jp/recommend/original/rice/"
+    ]
+   ],
+   "img": {
+    "f": "caf19f6d34.jpg",
+    "by": "Ocdp",
+    "lic": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Onigiri_002.jpg",
+    "ref": true,
+    "cap": "오니기리"
+   }
+  },
+  {
+   "id": "M30",
+   "cat": "f",
+   "name": "가사노야 (우메가에모찌)",
+   "q": "かさの家 太宰府",
+   "area": "다자이후 텐만구 참배길",
+   "district": "outskirts",
+   "go": "전철 약 50분",
+   "stay": "20~40분",
+   "when": "다자이후 구경 전후",
+   "note": "1922년에 문을 연 찻집. 갓 구운 팥떡 '우메가에모찌'",
+   "pro": "겉은 바삭하고 속은 뜨거운 팥이라 겨울에 특히 좋음. 말차와 앉아서 먹을 수 있음",
+   "con": "주말과 정월에는 줄이 김",
+   "hours": "9:00~18:00",
+   "closed": "연중무휴",
+   "price": "떡 1개 150엔, 말차 세트 650엔",
+   "address": "福岡県太宰府市宰府2-7-24",
+   "phone": "092-922-1010",
+   "station": "니시테쓰 다자이후역 도보 5분",
+   "tags": [
+    "우메가에모찌",
+    "떡",
+    "디저트",
+    "팥",
+    "다자이후",
+    "간식"
+   ],
+   "items": [
+    [
+     "우메가에모찌",
+     "150엔"
+    ],
+    [
+     "말차 세트",
+     "650엔"
+    ]
+   ],
+   "tip": "다자이후 텐만구(K7)와 한 묶음. 1월 초에는 참배객이 많으니 아침 일찍",
+   "level": "tourism",
+   "checked": "2026-12-24",
+   "src": [
+    [
+     "후쿠오카현 관광 (크로스로드)",
+     "https://www.crossroadfukuoka.jp/spot/10574"
+    ]
+   ],
+   "lat": 33.5195,
+   "lng": 130.5335,
+   "img": {
+    "f": "d37f454ff7.jpg",
+    "by": "Kyoww",
+    "lic": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Umegaemochi_in_Dazaifu.jpg"
+   }
+  },
+  {
+   "id": "M31",
+   "cat": "f",
+   "name": "다코멧카 (빵집)",
+   "q": "DACOMECCA 博多",
+   "area": "하카타역 앞",
+   "district": "hakata",
+   "go": "도보 약 5분",
+   "stay": "30분",
+   "when": "아침 일찍",
+   "note": "인기 빵집 아맘다코탄의 자매점. 명란 바게트와 숯불 소시지 빵",
+   "pro": "하카타역에서 가깝고 빵 종류가 많아 아침으로 좋음",
+   "con": "아침부터 줄이 생김",
+   "hours": "7:00~ (닫는 시간은 확인 못함)",
+   "price": "빵 약 300~600엔",
+   "address": "福岡市博多区博多駅前4-14-1",
+   "phone": "092-477-1050",
+   "station": "하카타역 도보 3~5분",
+   "tags": [
+    "빵",
+    "베이커리",
+    "명란",
+    "아침",
+    "명란바게트"
+   ],
+   "items": [
+    [
+     "명란 바게트 (明太フランス)",
+     ""
+    ],
+    [
+     "다코멧카 도그",
+     ""
+    ]
+   ],
+   "tip": "공식 사이트에서 미리 주문·결제하면 줄 서지 않고 받을 수 있음",
+   "level": "media",
+   "checked": "2026-12-24",
+   "src": [
+    [
+     "공식 (주소)",
+     "https://dacomecca.com/pages/shop"
+    ],
+    [
+     "まっぷる",
+     "https://www.mapple.net/spot/40013299/"
+    ]
+   ],
+   "lat": 33.5875,
+   "lng": 130.4192,
+   "img": {
+    "f": "ee293918a3.jpg",
+    "by": "JidGom",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Croissant.jpg",
+    "ref": true,
+    "cap": "빵"
+   }
+  },
+  {
+   "id": "M32",
+   "cat": "f",
+   "name": "스즈카케 본점 (딸기 찹쌀떡)",
+   "q": "鈴懸 本店 博多",
+   "area": "나카스카와바타",
+   "district": "hakata",
+   "go": "지하철 약 5분",
+   "stay": "30분",
+   "when": "오후 간식",
+   "note": "하카타의 화과자 가게. 겨울~봄에는 딸기 찹쌀떡, 본점 찻집에서는 파르페",
+   "pro": "선물용 과자도 예쁘고 찻집이 조용함",
+   "con": "딸기 찹쌀떡은 계절 상품이라 일찍 팔림",
+   "hours": "과자 가게 9:00~19:00 / 찻집 11:00~19:00 (매체 기준)",
+   "address": "福岡市博多区上川端町12-20 ふくぎん博多ビル1F",
+   "station": "나카스카와바타역 바로 연결",
+   "tags": [
+    "딸기찹쌀떡",
+    "화과자",
+    "디저트",
+    "카페",
+    "기념품"
+   ],
+   "items": [
+    [
+     "딸기 찹쌀떡 (苺大福, 겨울~봄)",
+     ""
+    ],
+    [
+     "스즈 파르페",
+     ""
+    ],
+    [
+     "스즈노모나카",
+     ""
+    ]
+   ],
+   "tip": "본점에 못 가면 하카타역 데이토스·잇핀도리, 이와타야·다이마루 지하에도 매장이 있음",
+   "level": "media",
+   "checked": "2026-12-24",
+   "src": [
+    [
+     "공식 매장 안내",
+     "https://www.suzukake.co.jp/shop"
+    ],
+    [
+     "ことりっぷ",
+     "https://co-trip.jp/article/75095/"
+    ]
+   ],
+   "lat": 33.5949,
+   "lng": 130.4067,
+   "img": {
+    "f": "52797f5c43.jpg",
+    "by": "Janine from Mililani, Hawaii, United States",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sexy_ichigo.jpg",
+    "ref": true,
+    "cap": "딸기 찹쌀떡"
+   }
   }
  ]
 }

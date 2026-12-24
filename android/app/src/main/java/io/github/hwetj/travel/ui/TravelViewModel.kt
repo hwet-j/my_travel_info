@@ -2,13 +2,19 @@ package io.github.hwetj.travel.ui
 
 import android.app.Application
 import android.content.Context
+import android.graphics.Bitmap
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.hwetj.travel.data.City
+import io.github.hwetj.travel.data.GooglePhoto
+import io.github.hwetj.travel.data.GooglePlaces
+import io.github.hwetj.travel.data.GoogleResult
 import io.github.hwetj.travel.data.ItineraryTemplate
+import io.github.hwetj.travel.data.Place
 import io.github.hwetj.travel.data.Plan
 import io.github.hwetj.travel.data.PlanDay
 import io.github.hwetj.travel.data.PlanStop
@@ -42,6 +48,33 @@ class TravelViewModel(app: Application) : AndroidViewModel(app) {
     var rateLoading by mutableStateOf(false); private set
     var checked by mutableStateOf(prefs.getStringSet("checked", emptySet()) ?: emptySet()); private set
     var customItems by mutableStateOf(loadCustomItems()); private set
+
+    // ---------------- 구글 별점 (메모리에만 보관) ----------------
+    private val places = GooglePlaces(app)
+    var googleKey by mutableStateOf(places.key); private set
+    val google = mutableStateMapOf<String, GoogleResult>()
+    val googlePhotos = mutableMapOf<String, Bitmap>()
+    private val googleLoading = mutableSetOf<String>()
+    val googleUsed: Int get() = places.used(GooglePlaces.SEARCH)
+    val appSha1: String get() = places.certSha1
+
+    fun saveGoogleKey(v: String) {
+        places.key = v
+        googleKey = places.key
+        google.clear(); googlePhotos.clear()
+    }
+
+    fun loadGoogle(key: String, place: Place) {
+        if (googleKey.isEmpty() || key in googleLoading || google[key].let { it is GoogleResult.Ok || it is GoogleResult.NotFound }) return
+        googleLoading += key
+        viewModelScope.launch {
+            google[key] = places.search(place)
+            googleLoading -= key
+        }
+    }
+
+    suspend fun loadGooglePhoto(p: GooglePhoto): Bitmap? =
+        googlePhotos[p.name] ?: places.photo(p)?.also { googlePhotos[p.name] = it }
 
     init {
         viewModelScope.launch {

@@ -32,7 +32,7 @@ fun SavedScreen(vm: TravelViewModel, data: TravelData, nav: Nav) {
         groups.forEach { (c, ps) ->
             item(key = "h-${c.key}") { SectionTitle("${c.name} ${ps.size}곳", Modifier.padding(horizontal = 20.dp)) }
             items(ps, key = { "${c.key}:${it.id}" }) { p ->
-                PlaceRow(c, p, true, { vm.toggleStar("${c.key}:${p.id}") }, { nav.place(c.key, p.id) })
+                PlaceRow(c, p, true, { vm.toggleStar("${c.key}:${p.id}") }, { nav.place(c.key, p.id) }, vm = vm)
             }
         }
     }

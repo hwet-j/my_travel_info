@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import io.github.hwetj.travel.data.City
 import io.github.hwetj.travel.data.Place
 import io.github.hwetj.travel.data.Row as DataRow
+import kotlinx.coroutines.delay
 
 fun openUrl(context: Context, url: String) {
     try {
@@ -148,12 +150,13 @@ fun PlaceRow(
     onClick: () -> Unit,
     reason: String = "",
     showCity: Boolean = false,
+    vm: TravelViewModel? = null,
 ) {
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CodeBadge(p.id, badgeColor(p.cat))
+        PlaceThumb(p)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(p.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -176,6 +179,12 @@ fun PlaceRow(
                 color = if (reason.isNotEmpty() || p.season.isNotEmpty()) cityColor(city.color) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
+            if (vm != null && vm.googleKey.isNotEmpty()) {
+                val key = "${city.key}:${p.id}"
+                // 빠르게 넘기는 줄까지 조회하지 않도록 잠깐 머문 줄만 불러옴
+                LaunchedEffect(key, vm.googleKey) { delay(500); vm.loadGoogle(key, p) }
+                RowRating(vm.google[key])
+            }
         }
         IconButton(onClick = onStar) {
             if (starred) Icon(Icons.Filled.Star, "저장 해제", tint = Color(0xFFF2A900))

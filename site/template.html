@@ -1,4 +1,5 @@
 <title>오사카·후쿠오카 여행 지도</title>
+<meta name="claude:search" content="오사카와 후쿠오카의 관광지, 맛집, 온천, 쇼핑 정보를 사진과 함께 보는 여행 안내 페이지. 메뉴나 역 이름으로 검색하고, 지도와 동선을 보고, 구글 지도로 길찾기를 열 수 있다. 도시별 색으로 구분된 카드 목록. Osaka and Fukuoka travel guide with map.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
@@ -46,6 +47,9 @@ main{padding-block:18px 48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .card{border:1px solid var(--line);border-radius:14px;padding:14px 15px 13px;background:var(--bg);scroll-margin-top:90px}
 .card.sel{border-color:var(--city);box-shadow:0 0 0 2px var(--city)}
+.ph{margin:-14px -15px 12px;position:relative}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:13px 13px 0 0;background:var(--panel)}
+.ph figcaption{font-size:12px;color:var(--soft);padding:5px 15px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top{display:flex;gap:10px;align-items:flex-start}
 .code{flex:none;background:var(--k);color:#fff;font:800 13px/1 inherit;border-radius:6px;padding:6px 7px;margin-top:2px;white-space:nowrap}
 .top h3{flex:1;margin:0;font-size:18px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
@@ -130,6 +134,7 @@ const st={city:CITIES[0].id,view:"list",cat:"all",q:"",mv:0,sel:null};
 let stars=new Set();
 try{stars=new Set(JSON.parse(localStorage.getItem("trip-stars")||"[]"))}catch(e){}
 const saveStars=()=>{try{localStorage.setItem("trip-stars",JSON.stringify([...stars]))}catch(e){}};
+const IMG="/*IMG*/";
 const enc=encodeURIComponent;
 const city=()=>CITIES.find(c=>c.id===st.city);
 const places=()=>city().places;
@@ -140,12 +145,17 @@ const dir=p=>"https://www.google.com/maps/dir/?api=1&origin="+enc(city().base.qu
 const match=p=>(st.cat==="all"||(st.cat==="star"?stars.has(key(p.id)):st.cat==="season"?!!p.season:p.cat===st.cat))&&(!st.q||[p.id,p.name,p.q,p.area,p.station,p.note,p.pro,p.con,p.hours,p.tip,(p.tags||[]).join(" "),(p.items||[]).map(x=>x[0]).join(" ")].join(" ").toLowerCase().includes(st.q.toLowerCase()));
 const $=s=>document.querySelector(s);
 
+function photo(p){
+  const g=p.img;if(!g)return "";
+  return `<figure class="ph"><img src="${IMG}${g.f}" alt="${g.ref?(g.cap||"참고")+" 참고 사진":p.name}" loading="lazy" width="640" height="400">
+  <figcaption>${g.ref?`<b>참고 사진${g.cap?" · "+g.cap:""}</b> `:""}<a href="${g.url}" target="_blank" rel="noopener">${g.by} · ${g.lic}</a></figcaption></figure>`;
+}
 function card(p){
   const on=stars.has(key(p.id));
   const biz=[p.hours&&`<b>영업</b> ${p.hours}`,p.closed&&`<b>휴무</b> ${p.closed}`,p.price&&`<b>요금</b> ${p.price}`].filter(Boolean).join("<br>");
   const src=(p.src||[]).map(([a,u])=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`).join(", ");
   return `<article class="card${st.sel===p.id?" sel":""}" id="p-${p.id}">
-  <div class="top"><span class="code" style="--k:var(${KV[p.cat]})">${p.id}</span><h3>${p.name}</h3>
+  ${photo(p)}<div class="top"><span class="code" style="--k:var(${KV[p.cat]})">${p.id}</span><h3>${p.name}</h3>
   <button class="star" data-star="${p.id}" aria-pressed="${on}" aria-label="저장">${on?"★":"☆"}</button></div>
   <p class="meta">${p.area} · <b>${p.go}</b> · 머무는 시간 <b>${p.stay}</b>${p.when?" · "+p.when:""}</p>
   ${p.season?`<p class="tag">${DATA.seasons[p.season]} 한정 · ${p.period||""}</p>`:""}
@@ -153,7 +163,7 @@ function card(p){
   ${biz?`<p class="biz">${biz}</p>`:""}
   <ul class="pc"><li class="pro"><span>좋은 점</span>${p.pro}</li><li class="con"><span>아쉬운 점</span>${p.con}</li></ul>
   <p class="lv lv-${p.level}">확인: ${LV[p.level]}${p.checked?" "+p.checked:""}${src?" · "+src:""}</p>
-  <div class="btns"><a class="btn main" href="${gm(p)}" target="_blank" rel="noopener">구글맵에서 보기</a><a class="btn" href="${dir(p)}" target="_blank" rel="noopener">${city().base.label}에서 길찾기</a></div>
+  <div class="btns"><a class="btn main" href="${gm(p)}" target="_blank" rel="noopener">구글맵 별점·사진</a><a class="btn" href="${dir(p)}" target="_blank" rel="noopener">${city().base.label}에서 길찾기</a></div>
   </article>`;
 }
 function tools(){

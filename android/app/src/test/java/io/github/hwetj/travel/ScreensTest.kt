@@ -72,6 +72,32 @@ class ScreensTest {
         shot("17-place-contact")
     }
 
+    @Test fun newFood() {
+        rule.waitText("여행 노트")
+        rule.onNodeWithText("검색").performClick()
+        rule.onNode(hasSetTextAction()).performTextInput("사과사탕")
+        rule.waitForIdle(); Thread.sleep(800) // 사진 읽기
+        shot("18-search-candy-apple")
+        rule.onNodeWithText("링고아메 ar. 아메리카무라점 (사과사탕)").performClick()
+        rule.waitForIdle(); Thread.sleep(800)
+        shot("19-place-photo")
+    }
+
+    /** 별점 칸 모양 확인. 네트워크 대신 구글 응답 예시를 넣음 */
+    @Test fun googleRating() {
+        rule.waitText("여행 노트")
+        rule.activityRule.scenario.onActivity { a ->
+            val vm = androidx.lifecycle.ViewModelProvider(a)[io.github.hwetj.travel.ui.TravelViewModel::class.java]
+            vm.saveGoogleKey("test")
+            val json = """{"places":[{"displayName":{"text":"예시 가게"},"rating":4.3,"userRatingCount":1234,"googleMapsUri":"https://maps.google.com/?cid=1"}]}"""
+            vm.google["japan-osaka:S1"] = io.github.hwetj.travel.data.GoogleResult.Ok(io.github.hwetj.travel.data.parseGoogle(json)!!)
+        }
+        rule.onNodeWithText("오사카", substring = false).performClick()
+        rule.onNodeWithText("도톤보리", substring = false).performClick()
+        rule.onNodeWithText("리뷰 1,234개").performScrollTo()
+        shot("20-google-rating")
+    }
+
     @Test fun plans() {
         rule.waitText("여행 노트")
         rule.onNodeWithText("일정").performClick()

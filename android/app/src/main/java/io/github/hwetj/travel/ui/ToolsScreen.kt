@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import io.github.hwetj.travel.data.TravelData
@@ -66,6 +67,7 @@ fun ToolsScreen(vm: TravelViewModel, data: TravelData) {
             Text("환율 계산, 준비물 체크, 긴급 연락처", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         item { Converter(vm) }
+        item { GoogleKeySetting(vm) }
         if (country != null && country.checklist.isNotEmpty()) item { Checklist(vm, country.checklist.map { it.group to it.items }) }
         if (country != null && country.emergency.isNotEmpty()) item {
             val context = LocalContext.current
@@ -87,6 +89,29 @@ fun ToolsScreen(vm: TravelViewModel, data: TravelData) {
             Text("누르면 전화 앱이 열려요", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
         }
         if (country != null) item { SectionTitle("${country.name} 여행 기본"); RowsCard(country.info) }
+    }
+}
+
+@Composable
+private fun GoogleKeySetting(vm: TravelViewModel) {
+    val context = LocalContext.current
+    var text by remember(vm.googleKey) { mutableStateOf(vm.googleKey) }
+    val sub = MaterialTheme.colorScheme.onSurfaceVariant
+    SectionTitle("구글 지도 별점·사진")
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(16.dp)) {
+        Text(
+            if (vm.googleKey.isEmpty()) "본인 구글 API 키를 한 번 넣으면 장소마다 구글 지도 별점과 사진이 나와요. 키는 이 휴대폰에만 저장돼요."
+            else "켜져 있어요 · 이번 달 별점 조회 ${vm.googleUsed} / ${io.github.hwetj.travel.data.GooglePlaces.MONTHLY_LIMIT}회 (무료 한도 안에서 멈춤)",
+            style = MaterialTheme.typography.bodySmall, color = sub,
+        )
+        Spacer(Modifier.height(10.dp))
+        OutlinedTextField(text, { text = it.trim() }, label = { Text("Places API 키") }, singleLine = true,
+            visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth())
+        Row {
+            TextButton(onClick = { vm.saveGoogleKey(text); vm.toast(if (text.isEmpty()) "구글 별점을 껐어요" else "저장했어요. 장소를 열어 별점을 확인하세요") }) { Text("저장") }
+            TextButton(onClick = { openUrl(context, "https://github.com/hwet-j/my_travel_info/blob/HEAD/android/README.md") }) { Text("키 만드는 법") }
+        }
+        Text("키를 이 앱에서만 쓰게 제한할 때 넣을 값\n${context.packageName}\nSHA-1 ${vm.appSha1.chunked(2).joinToString(":")}", style = MaterialTheme.typography.bodySmall, color = sub)
     }
 }
 

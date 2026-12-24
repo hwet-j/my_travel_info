@@ -77,6 +77,7 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
         }
 
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
+            PlaceHero(place)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CodeBadge(place.id, badgeColor(place.cat))
                 Spacer(Modifier.width(8.dp))
@@ -109,6 +110,8 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
                 Spacer(Modifier.height(8.dp))
                 Stat("추천 시간", place.whenText, Modifier.fillMaxWidth())
             }
+
+            GoogleSection(vm, city.key, place) { nav.tab(4) }
 
             if (place.items.isNotEmpty()) {
                 SectionTitle(if (place.isFood) "대표 메뉴" else "볼거리 · 요금")

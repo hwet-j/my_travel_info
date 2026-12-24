@@ -77,6 +77,9 @@ data class Source(val label: String, val url: String)
 
 data class Item(val name: String, val price: String)
 
+/** 장소 사진 (위키미디어 공용). reference 면 그 가게가 아니라 같은 종류 음식의 참고 사진 */
+data class PlaceImage(val file: String, val author: String, val license: String, val url: String, val reference: Boolean, val caption: String)
+
 data class Place(
     val id: String,
     val cat: String,
@@ -104,6 +107,7 @@ data class Place(
     val tip: String,
     val phone: String,
     val address: String,
+    val image: PlaceImage?,
     val lat: Double?,
     val lng: Double?,
 ) {
@@ -194,6 +198,9 @@ fun parseCity(o: JSONObject, countryId: String): City {
                 },
                 tip = p.str("tip"),
                 phone = p.str("phone"), address = p.str("address"),
+                image = p.optJSONObject("img")?.let { g ->
+                    PlaceImage(g.str("f"), g.str("by"), g.str("lic"), g.str("url"), g.optBoolean("ref"), g.str("cap")).takeIf { it.file.isNotEmpty() }
+                },
                 lat = p.dbl("lat"), lng = p.dbl("lng"),
             )
         },

@@ -6,7 +6,7 @@
 출력 (자동 생성, 직접 고치지 않음)
   countries/<나라>/cities/<도시>/README.md 도시 문서
   countries/<나라>/cities/<도시>/<도시>.kml 구글 '내 지도' 가져오기용
-  site/index.html                         휴대폰용 웹 페이지 (claude.ai 아티팩트용)
+  site/index.html                         휴대폰용 웹 페이지 (PC에서 바로 열기용)
   docs/index.html                         같은 페이지 (GitHub Pages용)
   data/index.json, data/cities/*.json     앱(APK)이 GitHub에서 읽어 가는 데이터
 
@@ -15,6 +15,8 @@
 import datetime, hashlib, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+IMG = ROOT / "data/img"  # 장소 사진 (앱과 웹이 같이 씀)
+IMG_URL = "https://raw.githubusercontent.com/hwet-j/my_travel_info/HEAD/data/img/"
 REPO_URL = "https://github.com/hwet-j/my_travel_info/blob/HEAD"  # HEAD = 저장소 기본 브랜치
 CATS = {"s": "관광", "f": "맛집", "h": "온천", "p": "쇼핑", "c": "치이카와", "d": "근교"}
 LEVELS = {"official": "공식", "tourism": "공식 관광 사이트", "media": "여행·맛집 매체", "none": "미확인"}
@@ -39,6 +41,9 @@ def load():
                 if p["id"] in ids: errors.append(f"{city['id']}: 코드 중복 {p['id']}")
                 if p["cat"] not in CATS: errors.append(f"{city['id']} {p['id']}: 모르는 분류 {p['cat']}")
                 if p.get("season") and p["season"] not in SEASONS: errors.append(f"{p['id']}: 모르는 계절 {p['season']}")
+                g = p.get("img")
+                if g and (not re.fullmatch(r"[A-Za-z0-9_-]+\.jpg", g.get("f", "")) or not (IMG / g["f"]).exists()): errors.append(f"{city['id']} {p['id']}: 사진 파일 없음 {g.get('f')}")
+                if g and not (g.get("by") and g.get("lic") and g.get("url")): errors.append(f"{city['id']} {p['id']}: 사진 출처(by, lic, url) 없음")
                 ids.add(p["id"])
             dids = {x["id"] for x in city.get("districts", [])}
             for p in city["places"]:
@@ -182,11 +187,18 @@ def main():
             (city["dir"] / f"{city['id']}.kml").write_text(kml(city))
     tpl = (ROOT / "site/template.html").read_text()
     page = tpl.replace("/*DATA*/", json.dumps(site_data(countries), ensure_ascii=False))
-    (ROOT / "site/index.html").write_text(page)
     # GitHub Pages용: <html>/<head> 뼈대를 붙여 docs/index.html 로 저장
     docs = ROOT / "docs"; docs.mkdir(exist_ok=True)
     head, body = page.split("<style>", 1)
-    (docs / "index.html").write_text('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + head + "<style>" + body.split("</style>", 1)[0] + "</style>\n</head>\n<body>\n" + body.split("</style>", 1)[1] + "</body>\n</html>\n")
+    full = ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + head + "<style>" + body.split("</style>", 1)[0] + "</style>\n</head>\n<body>\n" + body.split("</style>", 1)[1] + "</body>\n</html>\n")
+    (docs / "index.html").write_text(full.replace("/*IMG*/", IMG_URL))
+    (ROOT / "site/index.html").write_text(full.replace("/*IMG*/", "../data/img/"))
+    # claude.ai 아티팩트는 외부 사진을 못 불러와서 사진을 넣은 파일 하나로 만듦: python3 site/build.py --artifact <저장할 파일>
+    if "--artifact" in sys.argv:
+        import base64
+        imgs = {f.name: "data:image/jpeg;base64," + base64.b64encode(f.read_bytes()).decode() for f in sorted(IMG.glob("*.jpg"))}
+        pathlib.Path(sys.argv[sys.argv.index("--artifact") + 1]).write_text(
+            full.replace('const IMG="/*IMG*/";', "const IMGS=" + json.dumps(imgs) + ";").replace("${IMG}${g.f}", "${IMGS[g.f]}"))
     (docs / ".nojekyll").write_text("")
     print("data version", app_data(countries))
     for c in countries:

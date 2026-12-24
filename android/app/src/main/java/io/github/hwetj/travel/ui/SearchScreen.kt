@@ -87,7 +87,7 @@ fun SearchScreen(vm: TravelViewModel, data: TravelData, nav: Nav, query: String,
             if (hits.isEmpty()) item { EmptyState("찾는 곳이 없어요", "다른 낱말로 찾아보거나 도시·분류 필터를 풀어 보세요") }
             items(hits, key = { "${it.city.key}:${it.place.id}" }) { h ->
                 val k = "${h.city.key}:${h.place.id}"
-                PlaceRow(h.city, h.place, k in vm.stars, { vm.toggleStar(k) }, { nav.place(h.city.key, h.place.id) }, reason = h.reason, showCity = true)
+                PlaceRow(h.city, h.place, k in vm.stars, { vm.toggleStar(k) }, { nav.place(h.city.key, h.place.id) }, reason = h.reason, showCity = true, vm = vm)
             }
         }
     }
