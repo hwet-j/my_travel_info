@@ -1,5 +1,11 @@
 package io.github.hwetj.travel.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.vector.ImageVector
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -53,33 +59,52 @@ private fun placeBitmap(p: Place, thumb: Boolean): Bitmap? {
     return bmp
 }
 
-/** 목록용 작은 사진. 왼쪽 위에 장소 코드를 얹는다 */
+/** 분류 그림 */
+fun catIcon(cat: String): ImageVector = when (cat) {
+    "s" -> Icons.Outlined.PhotoCamera
+    "f" -> Icons.Outlined.Restaurant
+    "h" -> Icons.Outlined.HotTub
+    "p" -> Icons.Outlined.ShoppingBag
+    "c" -> Icons.Outlined.CardGiftcard
+    else -> Icons.Outlined.Train
+}
+
+/** 사진을 꽉 채워 그린다. 없으면 분류 색과 그림 */
 @Composable
-fun PlaceThumb(p: Place, modifier: Modifier = Modifier) {
-    val bmp = placeBitmap(p, thumb = true)
-    Box(modifier.size(68.dp).clip(RoundedCornerShape(14.dp)).background(catColor(p.cat).copy(alpha = 0.14f))) {
+fun PlacePhoto(p: Place, modifier: Modifier = Modifier, thumb: Boolean = true) {
+    val bmp = placeBitmap(p, thumb)
+    Box(modifier.background(catColor(p.cat).copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
         if (bmp != null) Image(bmp.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-        CodeBadge(p.id, badgeColor(p.cat), if (bmp == null) Modifier.align(Alignment.Center) else Modifier.align(Alignment.TopStart).padding(4.dp))
+        else if (p.image == null) Icon(catIcon(p.cat), null, tint = catColor(p.cat))
     }
 }
 
-/** 상세 화면 맨 위 큰 사진과 출처 */
+/** 목록용 작은 사진 */
+@Composable
+fun PlaceThumb(p: Place, modifier: Modifier = Modifier) = PlacePhoto(p, modifier.size(72.dp).clip(RoundedCornerShape(14.dp)))
+
+/** 상세 화면 맨 위, 화면 폭을 꽉 채우는 사진. 위쪽은 버튼이 보이도록 어둡게 */
 @Composable
 fun PlaceHero(p: Place) {
     val img = p.image ?: return
-    val bmp = placeBitmap(p, thumb = false)
-    val context = LocalContext.current
-    Box(Modifier.fillMaxWidth().height(220.dp).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainer)) {
-        if (bmp != null) Image(bmp.asImageBitmap(), "${p.name} 사진", contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+    Box(Modifier.fillMaxWidth().height(280.dp)) {
+        PlacePhoto(p, Modifier.fillMaxSize(), thumb = false)
+        Box(Modifier.fillMaxWidth().height(110.dp).background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.45f), Color.Transparent))))
         if (img.reference) Text(
             "참고 사진", style = SmallLabel, color = Color.White,
-            modifier = Modifier.align(Alignment.TopEnd).padding(10.dp).clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 10.dp, vertical = 4.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp).clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 10.dp, vertical = 4.dp),
         )
     }
+}
+
+@Composable
+fun PhotoCredit(p: Place) {
+    val img = p.image ?: return
+    val context = LocalContext.current
     Text(
-        (if (img.reference) "${img.caption.ifEmpty { "비슷한 음식" }} 사진이에요. 이 가게 사진은 아니에요\n" else "") + "사진: ${img.author} · ${img.license} (위키미디어)",
-        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 6.dp, bottom = 14.dp).clickable { openUrl(context, img.url) },
+        (if (img.reference) "${img.caption.ifEmpty { "비슷한 음식" }} 참고 사진 (이 가게 사진 아님) · " else "사진: ") + "${img.author} · ${img.license} (위키미디어)",
+        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.clickable { openUrl(context, img.url) }.padding(vertical = 8.dp),
     )
 }
 
@@ -103,20 +128,29 @@ fun GoogleSection(vm: TravelViewModel, cityKey: String, p: Place, onSetup: () ->
     val key = "$cityKey:${p.id}"
     LaunchedEffect(key, vm.googleKey) { vm.loadGoogle(key, p) }
     val res = vm.google[key]
+    if (vm.googleKey.isEmpty()) {
+        // 키가 없으면 자리를 크게 차지하지 않고 구글 지도로 보낸다
+        Spacer(Modifier.height(12.dp))
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainer).clickable { openUrl(context, mapsSearchUrl(p.query)) }.padding(start = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("★", color = StarGold, style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.width(8.dp))
+            Text("구글 지도에서 별점·리뷰 보기", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            TextButton(onClick = onSetup) { Text("앱에서 보기", style = MaterialTheme.typography.bodySmall) }
+        }
+        return
+    }
     SectionTitle("구글 지도 별점")
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainer)
             .clickable {
-                if (vm.googleKey.isEmpty()) onSetup()
-                else openUrl(context, (res as? GoogleResult.Ok)?.info?.url?.ifEmpty { null } ?: mapsSearchUrl(p.query))
+                openUrl(context, (res as? GoogleResult.Ok)?.info?.url?.ifEmpty { null } ?: mapsSearchUrl(p.query))
             }.padding(16.dp),
     ) {
         val sub = MaterialTheme.colorScheme.onSurfaceVariant
         when {
-            vm.googleKey.isEmpty() -> {
-                Text("별점을 보려면 구글 API 키가 필요해요", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                Text("눌러서 도구 탭에서 한 번만 등록하세요. 등록 전에는 아래 '지도' 버튼으로 구글 지도에서 볼 수 있어요", style = MaterialTheme.typography.bodySmall, color = sub)
-            }
             res == null -> Text("별점을 불러오는 중…", style = MaterialTheme.typography.bodyMedium, color = sub)
             res is GoogleResult.Error -> Text(res.message, style = MaterialTheme.typography.bodyMedium, color = sub)
             res is GoogleResult.NotFound -> Text("구글 지도에서 찾지 못했어요", style = MaterialTheme.typography.bodyMedium, color = sub)

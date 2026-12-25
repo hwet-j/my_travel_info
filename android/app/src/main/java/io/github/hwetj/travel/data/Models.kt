@@ -129,6 +129,16 @@ data class Source(val label: String, val url: String)
 
 data class Item(val name: String, val price: String)
 
+/** 1인 금액(엔). 하루 종일 같으면 any, 아니면 점심·저녁 */
+data class Spend(val any: IntRange?, val lunch: IntRange?, val dinner: IntRange?, val of: String, val basis: String) {
+    private val all get() = listOfNotNull(any, lunch, dinner)
+    val low: Int get() = all.minOf { it.first }
+    val high: Int get() = all.maxOf { it.last }
+    /** 가장 싸게 먹을 때의 윗값 (금액 거르기용) */
+    val cheapest: Int get() = all.minOf { it.last }
+    fun at(min: Int): Int = (any ?: (if (min % 1440 < 16 * 60) lunch else dinner) ?: all.first()).let { (it.first + it.last) / 2 }
+}
+
 /** 장소 사진 (위키미디어 공용). reference 면 그 가게가 아니라 같은 종류 음식의 참고 사진 */
 data class PlaceImage(val file: String, val author: String, val license: String, val url: String, val reference: Boolean, val caption: String)
 
@@ -147,6 +157,7 @@ data class Place(
     val hours: String,
     val closed: String,
     val price: String,
+    val spend: Spend?,
     val level: String,
     val checked: String,
     val sources: List<Source>,
@@ -176,6 +187,12 @@ private fun JSONObject.dbl(k: String): Double? = if (has(k) && !isNull(k)) optDo
 private fun JSONObject.strMap(k: String): Map<String, String> {
     val o = optJSONObject(k) ?: return emptyMap()
     return o.keys().asSequence().associateWith { o.optString(it) }
+}
+
+private fun parseSpend(o: JSONObject): Spend? {
+    fun r(k: String) = o.optJSONArray(k)?.takeIf { it.length() == 2 }?.let { it.optInt(0)..it.optInt(1) }
+    val s = Spend(r("any"), r("lunch"), r("dinner"), o.str("of"), o.str("basis"))
+    return s.takeIf { it.any != null || it.lunch != null || it.dinner != null }
 }
 
 private fun JSONArray?.rows(): List<Row> {
@@ -235,7 +252,7 @@ fun parseCity(o: JSONObject, countryId: String): City {
                 id = p.str("id"), cat = p.str("cat"), name = p.str("name"), query = p.str("q"),
                 area = p.str("area"), go = p.str("go"), stay = p.str("stay"), whenText = p.str("when"),
                 note = p.str("note"), pro = p.str("pro"), con = p.str("con"),
-                hours = p.str("hours"), closed = p.str("closed"), price = p.str("price"),
+                hours = p.str("hours"), closed = p.str("closed"), price = p.str("price"), spend = p.optJSONObject("spend")?.let(::parseSpend),
                 level = p.str("level").ifEmpty { "none" }, checked = p.str("checked"),
                 sources = if (src == null) emptyList() else (0 until src.length()).mapNotNull { j ->
                     val a = src.optJSONArray(j) ?: return@mapNotNull null

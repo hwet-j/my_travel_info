@@ -1,5 +1,6 @@
 package io.github.hwetj.travel.ui
 
+import io.github.hwetj.travel.data.cover
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -94,7 +95,7 @@ fun PlansScreen(vm: TravelViewModel, data: TravelData, nav: Nav) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("내 일정", style = MaterialTheme.typography.headlineMedium)
-                    Text("장소를 넣으면 이동 시간과 도착 시각을 계산해 줘요. 휴대폰에 저장돼요", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("이동 시간과 도착 시각, 예상 금액을 계산해 줘요", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -135,16 +136,27 @@ fun PlansScreen(vm: TravelViewModel, data: TravelData, nav: Nav) {
 @Composable
 private fun PlanCard(p: Plan, data: TravelData, onClick: () -> Unit) {
     val city = data.city(p.cityKey)
-    val color = city?.let { cityColor(it.color) } ?: Brand
+    val today = LocalNow.current.toLocalDate()
+    val cost = remember(p, data.version) { planCost(p, data) }
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainer).clickable(onClick = onClick),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainer).clickable(onClick = onClick).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.width(6.dp).heightIn(min = 76.dp).fillMaxHeight().background(color))
-        Column(Modifier.padding(16.dp).weight(1f)) {
+        val first = p.days.asSequence().flatMap { it.stops }.firstNotNullOfOrNull { s -> data.placeOf(s)?.takeIf { it.image != null } } ?: city?.cover
+        if (first != null) PlacePhoto(first, Modifier.size(76.dp).clip(RoundedCornerShape(14.dp)))
+        else Box(Modifier.size(76.dp).clip(RoundedCornerShape(14.dp)).background(city?.let { cityColor(it.color) } ?: Brand))
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            val color = city?.let { cityColor(it.color) } ?: Brand
+            val d = p.start?.let { java.time.temporal.ChronoUnit.DAYS.between(today, it) }
+            Text(
+                when { d == null -> "날짜 미정"; d > 0 -> "D-$d"; -d < p.days.size -> "여행 ${1 - d}일차"; else -> "다녀온 여행" },
+                style = SmallLabel, fontWeight = FontWeight.Bold, color = if (d != null && -d < p.days.size) color else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Text(p.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Spacer(Modifier.height(2.dp))
-            val range = p.start?.let { "${shortDate(it)} ~ ${shortDate(it.plusDays((p.days.size - 1).toLong()))}" } ?: "날짜 미정"
-            Text("${city?.name ?: ""} · $range · ${p.days.size}일 · 일정 ${p.stopCount}개", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val range = p.start?.let { "${shortDate(it)} ~ ${shortDate(it.plusDays((p.days.size - 1).toLong()))}" }
+            Text(listOfNotNull(city?.name, range ?: "${p.days.size}일", "${p.stopCount}곳").joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (cost > 0) Text("1인 예상 약 ${yen(cost)}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
         }
     }
 }

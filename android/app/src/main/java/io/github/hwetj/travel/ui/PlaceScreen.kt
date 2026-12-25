@@ -1,5 +1,15 @@
 package io.github.hwetj.travel.ui
 
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.platform.LocalDensity
+import io.github.hwetj.travel.data.costText
+import io.github.hwetj.travel.data.openState
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -8,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -66,27 +77,27 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
     var adding by remember { mutableStateOf(false) }
     val near = remember(place.id, city.key, data.version) { nearby(city, place) }
 
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = nav.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "뒤로") }
-            Text(city.name, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-            IconButton(onClick = { vm.toggleStar(key) }) {
-                if (starred) Icon(Icons.Filled.Star, "저장 해제", tint = Color(0xFFF2A900))
-                else Icon(Icons.Outlined.StarBorder, "저장", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
+    val scroll = rememberScrollState()
+    val density = LocalDensity.current
+    val photo = place.image != null
+    // 사진(또는 제목)이 위로 넘어가면 윗줄에 이름을 보여 준다
+    val passed by remember(photo) { derivedStateOf { scroll.value > with(density) { (if (photo) 220.dp else 90.dp).toPx() } } }
+    StatusBarIcons(darkIcons = !(photo && !passed) && !isSystemInDarkTheme())
 
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-            PlaceHero(place)
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+      Box(Modifier.weight(1f)) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+          if (photo) PlaceHero(place) else Spacer(Modifier.statusBarsPadding().height(56.dp))
+          Column(Modifier.padding(horizontal = 20.dp)) {
+            PhotoCredit(place)
+            Spacer(Modifier.height(if (photo) 4.dp else 8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                CodeBadge(place.id, badgeColor(place.cat))
-                Spacer(Modifier.width(8.dp))
+                Icon(catIcon(place.cat), null, tint = cc, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(5.dp))
                 Text(data.categories[place.cat] ?: "", style = SmallLabel, color = cc)
-                city.district(place.district)?.let {
-                    Text("  ·  ${it.name}", style = SmallLabel, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                Text("  ·  ${city.name}" + (city.district(place.district)?.let { " ${it.name}" } ?: ""), style = SmallLabel, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(8.dp))
             Text(place.name, style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(2.dp))
             Text(place.query, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -102,16 +113,19 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
             }
 
             Spacer(Modifier.height(16.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Stat("${city.base.label}에서", place.go, Modifier.weight(1f))
-                Stat("머무는 시간", place.stay, Modifier.weight(1f))
+            val state = place.openState(LocalNow.current)
+            val facts = listOfNotNull(
+                place.costText().ifEmpty { null }?.let { Triple(if (place.spend != null) "1인 금액" else "요금", it, null) },
+                state?.let { Triple("지금", it.text.replace(" · ", "\n"), openColor(it.kind)) },
+                Triple("${city.base.label}에서", place.go, null),
+                Triple("머무는 시간", place.stay, null),
+            ).filter { it.second.isNotEmpty() }
+            facts.chunked(2).forEachIndexed { i, pair ->
+                if (i > 0) Spacer(Modifier.height(8.dp))
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    pair.forEach { (l, v, c) -> Fact(l, v, c, Modifier.weight(1f).fillMaxHeight()) }
+                }
             }
-            if (place.whenText.isNotEmpty()) {
-                Spacer(Modifier.height(8.dp))
-                Stat("추천 시간", place.whenText, Modifier.fillMaxWidth())
-            }
-
-            GoogleSection(vm, city.key, place) { nav.tab(4) }
 
             if (place.items.isNotEmpty()) {
                 SectionTitle(if (place.isFood) "대표 메뉴" else "볼거리 · 요금")
@@ -126,7 +140,7 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
                 }
             }
 
-            val biz = listOf("영업" to place.hours, "휴무" to place.closed, "요금" to place.price).filter { it.second.isNotEmpty() }
+            val biz = listOf("영업" to place.hours, "휴무" to place.closed, "요금" to place.price, "추천 시간" to place.whenText).filter { it.second.isNotEmpty() }
             SectionTitle("영업 정보")
             if (biz.isEmpty()) {
                 Text("아직 확인하지 못했어요. 방문 전에 구글 지도에서 확인하세요.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -135,6 +149,8 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
                     biz.forEach { (l, v) -> LabeledLine(l, v, MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
+
+            GoogleSection(vm, city.key, place) { nav.tab(4) }
 
             SectionTitle("가는 법")
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -175,7 +191,7 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
                             Modifier.fillMaxWidth().clickable { nav.place(city.key, p.id) }.padding(horizontal = 16.dp, vertical = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            CodeBadge(p.id, badgeColor(p.cat))
+                            PlacePhoto(p, Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)))
                             Spacer(Modifier.width(12.dp))
                             Text(p.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                             Text("걸어서 ${move.walk}분" + (move.meters?.let { " · ${metersText(it)}" } ?: ""), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -196,8 +212,23 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
                     modifier = Modifier.padding(top = 6.dp).clickable { openUrl(context, s.url) },
                 )
             }
+            Text("장소 번호 ${place.id}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
             Spacer(Modifier.height(28.dp))
+          }
         }
+        Row(
+            Modifier.fillMaxWidth().background(if (passed) MaterialTheme.colorScheme.background else Color.Transparent).statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val back = if (photo && !passed) Color.Black.copy(alpha = 0.35f) else Color.Transparent
+            val tint = if (photo && !passed) Color.White else MaterialTheme.colorScheme.onBackground
+            IconButton(onClick = nav.back, modifier = Modifier.background(back, CircleShape)) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "뒤로", tint = tint) }
+            Text(if (passed) place.name else "", style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
+            IconButton(onClick = { vm.toggleStar(key) }, modifier = Modifier.background(back, CircleShape)) {
+                if (starred) Icon(Icons.Filled.Star, "저장 해제", tint = StarGold) else Icon(Icons.Outlined.StarBorder, "저장", tint = tint)
+            }
+        }
+      }
 
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Row(
@@ -207,20 +238,20 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
             Button(
                 onClick = { adding = true },
                 colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White),
-                modifier = Modifier.weight(1.2f).height(50.dp), shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.weight(1.2f).height(50.dp), shape = RoundedCornerShape(14.dp), contentPadding = PaddingValues(horizontal = 6.dp),
             ) {
                 Icon(Icons.Filled.Add, null); Spacer(Modifier.width(2.dp)); Text("일정 추가", maxLines = 1)
             }
             OutlinedButton(
                 onClick = { openUrl(context, mapsSearchUrl(place.query)) },
-                modifier = Modifier.weight(1f).height(50.dp), shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.weight(1f).height(50.dp), shape = RoundedCornerShape(14.dp), contentPadding = PaddingValues(horizontal = 6.dp),
             ) {
-                Icon(Icons.Filled.LocationOn, null); Spacer(Modifier.width(2.dp)); Text("지도")
+                Icon(Icons.Filled.LocationOn, null); Spacer(Modifier.width(2.dp)); Text("지도", maxLines = 1)
             }
             OutlinedButton(
                 onClick = { openUrl(context, directionsUrl(city.base.query, place.query, place.walk)) },
-                modifier = Modifier.weight(1f).height(50.dp), shape = RoundedCornerShape(14.dp),
-            ) { Text("길찾기") }
+                modifier = Modifier.weight(1f).height(50.dp), shape = RoundedCornerShape(14.dp), contentPadding = PaddingValues(horizontal = 6.dp),
+            ) { Text("길찾기", maxLines = 1) }
         }
     }
 
@@ -230,6 +261,15 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
             vm.toast("${day + 1}일차에 넣었어요")
             adding = false
         }
+    }
+}
+
+@Composable
+private fun Fact(label: String, value: String, color: Color?, modifier: Modifier) {
+    Column(modifier.clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(horizontal = 14.dp, vertical = 12.dp)) {
+        Text(label, style = SmallLabel, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(3.dp))
+        Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = color ?: MaterialTheme.colorScheme.onSurface)
     }
 }
 

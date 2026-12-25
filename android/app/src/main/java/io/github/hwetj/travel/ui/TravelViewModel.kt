@@ -106,6 +106,11 @@ class TravelViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    var recent by mutableStateOf(prefs.getString("recent", "").orEmpty().split("\n").filter { it.isNotBlank() }); private set
+    fun addRecent(q: String) { if (q.isNotBlank()) saveRecent((listOf(q.trim()) + (recent - q.trim())).take(8)) }
+    fun clearRecent() = saveRecent(emptyList())
+    private fun saveRecent(l: List<String>) { recent = l; prefs.edit().putString("recent", l.joinToString("\n")).apply() }
+
     fun toast(msg: String) { message = msg }
     fun consumeMessage() { message = null; undo = null }
 

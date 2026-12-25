@@ -39,6 +39,36 @@ class PlannerTest {
         assertNull(openRanges("숍 10:00~21:00, 레스토랑 11:00~23:00", fri))
     }
 
+    @Test fun openNow() {
+        val at = { t: String -> java.time.LocalDateTime.parse(t) }
+        val base = osaka.place("F1")!!.copy(season = "", closed = "", hours = "11:00~다음 날 3:00")
+        assertEquals(OpenState(OpenKind.OPEN, "영업 중 · 03:00까지"), base.openState(at("2027-01-08T19:00")))
+        assertEquals(OpenState(OpenKind.SOON, "곧 마감 · 03:00까지"), base.openState(at("2027-01-08T02:10")))
+        assertEquals(OpenState(OpenKind.CLOSED, "영업 전 · 11:00부터"), base.openState(at("2027-01-08T03:00")))
+        val two = base.copy(hours = "11:30~14:30, 17:00~20:00", closed = "금요일")
+        assertEquals(OpenKind.HOLIDAY, two.openState(at("2027-01-08T12:00"))!!.kind)
+        assertEquals("영업 전 · 17:00부터", two.openState(at("2027-01-07T15:00"))!!.text)
+        assertEquals("오늘 영업 끝", two.openState(at("2027-01-07T20:00"))!!.text)
+        // 어제가 휴무였으면 새벽 영업도 없다
+        assertEquals(OpenKind.CLOSED, base.copy(closed = "목요일").openState(at("2027-01-08T02:10"))!!.kind)
+        assertNull(base.copy(hours = "가게별 (대개 11:00~20:00)").openState(at("2027-01-08T12:00")))
+        assertNull(base.copy(hours = "").openState(at("2027-01-08T12:00")))
+        assertEquals("24시간 영업", base.copy(hours = "24시간").openState(at("2027-01-08T05:00"))!!.text)
+    }
+
+    @Test fun costs() {
+        val b = osaka.place("F1")!!.copy(spend = null)
+        assertEquals("무료", b.copy(price = "구경 무료 (먹거리·쇼핑 별도)").costText())
+        assertEquals("2,310~3,630엔", b.copy(price = "2,310~3,630엔 (날짜별) + 입탕세 150엔").costText())
+        assertEquals(1500, b.copy(price = "일반+특별 전망대 대인 1,500엔 (2026-04-01 요금 변경)").costMax())
+        assertEquals("", b.copy(price = "").costText()); assertNull(b.copy(price = "").costMax())
+        val s = b.copy(spend = Spend(null, 1500..2000, 4000..5000, "", "media"))
+        assertEquals("1,500~5,000엔", s.costText()); assertEquals(2000, s.costMax())
+        assertEquals(1750, s.estimate(12 * 60)); assertEquals(4500, s.estimate(19 * 60))
+        assertEquals(listOf(25, 120, 0, 999), listOf("전철 약 25~30분", "근교 약 2시간~2시간 10분", "도보 0분", "전철 (S10과 함께)").map { b.copy(go = it).goMinutes() })
+        cities.forEach { c -> assertTrue(c.places.filter { it.isFood }.all { it.spend != null && it.costText().isNotEmpty() }); assertNotNull(c.cover) }
+    }
+
     @Test fun closedText() {
         assertTrue(maybeClosed("수요일 (공휴일이면 영업), 1/1", d("2027-01-06")))
         assertFalse(maybeClosed("수요일 (공휴일이면 영업), 1/1", d("2027-01-07")))

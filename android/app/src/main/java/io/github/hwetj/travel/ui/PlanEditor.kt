@@ -1,5 +1,9 @@
 package io.github.hwetj.travel.ui
 
+import androidx.compose.material.icons.outlined.Directions
+import androidx.compose.material.icons.outlined.Route
+import io.github.hwetj.travel.data.estimate
+import io.github.hwetj.travel.data.costText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -41,11 +45,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.github.hwetj.travel.data.*
 
-private val Warn = Color(0xFFB45309)
+fun TravelData.placeOf(s: PlanStop): Place? = s.placeId?.let { city(s.cityKey)?.place(it) }
 
-private fun TravelData.placeOf(s: PlanStop): Place? = s.placeId?.let { city(s.cityKey)?.place(it) }
+/** 하루 일정을 도착 시각까지 계산 */
+fun slotsOf(plan: Plan, day: Int, data: TravelData): List<Slot> = schedule(plan.days[day], plan.dateOf(day), data::moveBetween) { data.placeOf(it) }
 
-private fun yen(v: Int) = "%,d엔".format(v)
+/** 1인 금액: 직접 적었으면 그 값, 아니면 장소 정보로 어림 */
+private fun Slot.cost(): Int = stop.cost.takeIf { it > 0 } ?: place?.estimate(arrive) ?: 0
+
+fun planCost(plan: Plan, data: TravelData): Int = plan.days.indices.sumOf { i -> slotsOf(plan, i, data).sumOf { it.cost() } }
 
 // =============== 끌어서 순서 바꾸기 ===============
 
@@ -142,6 +150,7 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
                     @Composable fun Item(text: String, tint: Color = Color.Unspecified, enabled: Boolean = true, act: () -> Unit) =
                         DropdownMenuItem(text = { Text(text, color = tint) }, enabled = enabled, onClick = { menu = false; act() })
                     Text("${day + 1}일차", style = SmallLabel, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
+                    Item("시간 다시 계산") { vm.autoTimes(plan.id, day) }
                     Item("시간순 정렬") { vm.sortDayByTime(plan.id, day) }
                     Item("이 날을 하루 앞으로", enabled = day > 0) { vm.swapDays(plan.id, day, day - 1); dayState = day - 1 }
                     Item("이 날을 하루 뒤로", enabled = day < plan.days.lastIndex) { vm.swapDays(plan.id, day, day + 1); dayState = day + 1 }
@@ -160,8 +169,8 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
         Column(Modifier.padding(horizontal = 20.dp)) {
             Text(plan.title, style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val range = plan.start?.let { "${shortDate(it)} ~ ${shortDate(it.plusDays((plan.days.size - 1).toLong()))}" } ?: "날짜 미정"
-            val cost = plan.days.sumOf { x -> x.stops.sumOf { it.cost } }
-            Text(listOfNotNull(city?.name, range, "일정 ${plan.stopCount}개", if (cost > 0) "합계 ${yen(cost)}" else null).joinToString(" · "),
+            val cost = remember(plan, data.version) { planCost(plan, data) }
+            Text(listOfNotNull(city?.name, range, if (cost > 0) "1인 약 ${yen(cost)}" else "${plan.stopCount}곳").joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(6.dp))
@@ -181,17 +190,16 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
                 }, unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            item { Chip("목록", !map) { map = false } }
-            item { Chip("지도", map) { map = true } }
-            item { Chip("가까운 순서로", false) { vm.shorten(plan.id, day) } }
-            item { Chip("시간 자동", false) { vm.autoTimes(plan.id, day) } }
-            item {
-                Chip("구글맵 경로", false) {
-                    val qs = slots.mapNotNull { it.place?.query }
-                    if (qs.isNotEmpty()) openUrl(context, if (qs.size == 1) mapsSearchUrl(qs[0]) else routeUrl(qs)) else vm.toast("지도에 보낼 장소가 없어요")
-                }
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Segmented(listOf("목록", "지도"), if (map) 1 else 0, { map = it == 1 })
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = { vm.shorten(plan.id, day) }, enabled = slots.size > 2) {
+                Icon(Icons.Outlined.Route, null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("가까운 순서로")
             }
+            IconButton(onClick = {
+                val qs = slots.mapNotNull { it.place?.query }
+                if (qs.isNotEmpty()) openUrl(context, if (qs.size == 1) mapsSearchUrl(qs[0]) else routeUrl(qs)) else vm.toast("지도에 보낼 장소가 없어요")
+            }) { Icon(Icons.Outlined.Directions, "구글맵으로 경로 보기", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp)) }
         }
 
         if (map) DayMap(slots, color, plan.id + day, Modifier.weight(1f).fillMaxWidth()) { editing = it }
@@ -217,7 +225,7 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
                 }
             }
             if (slots.any { it.leg != null }) item(key = "foot") {
-                Text("전철·버스·배 시간표(평일·휴일)와 실제 보행로로 계산하고, 정류장까지 걷고 기다리는 시간도 들어 있어요. 시내버스 일부는 배차 간격으로 어림했어요. 이동을 누르면 방법을 바꿀 수 있어요",
+                Text("이동 시간은 시간표와 실제 보행로로 계산했어요 (시내버스 일부는 어림). 이동을 누르면 방법을 바꿀 수 있어요.\n금액은 직접 적은 값이 먼저고, 없으면 장소 정보로 어림해요",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
             }
         }
@@ -263,6 +271,7 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
 
 @Composable
 private fun DayHeader(d: PlanDay, slots: List<Slot>, onTitle: () -> Unit, onStart: () -> Unit) {
+    val cost = slots.sumOf { it.cost() }
     val sub = MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.padding(bottom = 8.dp)) {
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onTitle).padding(horizontal = 4.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -274,21 +283,17 @@ private fun DayHeader(d: PlanDay, slots: List<Slot>, onTitle: () -> Unit, onStar
             Icon(Icons.Filled.Schedule, "시작 시간 바꾸기", tint = sub, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             val move = slots.sumOf { it.leg?.minutes ?: 0 }
-            val cost = d.stops.sumOf { it.cost }
             Text(listOfNotNull(
                 "${d.start} 시작",
                 slots.lastOrNull()?.let { "약 ${clock(it.end)} 끝" },
                 if (move > 0) "이동 ${duration(move)}" else null,
-                if (cost > 0) yen(cost) else null,
             ).joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = sub)
         }
+        if (cost > 0) Text("1인 약 ${yen(cost)} · 교통비 제외", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp))
         val n = slots.count { it.warnings.isNotEmpty() }
         if (n > 0) Text("확인할 곳이 ${n}개 있어요", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = warnColor(), modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp))
     }
 }
-
-@Composable
-private fun warnColor() = if (androidx.compose.foundation.isSystemInDarkTheme()) Color(0xFFFBBF24) else Warn
 
 private fun modeName(leg: Leg) = when (leg.mode) {
     "walk" -> "걸어서"
@@ -389,11 +394,14 @@ private fun StopCard(x: Slot, number: Int, color: Color, onClick: () -> Unit, ha
             Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainer).clickable(onClick = onClick).padding(start = 10.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            NumberDot(number, if (x.place != null) color else MaterialTheme.colorScheme.outline)
+            Box(Modifier.size(50.dp)) {
+                if (x.place != null) PlacePhoto(x.place, Modifier.size(46.dp).align(Alignment.BottomEnd).clip(RoundedCornerShape(10.dp)))
+                NumberDot(number, if (x.place != null) color else MaterialTheme.colorScheme.outline, if (x.place != null) Modifier else Modifier.align(Alignment.Center))
+            }
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(x.place?.name ?: s.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(listOfNotNull(duration(x.stay), if (s.cost > 0) yen(s.cost) else null, s.memo.ifEmpty { null }).joinToString(" · "),
+                Text(listOfNotNull(duration(x.stay), x.cost().takeIf { it > 0 }?.let { (if (s.cost > 0) "" else "약 ") + yen(it) }, s.memo.ifEmpty { null }).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall, color = sub, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 x.warnings.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = warnColor()) }
             }
@@ -403,8 +411,8 @@ private fun StopCard(x: Slot, number: Int, color: Color, onClick: () -> Unit, ha
 }
 
 @Composable
-private fun NumberDot(n: Int, color: Color) {
-    Box(Modifier.size(26.dp).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
+private fun NumberDot(n: Int, color: Color, modifier: Modifier) {
+    Box(modifier.size(22.dp).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
         Text("$n", color = Color.White, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
     }
 }
@@ -553,13 +561,14 @@ fun PlacePickerSheet(
                 val warn = visitWarnings(p, plan.dateOf(day), now + (leg?.minutes ?: 0)).firstOrNull()
                 val used = dayOf["${city.key}:${p.id}"]
                 Row(Modifier.fillMaxWidth().clickable { onPick(city, p) }.padding(horizontal = 20.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PlaceThumb(p, Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)))
+                    PlacePhoto(p, Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)))
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(p.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(listOfNotNull(
                             leg?.let { modeName(it) + " ${duration(it.minutes)}" },
                             reason.ifEmpty { city.district(p.district)?.name ?: p.area },
+                            p.costText().ifEmpty { null },
                         ).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (used != null) Text("${used + 1}일차에 있어요", style = MaterialTheme.typography.bodySmall, color = cityColor(city.color))
                         else if (warn != null) Text(warn, style = MaterialTheme.typography.bodySmall, color = warnColor(), maxLines = 1, overflow = TextOverflow.Ellipsis)

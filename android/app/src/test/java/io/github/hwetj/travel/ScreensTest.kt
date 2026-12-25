@@ -27,6 +27,9 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w393dp-h852dp-xxhdpi")
 class ScreensTest {
+    // 영업 상태가 날마다 달라지지 않도록 일본 시각을 고정 (앱이 뜨기 전에)
+    init { io.github.hwetj.travel.data.japanNow = { java.time.LocalDateTime.of(2027, 1, 4, 19, 30) } }
+
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     private fun shot(name: String) {
@@ -34,18 +37,27 @@ class ScreensTest {
         rule.onRoot().captureRoboImage("build/shots/$name.png")
     }
 
-    private fun AndroidComposeTestRule<*, *>.waitText(t: String) =
-        waitUntil(15_000) { onAllNodes(hasText(t)).fetchSemanticsNodes().isNotEmpty() }
+    private fun AndroidComposeTestRule<*, *>.waitText(t: String, substring: Boolean = false) =
+        waitUntil(15_000) { onAllNodes(hasText(t, substring)).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun onText(r: Regex) = rule.onNode(androidx.compose.ui.test.SemanticsMatcher("text $r") { n ->
+        n.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }.any { r.containsMatchIn(it.text) }
+    })
 
     private fun back() = rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
 
     @Test fun browse() {
         rule.waitText("여행 노트")
+        rule.waitForIdle(); Thread.sleep(800)
         shot("01-home")
         rule.onNodeWithText("오사카", substring = false).performClick()
+        rule.waitForIdle(); Thread.sleep(800)
         shot("02-city-places")
         rule.onNodeWithText("톤보리 리버크루즈").performClick()
+        rule.waitForIdle(); Thread.sleep(500)
         shot("03-place")
+        rule.onNodeWithText("장소 번호 S2").performScrollTo()
+        shot("31-place-bottom")
         back()
         rule.onNodeWithText("지도").performClick()
         rule.mainClock.advanceTimeBy(500)
@@ -98,6 +110,34 @@ class ScreensTest {
         rule.onNodeWithText("도톤보리", substring = false).performClick()
         rule.onNodeWithText("리뷰 1,234개").performScrollTo()
         shot("20-google-rating")
+    }
+
+    /** 분류 바로가기, 금액·영업 거르기, 최근 검색 */
+    @Test fun filters() {
+        rule.waitText("여행 노트")
+        rule.onNodeWithText("맛집").performClick()
+        rule.waitText("지금 영업")
+        fun count() = onText(Regex("^\\d+곳")).let { n -> n.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text].first().text.takeWhile { it.isDigit() }.toInt() }
+        val all = count()
+        rule.onNodeWithText("금액").performClick()
+        rule.onNodeWithText("1인 1,000엔까지").performClick()
+        val cheap = count()
+        rule.onNodeWithText("지금 영업").performClick()
+        val open = count()
+        org.junit.Assert.assertTrue("$all $cheap $open", all > cheap && cheap > open && open > 0)
+        rule.waitForIdle(); Thread.sleep(800)
+        shot("27-search-filters")
+        rule.onNode(hasSetTextAction()).performTextInput("라멘")
+        rule.onNodeWithText("관련순").performClick()
+        rule.onNodeWithText("저렴한 순").performClick()
+        rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("저장")).onFirst().performClick()
+        shot("28-search-sort")
+        // 장소를 열었다가 뒤로 오면 검색어와 필터가 그대로 남고, 최근 검색에 쌓인다
+        rule.onAllNodes(hasText("엔", substring = true) and androidx.compose.ui.test.hasClickAction() and hasText("메뉴", substring = true)).onFirst().performClick()
+        rule.waitText("장소 번호", true)
+        back()
+        rule.waitText("저렴한 순")
+        vm { org.junit.Assert.assertEquals("라멘", it.recent.first()) }
     }
 
     @Test fun plans() {
@@ -158,6 +198,12 @@ class ScreensTest {
         pull(ids().indexOf("F19"), -18f)
         org.junit.Assert.assertEquals(after, ids())
         shot("22-plan-dragged")
+        back(); rule.waitForIdle(); Thread.sleep(500)
+        shot("29-plans-list")
+        rule.onNodeWithText("홈").performClick(); rule.waitForIdle(); Thread.sleep(500)
+        shot("30-home-trip")
+        rule.onNodeWithText("일정").performClick()
+        rule.onNodeWithText("오사카 먹방").performClick(); rule.waitForIdle()
         rule.onNodeWithText("가까운 순서로").performClick()
         rule.waitText("되돌리기")
         val short = ids()
@@ -189,12 +235,36 @@ class ScreensTest {
         shot("13-tools")
     }
 
+    /** 좁은 폰에서 글자를 크게 했을 때 */
+    @Config(qualifiers = "w360dp-h740dp-xxhdpi", fontScale = 1.3f)
+    @Test fun smallBigFont() {
+        rule.waitText("여행 노트")
+        var id = ""
+        vm { v -> val c = v.data!!.city("japan-osaka")!!; id = v.createFromTemplate(c.itineraries.first(), c).id; v.editPlanInfo(id, "큰 글자", "2027-01-04", 4) }
+        rule.waitForIdle(); Thread.sleep(800)
+        shot("32-big-home")
+        rule.onNodeWithText("오사카", substring = false).performClick()
+        rule.waitForIdle(); Thread.sleep(500)
+        shot("33-big-city")
+        rule.onNodeWithText("톤보리 리버크루즈").performClick()
+        rule.waitForIdle(); Thread.sleep(500)
+        shot("34-big-place")
+        back(); rule.waitForIdle(); back(); rule.waitForIdle()
+        rule.onNodeWithText("일정").performClick()
+        rule.onNodeWithText("큰 글자").performClick()
+        rule.waitForIdle(); Thread.sleep(500)
+        shot("35-big-plan")
+        vm { it.deletePlan(id) }
+    }
+
     @Config(qualifiers = "+night")
     @Test fun darkMode() {
         rule.waitText("여행 노트")
+        rule.waitForIdle(); Thread.sleep(800)
         shot("14-home-dark")
         rule.onNodeWithText("후쿠오카", substring = false).performClick()
         rule.onNodeWithText("맛집").performClick()
+        rule.waitForIdle(); Thread.sleep(800)
         shot("15-city-dark")
     }
 }

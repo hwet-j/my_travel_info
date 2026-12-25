@@ -1,5 +1,9 @@
 package io.github.hwetj.travel.ui
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.TextButton
+import io.github.hwetj.travel.data.cover
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -68,22 +72,15 @@ fun CityScreen(vm: TravelViewModel, data: TravelData, city: City, nav: Nav) {
     var tab by rememberSaveable(city.key) { mutableIntStateOf(0) }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Column(Modifier.fillMaxWidth().background(color).statusBarsPadding().padding(bottom = 16.dp)) {
-            IconButton(onClick = nav.back, modifier = Modifier.padding(start = 4.dp, top = 2.dp)) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "뒤로", tint = Color.White)
-            }
-            Column(Modifier.padding(horizontal = 20.dp)) {
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(city.name, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp)
-                    Spacer(Modifier.width(8.dp))
-                    Text(city.nameLocal, color = Color.White.copy(alpha = 0.8f), fontSize = 16.sp, modifier = Modifier.padding(bottom = 4.dp))
+        Box(Modifier.fillMaxWidth()) {
+            PhotoShade(city, color, Modifier.matchParentSize(), top = 0.5f)
+            Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 4.dp, end = 16.dp, top = 6.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = nav.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "뒤로", tint = Color.White) }
+                Column(Modifier.weight(1f)) {
+                    Text(city.name, color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp)
+                    Text("${city.base.label} 기준", color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "기준점: ${city.base.label}" + if (city.base.note.isNotEmpty()) " · ${city.base.note}" else "",
-                    color = Color.White.copy(alpha = 0.88f), style = MaterialTheme.typography.bodySmall,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                )
+                city.cover?.image?.let { Text("사진 ${it.author} · ${it.license}", color = Color.White.copy(alpha = 0.7f), fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.Bottom).widthIn(max = 150.dp)) }
             }
         }
         TabRow(
@@ -102,7 +99,7 @@ fun CityScreen(vm: TravelViewModel, data: TravelData, city: City, nav: Nav) {
         when (tab) {
             0 -> PlacesTab(vm, data, city, color, nav)
             1 -> CityMap(data, city, nav, Modifier.fillMaxSize().navigationBarsPadding())
-            2 -> RoutesTab(vm, city, color)
+            2 -> RoutesTab(vm, city, color, nav)
             else -> InfoTab(vm, data, city, color, nav)
         }
     }
@@ -110,12 +107,18 @@ fun CityScreen(vm: TravelViewModel, data: TravelData, city: City, nav: Nav) {
 
 // ---------------- 장소 ----------------
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PlacesTab(vm: TravelViewModel, data: TravelData, city: City, accent: Color, nav: Nav) {
     var query by rememberSaveable(city.key) { mutableStateOf("") }
     var cat by rememberSaveable(city.key) { mutableStateOf("all") }
     var district by rememberSaveable(city.key) { mutableStateOf("") }
+    var cost by rememberSaveable(city.key) { mutableStateOf("") }
+    var openOnly by rememberSaveable(city.key) { mutableStateOf(false) }
+    var sort by rememberSaveable(city.key) { mutableStateOf("") }
     val stars = vm.stars
+    val now = LocalNow.current
+    val filtered = district.isNotEmpty() || cost.isNotEmpty() || openOnly || sort.isNotEmpty()
     val cats = buildList {
         add("all" to "전체")
         data.categories.forEach { (k, n) -> if (city.places.any { it.cat == k }) add(k to n) }
@@ -133,32 +136,35 @@ private fun PlacesTab(vm: TravelViewModel, data: TravelData, city: City, accent:
             else -> p.cat == cat
         }
         okCat && (district.isEmpty() || p.district == district) && (query.isBlank() || p.id in reasons)
-    }
-    val grouped = cat == "all" && query.isBlank()
+    }.refine(cost, openOnly, sort, now)
+    val grouped = cat == "all" && query.isBlank() && cost.isEmpty() && !openOnly && sort.isEmpty()
 
     LazyColumn(contentPadding = PaddingValues(bottom = 32.dp), modifier = Modifier.fillMaxSize().navigationBarsPadding()) {
         item {
             SearchBox(query, { query = it }, "가게·메뉴·역·키워드로 찾기", accent, Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp))
         }
-        item {
-            LazyRow(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(cats, key = { it.first }) { (k, n) ->
-                    FilterChip(
-                        selected = cat == k, onClick = { cat = k }, label = { Text(n) },
-                        leadingIcon = if (k in data.categories) { { Box(Modifier.size(8.dp).clip(CircleShape).background(catColor(k))) } } else null,
-                        shape = RoundedCornerShape(50),
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.onBackground,
-                            selectedLabelColor = MaterialTheme.colorScheme.background,
-                        ),
-                    )
+        stickyHeader {
+            Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(top = 6.dp)) {
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(cats, key = { it.first }) { (k, n) ->
+                        FilterChip(
+                            selected = cat == k, onClick = { cat = k }, label = { Text(n) },
+                            leadingIcon = if (k in data.categories) { { Icon(catIcon(k), null, tint = if (cat == k) MaterialTheme.colorScheme.background else catColor(k), modifier = Modifier.size(18.dp)) } } else null,
+                            shape = RoundedCornerShape(50),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.onBackground,
+                                selectedLabelColor = MaterialTheme.colorScheme.background,
+                            ),
+                        )
+                    }
                 }
-            }
-        }
-        if (city.districts.isNotEmpty()) item {
-            LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                item { DistrictChip("모든 지역", district.isEmpty(), accent) { district = "" } }
-                items(city.districts, key = { it.id }) { d -> DistrictChip(d.name, district == d.id, accent) { district = if (district == d.id) "" else d.id } }
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    item { ToggleChip("지금 영업", openOnly) { openOnly = !openOnly } }
+                    if (city.districts.isNotEmpty()) item { MenuChip("지역", listOf("" to "모든 지역") + city.districts.map { it.id to it.name }, district) { district = it } }
+                    item { MenuChip("금액", COSTS, cost) { cost = it } }
+                    item { MenuChip("추천순", SORTS, sort) { sort = it } }
+                    if (filtered) item { TextButton(onClick = { district = ""; cost = ""; openOnly = false; sort = "" }) { Text("초기화") } }
+                }
             }
         }
         city.district(district)?.let { d ->
@@ -178,7 +184,7 @@ private fun PlacesTab(vm: TravelViewModel, data: TravelData, city: City, accent:
                 if (ps.isNotEmpty()) {
                     item(key = "g-$k") {
                         Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(10.dp).clip(CircleShape).background(catColor(k)))
+                            Icon(catIcon(k), null, tint = catColor(k), modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(n, style = MaterialTheme.typography.titleMedium)
                             Spacer(Modifier.width(6.dp))
@@ -192,7 +198,7 @@ private fun PlacesTab(vm: TravelViewModel, data: TravelData, city: City, accent:
             }
         } else {
             item {
-                Text("${list.size}곳", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
+                Text("${list.size}곳" + if (openOnly) " · 영업시간을 확실히 아는 곳만" else "", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
             }
             items(list, key = { it.id }) { p ->
                 PlaceRow(city, p, "${city.key}:${p.id}" in stars, { vm.toggleStar("${city.key}:${p.id}") }, { nav.place(city.key, p.id) }, reason = reasons[p.id].orEmpty(), vm = vm)
@@ -201,23 +207,10 @@ private fun PlacesTab(vm: TravelViewModel, data: TravelData, city: City, accent:
     }
 }
 
-@Composable
-private fun DistrictChip(label: String, selected: Boolean, accent: Color, onClick: () -> Unit) {
-    Text(
-        label,
-        style = MaterialTheme.typography.bodySmall,
-        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-        color = if (selected) accent else MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (selected) accent.copy(alpha = 0.12f) else Color.Transparent)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-    )
-}
-
 // ---------------- 동선 ----------------
 
 @Composable
-private fun RoutesTab(vm: TravelViewModel, city: City, accent: Color) {
+private fun RoutesTab(vm: TravelViewModel, city: City, accent: Color, nav: Nav) {
     val context = LocalContext.current
     var adding by remember { mutableStateOf<List<String>?>(null) }
     LazyColumn(
@@ -227,7 +220,7 @@ private fun RoutesTab(vm: TravelViewModel, city: City, accent: Color) {
     ) {
         item {
             Text(
-                "걷거나 전철로 이어 가기 좋은 묶음이에요. 구글 지도로 경로를 열거나, 통째로 내 일정에 넣을 수 있어요.",
+                "이어서 가기 좋은 묶음이에요. 통째로 내 일정에 넣을 수 있어요",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp),
             )
@@ -239,14 +232,14 @@ private fun RoutesTab(vm: TravelViewModel, city: City, accent: Color) {
                 Text("약 ${r.time} · ${stops.size}곳", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(14.dp))
                 stops.forEachIndexed { i, p ->
-                    Row {
+                    Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { nav.place(city.key, p.id) }) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(16.dp)) {
                             Box(Modifier.padding(top = 4.dp).size(12.dp).clip(CircleShape).background(accent))
                             if (i < stops.lastIndex) Box(Modifier.width(3.dp).height(34.dp).background(accent.copy(alpha = 0.35f)))
                         }
                         Spacer(Modifier.width(12.dp))
                         Column {
-                            Text("${p.id}  ${p.name}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                            Text(p.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                             Text(listOf(p.stay, p.hours).filter { it.isNotEmpty() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }

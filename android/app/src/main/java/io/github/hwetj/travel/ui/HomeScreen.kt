@@ -1,5 +1,7 @@
 package io.github.hwetj.travel.ui
 
+import androidx.compose.runtime.remember
+import io.github.hwetj.travel.data.clock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -59,19 +62,13 @@ fun HomeScreen(vm: TravelViewModel, data: TravelData, nav: Nav) {
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding(),
     ) {
         LazyColumn(
-            contentPadding = PaddingValues(top = 24.dp, bottom = 32.dp),
+            contentPadding = PaddingValues(top = 20.dp, bottom = 32.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
             item {
                 Column(Modifier.padding(horizontal = 20.dp)) {
-                    Text("여행 노트", style = MaterialTheme.typography.headlineLarge)
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        "정보 업데이트 ${formatDate(data.updatedAt)} · 아래로 당겨 새로고침",
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(16.dp))
-                    // 검색 바로가기
+                    Text("여행 노트", style = MaterialTheme.typography.headlineMedium)
+                    Spacer(Modifier.height(14.dp))
                     Row(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainer)
                             .clickable { nav.search("") }.padding(horizontal = 16.dp, vertical = 15.dp),
@@ -83,17 +80,20 @@ fun HomeScreen(vm: TravelViewModel, data: TravelData, nav: Nav) {
                     }
                 }
             }
-            item {
-                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(QUICK_KEYWORDS) { k -> KeywordChip(k) { nav.search(k) } }
+            item { Spacer(Modifier.height(14.dp)); UpcomingCard(vm, data, nav) }
+            item { CategoryRow(data, nav) }
+            data.countries.forEach { country ->
+                item(key = "h-${country.id}") {
+                    Header(country.name)
+                    LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        items(country.cities, key = { it.key }) { city -> CityCard(city) { nav.city(city.key) } }
+                    }
                 }
             }
-            item { UpcomingCard(vm, data, nav) }
-
-            data.countries.forEach { country ->
-                item(key = "h-${country.id}") { Header(country.name) }
-                items(country.cities, key = { it.key }) { city ->
-                    Box(Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) { CityCard(city) { nav.city(city.key) } }
+            item {
+                Header("이런 곳은 어때요")
+                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(QUICK_KEYWORDS) { k -> KeywordChip(k) { nav.search(k) } }
                 }
             }
 
@@ -103,18 +103,14 @@ fun HomeScreen(vm: TravelViewModel, data: TravelData, nav: Nav) {
                     LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         items(seasonal, key = { "${it.first.key}:${it.second.id}" }) { (c, p) ->
                             Column(
-                                Modifier.width(200.dp).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainer)
-                                    .clickable { nav.place(c.key, p.id) }.padding(14.dp),
+                                Modifier.width(168.dp).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainer)
+                                    .clickable { nav.place(c.key, p.id) },
                             ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Box(Modifier.size(8.dp).clip(CircleShape).background(cityColor(c.color)))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(c.name, style = SmallLabel, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                PlacePhoto(p, Modifier.fillMaxWidth().height(104.dp))
+                                Column(Modifier.padding(12.dp)) {
+                                    Text(p.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text("${c.name} · ${p.period}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 }
-                                Spacer(Modifier.height(6.dp))
-                                Text(p.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                Spacer(Modifier.height(4.dp))
-                                Text(p.period, style = MaterialTheme.typography.bodySmall, color = cityColor(c.color), maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -131,7 +127,7 @@ fun HomeScreen(vm: TravelViewModel, data: TravelData, nav: Nav) {
             }
             item {
                 Text(
-                    "데이터 ${data.version} · 마지막 확인 ${formatTime(vm.lastChecked)}",
+                    "여행 정보 ${formatDate(data.updatedAt)} · 마지막 확인 ${formatTime(vm.lastChecked)}\n아래로 당기면 새로 받아요",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp),
                 )
@@ -145,73 +141,91 @@ private fun Header(text: String) {
     Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 8.dp))
 }
 
-/** 다가오는 내 일정 (D-day) 또는 일정 만들기 안내 */
+/** 분류 바로가기 */
+@Composable
+private fun CategoryRow(data: TravelData, nav: Nav) {
+    LazyRow(contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 18.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        items(data.categories.toList().filter { (k, _) -> data.cities.any { c -> c.places.any { it.cat == k } } }, key = { it.first }) { (k, n) ->
+            Column(
+                Modifier.width(74.dp).clip(RoundedCornerShape(16.dp)).clickable { nav.browse(k) }.padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(Modifier.size(50.dp).clip(CircleShape).background(catColor(k).copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+                    Icon(catIcon(k), null, tint = catColor(k))
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(n, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+/** 다가오는 내 일정. 여행 전에는 첫날, 여행 중에는 오늘 남은 일정을 보여 준다 */
 @Composable
 private fun UpcomingCard(vm: TravelViewModel, data: TravelData, nav: Nav) {
-    val today = LocalDate.now()
-    val dated = vm.plans.filter { it.start != null }
+    val now = LocalNow.current
+    val today = now.toLocalDate()
+    val plan: Plan? = vm.plans.filter { it.start != null }
         .filter { p -> !p.start!!.plusDays((p.days.size - 1).toLong()).isBefore(today) }
-        .sortedBy { it.start }
-    val plan: Plan? = dated.firstOrNull() ?: vm.plans.firstOrNull()
-    val city = plan?.let { data.city(it.cityKey) }
-    val color = city?.let { cityColor(it.color) } ?: Brand
-
-    Column(
-        Modifier.padding(horizontal = 20.dp, vertical = 4.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp))
-            .background(color.copy(alpha = 0.12f))
-            .clickable { if (plan != null) nav.plan(plan.id) else nav.tab(2) }
-            .padding(18.dp),
-    ) {
-        if (plan == null) {
-            Text("내 여행 일정 만들기", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text("추천 일정을 불러오거나 새로 만들어 날짜별로 편집해 보세요", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            return@Column
-        }
-        val start = plan.start
-        val label = when {
-            start == null -> "날짜 미정"
-            today.isBefore(start) -> "D-${ChronoUnit.DAYS.between(today, start)}"
-            else -> "여행 ${ChronoUnit.DAYS.between(start, today) + 1}일차"
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label, color = color, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
-            Spacer(Modifier.width(10.dp))
-            Text(plan.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        .minByOrNull { it.start!! } ?: vm.plans.firstOrNull { it.start == null }
+    if (plan == null) {
+        Row(
+            Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Brand.copy(alpha = 0.1f)).clickable { nav.tab(2) }.padding(18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("여행 일정 만들기", style = MaterialTheme.typography.titleMedium)
+                Text("추천 일정을 복사하거나 새로 짜 보세요", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Spacer(Modifier.height(4.dp))
-        val range = start?.let { "${shortDate(it)} ~ ${shortDate(it.plusDays((plan.days.size - 1).toLong()))} · " } ?: ""
-        Text("$range${plan.days.size}일 · 일정 ${plan.stopCount}개", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    val city = data.city(plan.cityKey)
+    val color = city?.let { cityColor(it.color) } ?: Brand
+    val start = plan.start
+    val passed = start?.let { ChronoUnit.DAYS.between(it, today).toInt() } ?: -1
+    val day = passed.coerceAtLeast(0).coerceAtMost(plan.days.lastIndex)
+    val slots = remember(plan, day, data.version) { slotsOf(plan, day, data) }
+    val m = now.hour * 60 + now.minute
+    val left = if (passed >= 0) slots.filter { it.end > m } else slots
+    Column(Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainer).clickable { nav.plan(plan.id) }) {
+        Box(Modifier.fillMaxWidth().height(120.dp)) {
+            PhotoShade(city, color, Modifier.fillMaxSize())
+            Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
+                Text(
+                    if (start == null) "날짜 미정" else if (passed < 0) "D-${-passed}" else "여행 ${passed + 1}일차",
+                    color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp,
+                )
+                Text(
+                    plan.title + (start?.let { "  ${shortDate(it)} ~ ${shortDate(it.plusDays((plan.days.size - 1).toLong()))}" } ?: ""),
+                    color = Color.White, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val sub = MaterialTheme.colorScheme.onSurfaceVariant
+            if (left.isEmpty()) Text(if (slots.isEmpty()) "${day + 1}일차가 비어 있어요. 눌러서 채워 보세요" else "오늘 일정이 끝났어요", style = MaterialTheme.typography.bodyMedium, color = sub)
+            else Text(if (passed >= 0) "다음 일정" else "첫날 일정", style = SmallLabel, color = sub)
+            left.take(3).forEach { x ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(clock(x.arrive), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = color, modifier = Modifier.widthIn(min = 54.dp).padding(end = 8.dp))
+                    Text(x.place?.name ?: x.stop.title, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    if (x.stop.reserved) Text("예약", style = SmallLabel, color = color)
+                }
+            }
+            if (left.size > 3) Text("외 ${left.size - 3}곳", style = MaterialTheme.typography.bodySmall, color = sub)
+        }
     }
 }
 
 @Composable
 private fun CityCard(city: City, onClick: () -> Unit) {
-    val color = cityColor(city.color)
-    val counts = city.places.groupingBy { it.cat }.eachCount()
-    val labels = listOf("s" to "관광", "f" to "맛집", "h" to "온천", "c" to "치이카와")
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(color).clickable(onClick = onClick).padding(22.dp),
-    ) {
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text(city.name, color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.6).sp)
-            Spacer(Modifier.size(10.dp))
-            Text(city.nameLocal, color = Color.White.copy(alpha = 0.8f), fontSize = 17.sp, modifier = Modifier.padding(bottom = 5.dp))
-            Spacer(Modifier.weight(1f))
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Color.White, modifier = Modifier.padding(bottom = 6.dp))
-        }
-        Spacer(Modifier.height(6.dp))
-        Text(city.summary, color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Spacer(Modifier.height(14.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            labels.forEach { (k, n) ->
-                val c = counts[k] ?: 0
-                if (c > 0) Text(
-                    "$n $c", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.18f)).padding(horizontal = 10.dp, vertical = 5.dp),
-                )
-            }
+    Box(Modifier.width(216.dp).height(190.dp).clip(RoundedCornerShape(22.dp)).clickable(onClick = onClick)) {
+        PhotoShade(city, cityColor(city.color), Modifier.fillMaxSize())
+        Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
+            Text(city.name, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp)
+            Text("장소 ${city.places.size}곳 · 맛집 ${city.places.count { it.isFood }}", color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.bodySmall)
         }
     }
 }

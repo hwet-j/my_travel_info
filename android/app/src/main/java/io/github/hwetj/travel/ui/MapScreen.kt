@@ -1,5 +1,8 @@
 package io.github.hwetj.travel.ui
 
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.layout.size
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -101,17 +104,18 @@ fun CityMap(data: TravelData, city: City, nav: Nav, modifier: Modifier = Modifie
             map.post { map.zoomToBoundingBox(BoundingBox(v.north, v.east, v.south, v.west), false, 40) }
         }
 
-        Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
-            LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(city.mapViews.indices.toList()) { i -> MapChip(city.mapViews[i].name, area == i) { area = i } }
-            }
-            Spacer(Modifier.height(6.dp))
-            LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                item { MapChip("전체", cat == "all") { cat = "all" } }
-                items(data.categories.toList().filter { (k, _) -> city.places.any { it.cat == k } }) { (k, n) ->
-                    MapChip(n, cat == k) { cat = k }
+        LazyRow(Modifier.fillMaxWidth().padding(top = 10.dp), contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (city.mapViews.size > 1) item {
+                var open by remember { mutableStateOf(false) }
+                Box {
+                    MapChip("${city.mapViews.getOrNull(area)?.name ?: "범위"} ▾", false) { open = true }
+                    DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                        city.mapViews.forEachIndexed { i, v -> DropdownMenuItem(text = { Text(v.name, fontWeight = if (i == area) FontWeight.Bold else FontWeight.Normal) }, onClick = { open = false; area = i }) }
+                    }
                 }
             }
+            item { MapChip("전체", cat == "all") { cat = "all" } }
+            items(data.categories.toList().filter { (k, _) -> city.places.any { it.cat == k } }) { (k, n) -> MapChip(n, cat == k) { cat = k } }
         }
 
         Text(
@@ -125,19 +129,20 @@ fun CityMap(data: TravelData, city: City, nav: Nav, modifier: Modifier = Modifie
             Row(
                 Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth()
                     .shadow(6.dp, RoundedCornerShape(18.dp)).clip(RoundedCornerShape(18.dp))
-                    .background(MaterialTheme.colorScheme.surface).padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+                    .background(MaterialTheme.colorScheme.surface).clickable { nav.place(city.key, p.id) }.padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                CodeBadge(p.id, badgeColor(p.cat))
-                Spacer(Modifier.width(10.dp))
+                PlacePhoto(p, Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)))
+                Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(p.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
-                        listOf(city.district(p.district)?.name ?: p.area, p.hours).filter { it.isNotEmpty() }.joinToString(" · "),
+                        listOf(city.district(p.district)?.name ?: p.area, p.go).filter { it.isNotEmpty() }.joinToString(" · "),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
+                    StatusLine(p)
                 }
-                Button(onClick = { nav.place(city.key, p.id) }, colors = ButtonDefaults.buttonColors(containerColor = accent)) { Text("자세히") }
+                Text("자세히", style = MaterialTheme.typography.labelLarge, color = accent)
                 IconButton(onClick = { selected = null }) { Icon(Icons.Filled.Close, "닫기") }
             }
         }

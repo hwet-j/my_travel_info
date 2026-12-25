@@ -1,5 +1,14 @@
 package io.github.hwetj.travel.ui
 
+import androidx.compose.runtime.saveable.*
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.toMutableStateList
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import kotlinx.coroutines.delay
+import java.time.LocalDateTime
+import io.github.hwetj.travel.data.japanNow
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -64,6 +73,7 @@ class Nav(
     val open: (Detail) -> Unit,
     val back: () -> Unit,
     val search: (String) -> Unit,
+    val browse: (String) -> Unit,
     val tab: (Int) -> Unit,
 ) {
     fun city(key: String) = open(Detail.CityD(key))
@@ -83,22 +93,28 @@ private val TABS = listOf(
 
 @Composable
 fun TravelApp(vm: TravelViewModel = viewModel()) {
-    val stack = remember { mutableStateListOf<Detail>() }
-    var tab by remember { mutableIntStateOf(0) }
-    var searchQuery by remember { mutableStateOf("") }
+    val stack = rememberSaveable(saver = listSaver<SnapshotStateList<Detail>, String>({ s -> s.map(::encode) }, { l -> l.mapNotNull(::decode).toMutableStateList() })) { mutableStateListOf() }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var searchCat by rememberSaveable { mutableStateOf<String?>(null) }
+    // 화면마다 스크롤 위치·필터를 기억해서, 뒤로 와도 보던 자리 그대로
+    val holder = rememberSaveableStateHolder()
+    fun pop() { if (stack.isNotEmpty()) { val i = stack.lastIndex; val k = "$i:${encode(stack[i])}"; stack.removeAt(i); holder.removeState(k) } }
+    fun clear() { while (stack.isNotEmpty()) pop() }
     val snack = remember { SnackbarHostState() }
     val data = vm.data
 
     val nav = remember {
         Nav(
             open = { stack.add(it) },
-            back = { if (stack.isNotEmpty()) stack.removeAt(stack.lastIndex) },
-            search = { q -> searchQuery = q; stack.clear(); tab = 1 },
-            tab = { t -> stack.clear(); tab = t },
+            back = { pop() },
+            search = { q -> searchQuery = q; searchCat = null; clear(); tab = 1 },
+            browse = { c -> searchQuery = ""; searchCat = c; clear(); tab = 1 },
+            tab = { t -> clear(); tab = t },
         )
     }
     BackHandler(enabled = stack.isNotEmpty() || tab != 0) {
-        if (stack.isNotEmpty()) stack.removeAt(stack.lastIndex) else tab = 0
+        if (stack.isNotEmpty()) pop() else tab = 0
     }
     val msg = vm.message
     LaunchedEffect(msg) { 
@@ -117,29 +133,29 @@ fun TravelApp(vm: TravelViewModel = viewModel()) {
         return
     }
 
-    val top = stack.lastOrNull()
+    val top = Frame(stack.lastIndex, stack.lastOrNull())
     val dark = isSystemInDarkTheme()
-    StatusBarIcons(darkIcons = top !is Detail.CityD && !dark)
+    if (top.detail !is Detail.PlaceD) StatusBarIcons(darkIcons = top.detail !is Detail.CityD && !dark)
 
-    Box(Modifier.fillMaxSize()) {
+    CompositionLocalProvider(LocalNow provides rememberNow()) { Box(Modifier.fillMaxSize()) {
         AnimatedContent(
             targetState = top,
             transitionSpec = {
-                val fwd = depth(targetState) > depth(initialState)
+                val fwd = targetState.index > initialState.index
                 (slideInHorizontally(tween(240)) { if (fwd) it / 4 else -it / 4 } + fadeIn(tween(240))) togetherWith fadeOut(tween(140))
             },
             label = "nav",
-        ) { d ->
-            when (d) {
+        ) { frame -> holder.SaveableStateProvider(if (frame.detail == null) "tabs" else "${frame.index}:${encode(frame.detail)}") {
+            when (val d = frame.detail) {
                 null -> Column(Modifier.fillMaxSize()) {
                     Box(Modifier.weight(1f)) {
-                        when (tab) {
+                        holder.SaveableStateProvider("tab-$tab") { when (tab) {
                             0 -> HomeScreen(vm, data, nav)
-                            1 -> SearchScreen(vm, data, nav, searchQuery) { searchQuery = it }
+                            1 -> SearchScreen(vm, data, nav, searchQuery, { searchQuery = it }, searchCat, { searchCat = it })
                             2 -> PlansScreen(vm, data, nav)
                             3 -> SavedScreen(vm, data, nav)
                             else -> ToolsScreen(vm, data)
-                        }
+                        } }
                     }
                     NavigationBar(containerColor = MaterialTheme.colorScheme.background, tonalElevation = 0.dp) {
                         TABS.forEachIndexed { i, t ->
@@ -167,16 +183,32 @@ fun TravelApp(vm: TravelViewModel = viewModel()) {
                     if (plan == null) GoBack(nav) else PlanScreen(vm, data, plan, nav)
                 }
             }
-        }
+        } }
         SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 68.dp))
-    }
+    } }
 }
 
-private fun depth(d: Detail?) = when (d) {
-    null -> 0
-    is Detail.CityD -> 1
-    is Detail.PlanD -> 1
-    is Detail.PlaceD -> 2
+private data class Frame(val index: Int, val detail: Detail?)
+
+private fun encode(d: Detail) = when (d) {
+    is Detail.CityD -> "city|${d.key}"
+    is Detail.PlaceD -> "place|${d.cityKey}|${d.placeId}"
+    is Detail.PlanD -> "plan|${d.id}"
+}
+
+private fun decode(s: String): Detail? = s.split("|").let { p ->
+    when (p[0]) { "city" -> Detail.CityD(p[1]); "place" -> Detail.PlaceD(p[1], p[2]); "plan" -> Detail.PlanD(p[1]); else -> null }
+}
+
+/** 일본의 지금 시각. 1분마다 바뀐다 */
+val LocalNow = compositionLocalOf { japanNow() }
+
+@Composable
+private fun rememberNow(): LocalDateTime {
+    var now by remember { mutableStateOf(japanNow()) }
+    LifecycleResumeEffect(Unit) { now = japanNow(); onPauseOrDispose { } }
+    LaunchedEffect(Unit) { while (true) { delay(60_000); now = japanNow() } }
+    return now
 }
 
 /** 대상이 사라졌을 때(데이터 갱신·삭제) 한 단계 뒤로 */
@@ -186,7 +218,7 @@ private fun GoBack(nav: Nav) {
 }
 
 @Composable
-fun StatusBarIcons(darkIcons: Boolean) {
+internal fun StatusBarIcons(darkIcons: Boolean) {
     val view = LocalView.current
     if (view.isInEditMode) return
     SideEffect {

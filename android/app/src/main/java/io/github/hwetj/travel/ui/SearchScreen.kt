@@ -1,5 +1,10 @@
 package io.github.hwetj.travel.ui
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.clip
+import io.github.hwetj.travel.data.SearchHit
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,11 +36,24 @@ import io.github.hwetj.travel.data.search
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SearchScreen(vm: TravelViewModel, data: TravelData, nav: Nav, query: String, onQuery: (String) -> Unit) {
+fun SearchScreen(vm: TravelViewModel, data: TravelData, nav: Nav, query: String, onQuery: (String) -> Unit, cat: String?, onCat: (String?) -> Unit) {
     var cityKey by rememberSaveable { mutableStateOf<String?>(null) }
-    var cat by rememberSaveable { mutableStateOf<String?>(null) }
+    var cost by rememberSaveable { mutableStateOf("") }
+    var openOnly by rememberSaveable { mutableStateOf(false) }
+    var sort by rememberSaveable { mutableStateOf("") }
+    val now = LocalNow.current
     val tags = remember(data.version) { popularTags(data, 24) }
-    val hits = remember(query, cityKey, cat, data.version) { search(data, query, cityKey, cat) }
+    // 낱말 없이 도시나 분류만 골라도 목록을 보여 준다
+    val idle = query.isBlank() && cityKey == null && cat == null
+    val found = remember(query, cityKey, cat, data.version) {
+        if (query.isNotBlank()) search(data, query, cityKey, cat)
+        else data.cities.filter { cityKey == null || it.key == cityKey }.flatMap { c -> c.places.filter { cat == null || it.cat == cat }.map { SearchHit(c, it, 0, "") } }
+    }
+    val hits = remember(found, cost, openOnly, sort, now) {
+        val by = found.associateBy { it.place }
+        found.map { it.place }.refine(cost, openOnly, sort, now).map { by.getValue(it) }
+    }
+    val pick = { q: String -> vm.addRecent(q); onQuery(q) }
 
     LazyColumn(
         contentPadding = PaddingValues(bottom = 24.dp),
@@ -44,35 +62,39 @@ fun SearchScreen(vm: TravelViewModel, data: TravelData, nav: Nav, query: String,
         item {
             Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp)) {
                 Text("검색", style = MaterialTheme.typography.headlineMedium)
-                Text(
-                    "가게 이름뿐 아니라 메뉴(라멘, 굴), 역·지역(난바, 하카타), 키워드(야경, 비오는날)로 찾을 수 있어요",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
-                )
-                SearchBox(query, onQuery, "예: 돈코츠, 난바, 야경", Brand)
+                Spacer(Modifier.height(12.dp))
+                SearchBox(query, onQuery, "라멘, 난바, 야경, 가게 이름", Brand)
             }
         }
         item {
-            LazyRow(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item { Chip("모든 도시", cityKey == null) { cityKey = null } }
-                items(data.cities, key = { it.key }) { c -> Chip(c.name, cityKey == c.key) { cityKey = c.key } }
-                item { Text("  ", modifier = Modifier.padding(4.dp)) }
-                item { Chip("전체", cat == null) { cat = null } }
-                items(data.categories.toList(), key = { it.first }) { (k, n) -> Chip(n, cat == k) { cat = k } }
+            LazyRow(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                item { MenuChip("모든 도시", listOf("" to "모든 도시") + data.cities.map { it.key to it.name }, cityKey ?: "") { cityKey = it.ifEmpty { null } } }
+                items(data.categories.toList(), key = { it.first }) { (k, n) -> Chip(n, cat == k) { onCat(if (cat == k) null else k) } }
+            }
+            if (!idle) LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                item { ToggleChip("지금 영업", openOnly) { openOnly = !openOnly } }
+                item { MenuChip("금액", COSTS, cost) { cost = it } }
+                item { MenuChip(if (query.isBlank()) "추천순" else "관련순", listOf("" to "관련순") + SORTS.drop(1), sort) { sort = it } }
             }
         }
-        if (query.isBlank()) {
+        if (idle) {
+            if (vm.recent.isNotEmpty()) item {
+                SectionTitle("최근 검색", Modifier.padding(horizontal = 20.dp)) { Text("지우기", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { vm.clearRecent() }.padding(8.dp)) }
+                FlowRow(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    vm.recent.forEach { t -> KeywordChip(t, prefix = "") { pick(t) } }
+                }
+            }
             item {
                 SectionTitle("인기 키워드", Modifier.padding(horizontal = 20.dp))
                 FlowRow(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    tags.forEach { t -> KeywordChip(t) { onQuery(t) } }
+                    tags.forEach { t -> KeywordChip(t) { pick(t) } }
                 }
             }
             data.cities.forEach { c ->
                 item(key = "d-${c.key}") {
                     SectionTitle("${c.name} 지역", Modifier.padding(horizontal = 20.dp))
                     FlowRow(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        c.districts.forEach { d -> KeywordChip(d.name) { cityKey = c.key; onQuery(d.name) } }
+                        c.districts.forEach { d -> KeywordChip(d.name, prefix = "") { cityKey = c.key; pick(d.name) } }
                     }
                 }
             }
@@ -87,7 +109,7 @@ fun SearchScreen(vm: TravelViewModel, data: TravelData, nav: Nav, query: String,
             if (hits.isEmpty()) item { EmptyState("찾는 곳이 없어요", "다른 낱말로 찾아보거나 도시·분류 필터를 풀어 보세요") }
             items(hits, key = { "${it.city.key}:${it.place.id}" }) { h ->
                 val k = "${h.city.key}:${h.place.id}"
-                PlaceRow(h.city, h.place, k in vm.stars, { vm.toggleStar(k) }, { nav.place(h.city.key, h.place.id) }, reason = h.reason, showCity = true, vm = vm)
+                PlaceRow(h.city, h.place, k in vm.stars, { vm.toggleStar(k) }, { vm.addRecent(query); nav.place(h.city.key, h.place.id) }, reason = h.reason, showCity = true, vm = vm)
             }
         }
     }
