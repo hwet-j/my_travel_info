@@ -74,6 +74,7 @@ import io.github.hwetj.travel.data.City
 import io.github.hwetj.travel.data.Plan
 import io.github.hwetj.travel.data.TravelData
 import io.github.hwetj.travel.data.clock
+import io.github.hwetj.travel.data.moveBetween
 import io.github.hwetj.travel.data.schedule
 import java.time.Instant
 import java.time.LocalDate
@@ -265,7 +266,7 @@ fun planText(plan: Plan, data: TravelData): String = buildString {
         plan.dateOf(i)?.let { append(" ${shortDate(it)}") }
         if (d.title.isNotEmpty()) append(" · ${d.title}")
         appendLine()
-        schedule(d, plan.dateOf(i)) { s -> s.placeId?.let { data.city(s.cityKey)?.place(it) } }.forEach { x ->
+        schedule(d, plan.dateOf(i), data::moveBetween) { s -> s.placeId?.let { data.city(s.cityKey)?.place(it) } }.forEach { x ->
             append("  ").append(if (x.estimated) "약 " else "").append(clock(x.arrive)).append(' ')
             append(x.place?.name ?: x.stop.title)
             if (x.stop.reserved) append(" [예약]")

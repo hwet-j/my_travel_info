@@ -145,7 +145,18 @@ class ScreensTest {
         val after = ids()
         org.junit.Assert.assertNotEquals(before, after)
         org.junit.Assert.assertEquals(before.toSet(), after.toSet())
-        org.junit.Assert.assertNotEquals("S10", after[0])
+        org.junit.Assert.assertEquals(listOf("F19", "S10", "S1"), after.take(3))
+        // 멀리 끌면 여러 칸을 지나고, 도로 올리면 제자리로 돌아온다
+        fun pull(i: Int, step: Float) {
+            rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("끌어서 옮기기"), useUnmergedTree = true)[i].performTouchInput {
+                down(center); repeat(50) { moveBy(androidx.compose.ui.geometry.Offset(0f, step)); advanceEventTime(16) }; up()
+            }
+            rule.waitForIdle()
+        }
+        pull(0, 18f)
+        org.junit.Assert.assertTrue("${ids()}", ids().indexOf("F19") >= 2)
+        pull(ids().indexOf("F19"), -18f)
+        org.junit.Assert.assertEquals(after, ids())
         shot("22-plan-dragged")
         rule.onNodeWithText("가까운 순서로").performClick()
         rule.waitText("되돌리기")
@@ -160,7 +171,13 @@ class ScreensTest {
         rule.waitForIdle(); Thread.sleep(300)
         shot("24-plan-map")
         rule.onNodeWithText("목록").performClick()
+        rule.waitForIdle()
         rule.mainClock.autoAdvance = false
+        rule.onAllNodesWithText("전철 ", substring = true).onFirst().performClick()
+        repeat(30) { rule.mainClock.advanceTimeByFrame() }
+        com.github.takahirom.roborazzi.captureScreenRoboImage("build/shots/26-plan-leg.png")
+        rule.onNodeWithText("닫기").performClick()
+        repeat(30) { rule.mainClock.advanceTimeByFrame() }
         rule.onNodeWithText("장소 추가").performClick()
         repeat(12) { rule.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(60) }
         com.github.takahirom.roborazzi.captureScreenRoboImage("build/shots/25-plan-picker.png")

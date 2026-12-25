@@ -33,6 +33,9 @@ data class PlanStop(
     val stayMin: Int? = null, // null 이면 장소 정보의 머무는 시간
     val reserved: Boolean = false, // 예약: 순서 정리·시간 자동 계산에서 건드리지 않음
     val cost: Int = 0, // 엔
+    val move: String = "", // 여기까지 오는 방법: "" 자동, walk, rail, car, custom
+    val moveMin: Int = 0, // custom 일 때 분
+    val moveFrom: String = "", // custom 을 정할 때 앞 항목. 순서가 바뀌면 쓰지 않음
 )
 
 fun newId(): String = UUID.randomUUID().toString().take(8)
@@ -68,6 +71,7 @@ class PlanStore(context: Context) {
                                 s.stayMin?.let { put("stayMin", it) }
                                 if (s.reserved) put("reserved", true)
                                 if (s.cost > 0) put("cost", s.cost)
+                                if (s.move.isNotEmpty()) { put("move", s.move); put("moveMin", s.moveMin); put("moveFrom", s.moveFrom) }
                             })
                         }
                     })
@@ -91,6 +95,7 @@ class PlanStore(context: Context) {
                         if (s.isNull("placeId")) null else s.optString("placeId"),
                         s.optString("title"), s.optString("memo"),
                         if (s.has("stayMin")) s.optInt("stayMin") else null, s.optBoolean("reserved"), s.optInt("cost"),
+                        s.optString("move"), s.optInt("moveMin"), s.optString("moveFrom"),
                     )
                 }, d.optString("start").ifEmpty { DEFAULT_START })
             },

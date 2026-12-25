@@ -24,10 +24,12 @@ import io.github.hwetj.travel.data.RateStore
 import io.github.hwetj.travel.data.RefreshResult
 import io.github.hwetj.travel.data.Repository
 import io.github.hwetj.travel.data.TravelData
+import io.github.hwetj.travel.data.duration
 import io.github.hwetj.travel.data.newId
 import io.github.hwetj.travel.data.parseTime
 import io.github.hwetj.travel.data.shortestOrder
-import io.github.hwetj.travel.data.totalDistance
+import io.github.hwetj.travel.data.moveBetween
+import io.github.hwetj.travel.data.moveMinutes
 import io.github.hwetj.travel.data.toPlan
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -210,11 +212,11 @@ class TravelViewModel(app: Application) : AndroidViewModel(app) {
     /** 가까운 순서로 정리. 순서가 바뀌면 예전 시간은 맞지 않으므로 예약만 남긴다 */
     fun shorten(id: String, day: Int) {
         val d = plan(id)?.days?.getOrNull(day) ?: return
-        val find = { s: PlanStop -> s.placeId?.let { data?.city(s.cityKey)?.place(it) } }
-        val new = shortestOrder(d.stops, find)
-        if (new == d.stops) { message = "이미 가까운 순서예요"; return }
-        val saved = (totalDistance(d.stops, find) - totalDistance(new, find)) / 1000.0
-        undoable("가까운 순서로 바꿨어요 (직선거리 %.1fkm 줄어듦)".format(saved)) {
+        val go = { a: PlanStop, b: PlanStop -> data?.moveBetween(a, b) }
+        val new = shortestOrder(d.stops, go)
+        if (new == d.stops) { message = "지금 순서가 이동이 가장 짧아요"; return }
+        val saved = moveMinutes(d.stops, go) - moveMinutes(new, go)
+        undoable("이동 시간이 ${duration(saved)} 줄어드는 순서로 바꿨어요") {
             editDay(id, day) { it.copy(stops = new).autoTimes() }
         }
     }

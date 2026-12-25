@@ -67,10 +67,33 @@ data class City(
     val mapViews: List<MapArea>,
     val itineraries: List<ItineraryTemplate>,
     val places: List<Place>,
+    val moves: Moves? = null,
 ) {
     val key: String get() = "$countryId-$id"
     fun place(id: String): Place? = places.firstOrNull { it.id == id }
     fun district(id: String): District? = districts.firstOrNull { it.id == id }
+}
+
+/** 전철 한 구간. paid 면 특급권 요금이 따로 듦 */
+data class Ride(val from: String, val fromJa: String, val to: String, val toJa: String, val company: String, val paid: Boolean)
+
+/** 두 장소 사이 실제 이동 시간(분). 저장소의 site/build_moves.py 가 보행로·도로·철도 시간표로 계산해 둔 값 */
+data class Move(val walk: Int?, val meters: Int?, val car: Int?, val rail: Int?, val rides: List<Ride>, val busTo: Boolean, val busFrom: Boolean)
+
+class Moves(private val index: Map<String, Int>, private val far: Set<String>, private val paths: List<String>, private val rows: List<String>) {
+    private val cache = HashMap<Int, List<String>>()
+
+    fun between(from: String, to: String): Move? {
+        val i = index[from] ?: return null
+        val j = index[to] ?: return null
+        val cell = cache.getOrPut(i) { rows.getOrNull(i)?.split(";").orEmpty() }.getOrNull(j)?.split(",") ?: return null
+        if (cell.size < 5) return null
+        val rides = cell[4].toIntOrNull()?.let { paths.getOrNull(it) }?.split(">").orEmpty().mapNotNull { r ->
+            val x = r.split("|")
+            if (x.size < 6) null else Ride(x[0], x[1], x[2], x[3], x[4], x[5] == "1")
+        }
+        return Move(cell[0].toIntOrNull(), cell[1].toIntOrNull(), cell[2].toIntOrNull(), cell[3].toIntOrNull(), rides, from in far, to in far)
+    }
 }
 
 data class Source(val label: String, val url: String)
@@ -203,6 +226,10 @@ fun parseCity(o: JSONObject, countryId: String): City {
                 },
                 lat = p.dbl("lat"), lng = p.dbl("lng"),
             )
+        },
+        moves = o.optJSONObject("moves")?.let { m ->
+            Moves(m.optJSONArray("ids").strings().withIndex().associate { it.value to it.index }, m.optJSONArray("far").strings().toSet(),
+                m.optJSONArray("paths").strings(), m.optJSONArray("rows").strings())
         },
     )
 }

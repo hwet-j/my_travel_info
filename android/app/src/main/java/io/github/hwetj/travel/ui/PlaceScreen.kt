@@ -169,7 +169,7 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
             if (near.isNotEmpty()) {
                 SectionTitle("근처 장소")
                 Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainer)) {
-                    near.forEachIndexed { i, (p, km) ->
+                    near.forEachIndexed { i, (p, move) ->
                         if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(horizontal = 16.dp))
                         Row(
                             Modifier.fillMaxWidth().clickable { nav.place(city.key, p.id) }.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -178,11 +178,11 @@ fun PlaceScreen(vm: TravelViewModel, data: TravelData, city: City, place: Place,
                             CodeBadge(p.id, badgeColor(p.cat))
                             Spacer(Modifier.width(12.dp))
                             Text(p.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                            Text(walkText(km), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("걸어서 ${move.walk}분" + (move.meters?.let { " · ${metersText(it)}" } ?: ""), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
-                Text("거리는 직선 기준이라 실제 걷는 거리와 다를 수 있어요", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+                Text("실제 보행로 기준이에요 (© OpenStreetMap contributors)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
             }
 
             SectionTitle("확인")

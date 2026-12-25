@@ -1,17 +1,33 @@
 package io.github.hwetj.travel.data
 
 import java.time.LocalDate
-import kotlin.math.asin
-import kotlin.math.cos
-import kotlin.math.pow
 import kotlin.math.roundToInt
-import kotlin.math.sin
-import kotlin.math.sqrt
 
-/** 하루 일정의 도착 시각·이동 시간·주의점을 계산한다. 이동 시간은 직선거리로 어림한 값이다. */
+/** 하루 일정의 도착 시각·이동 시간·주의점을 계산한다. 이동 시간은 데이터에 든 실제 경로 값(Moves)을 쓴다 */
 const val DEFAULT_START = "09:00"
 
-data class Leg(val meters: Int, val minutes: Int, val walk: Boolean)
+/** 앞 항목에서 오는 길. mode: walk, rail, car, custom */
+data class Leg(val mode: String, val minutes: Int, val move: Move?)
+
+fun Move.minutes(mode: String): Int? = when (mode) { "walk" -> walk; "rail" -> rail; "car" -> car; else -> null }
+
+/** 걸어서 20분까지는 걷고, 그보다 멀면 전철, 전철이 없으면 차 */
+fun Move.best(): Leg? {
+    val mode = when {
+        walk != null && (walk <= 20 || (rail == null && walk <= 30)) -> "walk"
+        rail != null -> "rail"
+        car != null -> "car"
+        walk != null -> "walk"
+        else -> return null
+    }
+    return Leg(mode, minutes(mode)!!, this)
+}
+
+private fun legOf(prev: PlanStop, s: PlanStop, m: Move?): Leg? {
+    if (s.move == "custom" && s.moveFrom == prev.id) return Leg("custom", s.moveMin, m)
+    if (m == null) return null
+    return m.minutes(s.move)?.let { Leg(s.move, it, m) } ?: m.best()
+}
 
 data class Slot(
     val stop: PlanStop,
@@ -20,6 +36,7 @@ data class Slot(
     val estimated: Boolean, // 직접 정한 시간이 아니라 계산한 시간
     val stay: Int,
     val leg: Leg?, // 바로 앞 장소에서 오는 길
+    val from: Slot?, // 그 앞 장소
     val gap: Int, // 도착하고 정한 시간까지 비는 시간
     val warnings: List<String>,
 ) {
@@ -38,24 +55,6 @@ fun duration(min: Int): String = when {
     min < 60 -> "${min}분"
     min % 60 == 0 -> "${min / 60}시간"
     else -> "${min / 60}시간 ${min % 60}분"
-}
-
-fun distance(a: Place, b: Place): Int? {
-    val la1 = a.lat ?: return null; val lo1 = a.lng ?: return null
-    val la2 = b.lat ?: return null; val lo2 = b.lng ?: return null
-    val r = Math.PI / 180
-    val h = sin((la2 - la1) * r / 2).pow(2) + cos(la1 * r) * cos(la2 * r) * sin((lo2 - lo1) * r / 2).pow(2)
-    return (2 * 6_371_000 * asin(sqrt(h))).roundToInt()
-}
-
-/** 걷는 길은 직선의 1.3배, 분속 80m. 걸어서 20분이 넘으면 대중교통으로 본다 (기다림·환승 10분 포함) */
-fun legBetween(a: Place, b: Place): Leg? {
-    val d = distance(a, b) ?: return null
-    val road = d * 1.3
-    val walk = (road / 80).roundToInt()
-    if (walk <= 20) return Leg(d, walk, true)
-    val kmh = if (road > 15_000) 45.0 else 25.0
-    return Leg(d, ((10 + road / 1000 / kmh * 60) / 5).roundToInt() * 5, false)
 }
 
 /** "1~2시간", "40분 + 대기" 같은 글을 분으로 바꾼다. 범위는 가운데 값 */
@@ -189,14 +188,15 @@ fun visitWarnings(p: Place, date: LocalDate?, arrive: Int): List<String> {
 }
 
 /** 시간을 정한 항목은 그대로 두고, 비어 있는 항목은 앞 일정이 끝나는 시각 + 이동 시간으로 채운다 */
-fun schedule(day: PlanDay, date: LocalDate?, find: (PlanStop) -> Place?): List<Slot> {
+fun schedule(day: PlanDay, date: LocalDate?, go: (PlanStop, PlanStop) -> Move?, find: (PlanStop) -> Place?): List<Slot> {
     val out = mutableListOf<Slot>()
     var now = parseTime(day.start) ?: 540
     var prevArrive = -1
-    var lastPlace: Place? = null
+    var last: Slot? = null // 마지막 장소. 직접 입력 항목은 위치를 모르므로 건너뜀
     for (s in day.stops) {
         val place = find(s)
-        val leg = if (place != null) lastPlace?.let { legBetween(it, place) } else null
+        val prev = if (place != null) last else out.lastOrNull()
+        val leg = prev?.let { legOf(it.stop, s, if (place != null) go(it.stop, s) else null) }
         val ready = now + (leg?.minutes ?: 0)
         val warn = mutableListOf<String>()
         var fixed = parseTime(s.time)
@@ -209,27 +209,29 @@ fun schedule(day: PlanDay, date: LocalDate?, find: (PlanStop) -> Place?): List<S
         if (arrive >= 1440 && prevArrive < 1440) warn += "자정을 넘는 일정이에요"
         if (place != null) warn += visitWarnings(place, date, arrive)
         val stay = stayOf(s, place)
-        out += Slot(s, place, arrive, fixed == null, stay, leg, if (fixed != null && out.isNotEmpty()) (fixed - ready).coerceAtLeast(0) else 0, warn)
+        out += Slot(s, place, arrive, fixed == null, stay, leg, prev, if (fixed != null && out.isNotEmpty()) (fixed - ready).coerceAtLeast(0) else 0, warn)
         now = arrive + stay
         prevArrive = arrive
-        if (place?.lat != null) lastPlace = place
+        if (place != null) last = out.last()
     }
     return out
 }
 
-/** 걷고 타는 거리가 짧아지게 순서를 바꾼다. 첫 장소, 예약한 항목, 위치 없는 항목은 자리를 지킨다 */
-fun shortestOrder(stops: List<PlanStop>, find: (PlanStop) -> Place?): List<PlanStop> {
-    val places = stops.associate { it.id to find(it)?.takeIf { p -> p.lat != null } }
-    val first = stops.indexOfFirst { places[it.id] != null }
-    val free = stops.indices.filter { it != first && places[stops[it].id] != null && !stops[it].reserved }
+/** 이동 시간이 짧아지게 순서를 바꾼다. 첫 장소, 예약한 항목, 위치 없는 항목은 자리를 지킨다 */
+fun shortestOrder(stops: List<PlanStop>, go: (PlanStop, PlanStop) -> Move?): List<PlanStop> {
+    val known = stops.filter { go(it, it) != null }.map { it.id }.toSet()
+    val first = stops.indexOfFirst { it.id in known }
+    val free = stops.indices.filter { it != first && stops[it].id in known && !stops[it].reserved }
+    val memo = HashMap<Pair<String, String>, Int>()
+    fun cost(a: PlanStop, b: PlanStop) = memo.getOrPut(a.id to b.id) { go(a, b)?.best()?.minutes ?: 120 }
     if (free.size < 2) return stops
-    fun total(l: List<PlanStop>): Int = l.mapNotNull { places[it.id] }.zipWithNext { a, b -> distance(a, b) ?: 0 }.sum()
+    fun total(l: List<PlanStop>): Int = l.filter { it.id in known }.zipWithNext { a, b -> cost(a, b) }.sum()
     // 가까운 곳부터 채운 순서와 원래 순서에서 각각 시작해, 더 줄지 않을 때까지 뒤집기·옮기기
     val greedy = stops.toMutableList()
     val left = free.map { stops[it] }.toMutableList()
     for (i in stops.indices) if (i in free) {
-        val prev = greedy.take(i).mapNotNull { places[it.id] }.lastOrNull()
-        val next = left.minBy { s -> prev?.let { distance(it, places[s.id]!!) } ?: 0 }
+        val prev = greedy.take(i).lastOrNull { it.id in known }
+        val next = left.minBy { s -> prev?.let { cost(it, s) } ?: 0 }
         greedy[i] = next; left -= next
     }
     fun improve(start: List<PlanStop>): List<PlanStop> {
@@ -256,5 +258,9 @@ fun shortestOrder(stops: List<PlanStop>, find: (PlanStop) -> Place?): List<PlanS
     return if (total(best) < total(stops)) best else stops
 }
 
-fun totalDistance(stops: List<PlanStop>, find: (PlanStop) -> Place?): Int =
-    stops.mapNotNull { find(it)?.takeIf { p -> p.lat != null } }.zipWithNext { a, b -> distance(a, b) ?: 0 }.sum()
+fun moveMinutes(stops: List<PlanStop>, go: (PlanStop, PlanStop) -> Move?): Int =
+    stops.filter { go(it, it) != null }.zipWithNext { a, b -> go(a, b)?.best()?.minutes ?: 120 }.sum()
+
+/** 일정 항목 둘 사이의 이동 정보. 도시가 다르거나 위치를 모르면 null */
+fun TravelData.moveBetween(a: PlanStop, b: PlanStop): Move? =
+    if (a.cityKey != b.cityKey || a.placeId == null || b.placeId == null) null else city(a.cityKey)?.moves?.between(a.placeId, b.placeId)

@@ -147,6 +147,25 @@ def trip_summary(readme):
             "url": f"{REPO_URL}/{readme.relative_to(ROOT).as_posix()}"}
 
 
+COMPANY = {"Osaka Metro": "오사카 메트로", "JR": "JR", "阪急電鉄": "한큐", "阪神電気鉄道": "한신", "近畿日本鉄道": "긴테쓰", "南海電気鉄道": "난카이",
+           "京阪電気鉄道": "게이한", "阪堺電気軌道": "한카이 노면전차", "大阪モノレール": "오사카 모노레일", "神戸電鉄": "고베전철", "山陽電気鉄道": "산요전철",
+           "神戸市交通局": "고베 지하철", "京都市交通局": "교토 지하철", "福岡市交通局": "후쿠오카 지하철", "西日本鉄道": "니시테쓰"}
+
+
+def moves(city):
+    """build_moves.py 가 계산한 이동 시간. 역 이름을 한글로 바꿔 앱 데이터에 넣는다"""
+    f = city["dir"] / "moves.json"
+    if not f.exists(): return None
+    m = json.loads(f.read_text())
+    ko = json.loads((ROOT / "site/stations_ko.json").read_text())
+    ja = lambda n: n.split("(")[0]
+    lost = [p["id"] for p in city["places"] if p.get("lat") and p["id"] not in m["ids"]]
+    if lost: print(f"! {city['name']}: 이동 시간이 없는 장소 {lost} → site/build_moves.py 를 다시 실행하세요")
+    # 경로 = 구간들을 '>'로, 구간 = 타는역|한자|내리는역|한자|회사|특급권(1)
+    paths = [">".join("|".join([ko.get(ja(a), ja(a)), ja(a), ko.get(ja(b), ja(b)), ja(b), COMPANY.get(g, g), "1" if e else ""]) for a, b, g, e in p) for p in m["paths"]]
+    return {"day": m["day"], "ids": m["ids"], "far": m["far"], "paths": paths, "rows": m["rows"]}
+
+
 def app_data(countries):
     """앱(APK)이 GitHub에서 읽는 데이터: data/index.json + data/cities/<나라>-<도시>.json"""
     out = ROOT / "data"; (out / "cities").mkdir(parents=True, exist_ok=True)
@@ -160,6 +179,7 @@ def app_data(countries):
         for city in c["cities"]:
             d = {k: v for k, v in city.items() if k not in ("dir", "trips")}
             d["kml"] = f"{REPO_URL}/{(city['dir'] / (city['id'] + '.kml')).relative_to(ROOT).as_posix()}"
+            d["moves"] = moves(city)
             name = f"cities/{c['id']}-{city['id']}.json"
             files[name] = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
             ce["cities"].append({"id": city["id"], "name": city["name"], "nameLocal": city.get("nameLocal", ""),

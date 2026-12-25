@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -53,12 +52,17 @@ private fun yen(v: Int) = "%,d엔".format(v)
 /** 끄는 동안만 임시 순서를 들고 있다가 손을 떼면 저장한다 */
 private class DragOrder(val list: LazyListState, val onDrop: (List<String>) -> Unit) {
     var id by mutableStateOf<String?>(null)
-    var dy by mutableFloatStateOf(0f)
+    var top by mutableFloatStateOf(0f) // 끄는 카드의 윗변 (목록 화면 기준). 손가락만 따라간다
     var ids by mutableStateOf<List<String>>(emptyList())
 
-    fun start(key: String, current: List<String>) { ids = current; dy = 0f; id = key }
+    private fun item(key: String?) = list.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key }
 
-    fun drag(delta: Float) { dy += delta; settle() }
+    fun start(key: String, current: List<String>) { ids = current; top = item(key)?.offset?.toFloat() ?: return; id = key }
+
+    fun drag(delta: Float) { top += delta; settle() }
+
+    /** 원래 자리에서 얼마나 떨어뜨려 그릴지 */
+    fun shift(): Float = item(id)?.let { top - it.offset } ?: 0f
 
     private fun settle() {
         val info = list.layoutInfo.visibleItemsInfo
@@ -66,15 +70,14 @@ private class DragOrder(val list: LazyListState, val onDrop: (List<String>) -> U
         val stops = info.filter { it.key in ids }
         // 바로 앞의 자리 바꿈이 화면에 반영될 때까지 기다림
         if (stops.map { it.key } != ids.filter { k -> stops.any { it.key == k } }) return
-        val center = me.offset + dy + me.size / 2
+        val center = top + me.size / 2
         val to = stops.firstOrNull { it.key != id && center.toInt() in it.offset..(it.offset + it.size) } ?: return
         val down = to.index > me.index
         val newOffset = if (down) to.offset + to.size - me.size else to.offset
         // 크기가 다른 이웃과 계속 뒤바뀌지 않도록, 옮긴 자리가 손가락에 더 가까울 때만
-        if (kotlin.math.abs(me.offset + dy - newOffset) >= kotlin.math.abs(dy)) return
+        if (kotlin.math.abs(top - newOffset) >= kotlin.math.abs(top - me.offset)) return
         val from = ids.indexOf(id); val target = ids.indexOf(to.key)
         ids = ids.toMutableList().apply { add(target, removeAt(from)) }
-        dy += me.offset - newOffset
         if (me.index == list.firstVisibleItemIndex || to.index == list.firstVisibleItemIndex) {
             list.requestScrollToItem(list.firstVisibleItemIndex, list.firstVisibleItemScrollOffset)
         }
@@ -84,19 +87,18 @@ private class DragOrder(val list: LazyListState, val onDrop: (List<String>) -> U
     suspend fun autoScroll() {
         while (id != null) {
             withFrameNanos { }
-            val me = list.layoutInfo.visibleItemsInfo.firstOrNull { it.key == id } ?: continue
-            val top = me.offset + dy
+            val me = item(id) ?: continue
             val over = when {
                 top < list.layoutInfo.viewportStartOffset -> -14f
                 top + me.size > list.layoutInfo.viewportEndOffset -> 14f
                 else -> 0f
             }
-            if (over != 0f) { dy += list.scrollBy(over); settle() }
+            if (over != 0f && list.scrollBy(over) != 0f) settle()
         }
     }
 
-    fun end() { if (id != null) { val r = ids; id = null; dy = 0f; onDrop(r) } }
-    fun cancel() { id = null; dy = 0f }
+    fun end() { if (id != null) { val r = ids; id = null; onDrop(r) } }
+    fun cancel() { id = null }
 }
 
 // =============== 일정 편집 ===============
@@ -118,6 +120,7 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
     var editing by remember { mutableStateOf<PlanStop?>(null) }
     var newCustom by remember { mutableStateOf(false) }
     var editDayTitle by remember { mutableStateOf(false) }
+    var legOf by remember { mutableStateOf<String?>(null) }
     var editStart by remember { mutableStateOf(false) }
 
     val list = rememberLazyListState()
@@ -127,7 +130,7 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
 
     val saved = plan.days[day]
     val d = if (drag.id == null) saved else saved.copy(stops = drag.ids.mapNotNull { k -> saved.stops.firstOrNull { it.id == k } })
-    val slots = remember(d, plan.startDate, day, data) { schedule(d, plan.dateOf(day)) { data.placeOf(it) } }
+    val slots = remember(d, plan.startDate, day, data) { schedule(d, plan.dateOf(day), data::moveBetween) { data.placeOf(it) } }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -197,22 +200,24 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
                 DayHeader(d, slots, onTitle = { editDayTitle = true }, onStart = { editStart = true })
             }
             if (slots.isEmpty()) item { EmptyState("아직 비어 있어요", "'장소 추가'로 관광지·맛집을 넣거나, '직접 입력'으로 이동·체크인 같은 일정을 적어 보세요") }
-            itemsIndexed(slots, key = { _, x -> x.stop.id }) { i, x ->
-                val me = drag.id == x.stop.id
-                val move = if (me) Modifier.zIndex(1f).graphicsLayer { translationY = drag.dy; alpha = 0.94f } else Modifier.animateItem()
-                Column(move) {
-                    if (i > 0) LegRow(slots.getOrNull(i - 1), x, onInsert = { pickAfter = slots[i - 1].stop.id; picker = true })
-                    StopCard(x, i + 1, color, onClick = { editing = x.stop },
-                        handle = Modifier.pointerInput(x.stop.id, drag) {
-                            detectDragGestures(
-                                onDragStart = { drag.start(x.stop.id, vm.plan(plan.id)?.days?.getOrNull(day)?.stops?.map { it.id }.orEmpty()) },
-                                onDragEnd = { drag.end() }, onDragCancel = { drag.cancel() },
-                            ) { c, a -> c.consume(); drag.drag(a.y) }
-                        })
+            // 이동 줄은 카드와 따로 두어, 카드 자리가 바뀌어도 높이가 변하지 않게 한다
+            slots.forEachIndexed { i, x ->
+                if (i > 0) item(key = "leg-$i") { LegRow(x, onOpen = { legOf = x.stop.id }, onInsert = { pickAfter = slots[i - 1].stop.id; picker = true }) }
+                item(key = x.stop.id) {
+                    val me = drag.id == x.stop.id
+                    Box(if (me) Modifier.zIndex(1f).graphicsLayer { translationY = drag.shift(); alpha = 0.94f } else Modifier.animateItem()) {
+                        StopCard(x, i + 1, color, onClick = { editing = x.stop },
+                            handle = Modifier.pointerInput(x.stop.id, drag) {
+                                detectDragGestures(
+                                    onDragStart = { drag.start(x.stop.id, vm.plan(plan.id)?.days?.getOrNull(day)?.stops?.map { it.id }.orEmpty()) },
+                                    onDragEnd = { drag.end() }, onDragCancel = { drag.cancel() },
+                                ) { c, a -> c.consume(); drag.drag(a.y) }
+                            })
+                    }
                 }
             }
             if (slots.any { it.leg != null }) item(key = "foot") {
-                Text("이동 시간은 직선거리로 어림한 값이에요. 이동 시간을 누르면 구글맵에서 정확한 길을 볼 수 있어요",
+                Text("전철은 평일 낮 시간표, 걷기는 실제 보행로 기준이고 역까지 걷는 시간도 들어 있어요. 버스는 아직 반영하지 못했어요. 이동을 누르면 방법을 바꿀 수 있어요",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
             }
         }
@@ -238,6 +243,11 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
             onDelete = { vm.deleteStop(plan.id, day, s.id); editing = null },
             onMoveDay = { to -> vm.moveStopToDay(plan.id, day, s.id, to); editing = null },
             onOpen = s.placeId?.let { pid -> { editing = null; nav.place(s.cityKey, pid) } })
+    }
+    slots.firstOrNull { it.stop.id == legOf }?.let { x ->
+        LegDialog(x, onDismiss = { legOf = null }) { mode, min ->
+            vm.editStop(plan.id, day, x.stop.copy(move = mode, moveMin = min, moveFrom = x.from?.stop?.id ?: "")); legOf = null
+        }
     }
     if (editDayTitle) TextDialog("${day + 1}일차 제목", d.title, onDismiss = { editDayTitle = false }) { vm.setDayTitle(plan.id, day, it); editDayTitle = false }
     if (editStart) TimeDialog("${day + 1}일차 시작 시간", d.start, onDismiss = { editStart = false }) { vm.setStart(plan.id, day, it); editStart = false }
@@ -268,7 +278,7 @@ private fun DayHeader(d: PlanDay, slots: List<Slot>, onTitle: () -> Unit, onStar
             Text(listOfNotNull(
                 "${d.start} 시작",
                 slots.lastOrNull()?.let { "약 ${clock(it.end)} 끝" },
-                if (move > 0) "이동 약 ${duration(move)}" else null,
+                if (move > 0) "이동 ${duration(move)}" else null,
                 if (cost > 0) yen(cost) else null,
             ).joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = sub)
         }
@@ -280,23 +290,79 @@ private fun DayHeader(d: PlanDay, slots: List<Slot>, onTitle: () -> Unit, onStar
 @Composable
 private fun warnColor() = if (androidx.compose.foundation.isSystemInDarkTheme()) Color(0xFFFBBF24) else Warn
 
-/** 두 일정 사이: 이동 시간, 비는 시간, 사이에 넣기 */
+private fun modeName(mode: String, move: Move?) = when (mode) {
+    "walk" -> "걸어서"
+    "rail" -> if (move?.busTo == true || move?.busFrom == true) "전철+버스·택시" else "전철"
+    "car" -> "차로"
+    else -> "이동"
+}
+
+private fun ridesText(m: Move) = m.rides.firstOrNull()?.let { "${it.from}역 → ${m.rides.last().to}역" + if (m.rides.size > 1) " (환승 ${m.rides.size - 1}번)" else "" } ?: ""
+
+/** 두 일정 사이: 이동 방법과 시간, 비는 시간, 사이에 넣기 */
 @Composable
-private fun LegRow(prev: Slot?, x: Slot, onInsert: () -> Unit) {
-    val context = LocalContext.current
+private fun LegRow(x: Slot, onOpen: () -> Unit, onInsert: () -> Unit) {
     val sub = MaterialTheme.colorScheme.onSurfaceVariant
     Row(Modifier.fillMaxWidth().padding(start = 58.dp), verticalAlignment = Alignment.CenterVertically) {
         val leg = x.leg
-        val from = prev?.place
-        val to = x.place
-        val text = listOfNotNull(
-            leg?.let { (if (it.walk) "걸어서" else "대중교통") + " 약 ${duration(it.minutes)} · " + if (it.meters < 1000) "${it.meters}m" else "%.1fkm".format(it.meters / 1000.0) },
-            if (x.gap >= 45) "${duration(x.gap)} 비어요" else null,
-        ).joinToString(" · ")
-        val go = if (leg != null && from != null && to != null) Modifier.clip(RoundedCornerShape(8.dp)).clickable { openUrl(context, directionsUrl(from.query, to.query, leg.walk)) } else Modifier
-        Text(text, style = MaterialTheme.typography.bodySmall, color = sub, modifier = Modifier.weight(1f).then(go).padding(vertical = 8.dp))
+        val m = leg?.move
+        Column(Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable(onClick = onOpen).padding(vertical = 6.dp)) {
+            Text(
+                if (leg != null) modeName(leg.mode, m) + " ${duration(leg.minutes)}" + (if (leg.mode == "car") "~" else "") + (if (leg.mode == "walk" && m?.meters != null) " · ${metersText(m.meters)}" else "")
+                else "이동 시간 직접 정하기",
+                style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = sub,
+            )
+            if (leg?.mode == "rail" && m != null) Text(ridesText(m), style = MaterialTheme.typography.bodySmall, color = sub)
+            if (x.gap >= 45) Text("${duration(x.gap)} 비어요", style = MaterialTheme.typography.bodySmall, color = sub)
+        }
         IconButton(onClick = onInsert, modifier = Modifier.size(40.dp)) { Icon(Icons.Filled.Add, "사이에 넣기", tint = sub, modifier = Modifier.size(20.dp)) }
     }
+}
+
+/** 이동 방법 고르기: 걷기·전철·택시·직접 입력 */
+@Composable
+private fun LegDialog(x: Slot, onDismiss: () -> Unit, onPick: (String, Int) -> Unit) {
+    val context = LocalContext.current
+    val sub = MaterialTheme.colorScheme.onSurfaceVariant
+    val m = x.leg?.move
+    var min by remember { mutableStateOf(if (x.leg?.mode == "custom") x.leg.minutes.toString() else "") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("어떻게 이동할까요?") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                @Composable fun Option(mode: String, name: String, time: String, detail: String) {
+                    val on = x.leg?.mode == mode
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                        .background(if (on) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.background)
+                        .clickable { onPick(mode, 0) }.padding(12.dp)) {
+                        Row {
+                            Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                            Text(time, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                        }
+                        if (detail.isNotEmpty()) Text(detail, style = MaterialTheme.typography.bodySmall, color = sub)
+                    }
+                }
+                m?.rail?.let { t ->
+                    val lines = m.rides.map { r -> "${r.from}역(${r.fromJa}) → ${r.to}역(${r.toJa})\n  ${r.company}" + if (r.paid) " · 특급권 요금 따로" else "" }
+                    val bus = listOfNotNull("출발지에서 역까지 버스·택시".takeIf { m.busTo }, "내린 역에서 버스·택시".takeIf { m.busFrom })
+                    Option("rail", modeName("rail", m), duration(t), (lines + bus).joinToString("\n"))
+                }
+                m?.walk?.takeIf { it <= 180 }?.let { Option("walk", "걷기", duration(it), m.meters?.let { d -> metersText(d) } ?: "") }
+                m?.car?.let { Option("car", "택시·차", duration(it) + "~", "막히지 않을 때 달리는 시간. 잡는 시간은 빠져 있어요") }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(min, { v -> min = v.filter { it in '0'..'9' }.take(3) }, label = { Text("직접 입력 (분)") }, singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.weight(1f))
+                    TextButton(enabled = min.isNotEmpty(), onClick = { onPick("custom", min.toInt()) }) { Text("적용") }
+                }
+                val from = x.from?.place; val to = x.place
+                if (from != null && to != null) TextButton(onClick = { openUrl(context, directionsUrl(from.query, to.query, x.leg?.mode == "walk")) }) { Text("구글맵에서 지금 길 보기") }
+                Text("© OpenStreetMap contributors · 시간표 Transitous", style = MaterialTheme.typography.labelSmall, color = sub)
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("닫기") } },
+        dismissButton = { if (x.stop.move.isNotEmpty()) TextButton(onClick = { onPick("", 0) }) { Text("자동으로") } },
+    )
 }
 
 @Composable
@@ -445,13 +511,15 @@ fun PlacePickerSheet(
     val city = data.city(cityKey) ?: initial
     val until = after?.let { a -> slots.take(slots.indexOfFirst { it.stop.id == a } + 1) }?.ifEmpty { null } ?: slots
     val prev = until.lastOrNull()
-    val anchor = until.lastOrNull { it.place?.lat != null }?.place
+    val from = until.lastOrNull { it.place != null }
+    val anchor = from?.place
     val now = prev?.end ?: parseTime(plan.days[day].start) ?: 540
     val dayOf = remember(plan) { plan.days.flatMapIndexed { i, d -> d.stops.mapNotNull { s -> s.placeId?.let { "${s.cityKey}:$it" to i } } }.toMap() }
+    fun legTo(p: Place): Leg? = if (from?.stop?.cityKey != city.key || anchor == null) null else city.moves?.between(anchor.id, p.id)?.best()
     val rows = remember(city, q, filter, anchor, vm.stars) {
         val found = if (q.isBlank()) city.places.map { it to "" } else search(data, q, cityKey).map { it.place to it.reason }
         val kept = found.filter { (p, _) -> filter == "all" || (filter == "star" && "${city.key}:${p.id}" in vm.stars) || p.cat == filter }
-        if (anchor == null) kept else kept.sortedBy { (p, _) -> distance(anchor, p) ?: Int.MAX_VALUE }
+        if (from == null) kept else kept.sortedBy { (p, _) -> legTo(p)?.minutes ?: Int.MAX_VALUE }
     }
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = MaterialTheme.colorScheme.background, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.padding(horizontal = 16.dp)) {
@@ -472,7 +540,7 @@ fun PlacePickerSheet(
         LazyColumn(Modifier.fillMaxWidth().height(480.dp)) {
             if (rows.isEmpty()) item { EmptyState(if (filter == "star") "저장한 장소가 없어요" else "맞는 장소가 없어요", if (filter == "star") "장소에서 별을 누르면 여기에 모여요" else "다른 말로 찾아 보세요") }
             items(rows, key = { it.first.id }) { (p, reason) ->
-                val leg = anchor?.let { legBetween(it, p) }
+                val leg = legTo(p)
                 val warn = visitWarnings(p, plan.dateOf(day), now + (leg?.minutes ?: 0)).firstOrNull()
                 val used = dayOf["${city.key}:${p.id}"]
                 Row(Modifier.fillMaxWidth().clickable { onPick(city, p) }.padding(horizontal = 20.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -481,7 +549,7 @@ fun PlacePickerSheet(
                     Column(Modifier.weight(1f)) {
                         Text(p.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(listOfNotNull(
-                            leg?.let { (if (it.walk) "걸어서" else "대중교통") + " 약 ${duration(it.minutes)}" },
+                            leg?.let { modeName(it.mode, it.move) + " ${duration(it.minutes)}" + if (it.mode == "car") "~" else "" },
                             reason.ifEmpty { city.district(p.district)?.name ?: p.area },
                         ).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (used != null) Text("${used + 1}일차에 있어요", style = MaterialTheme.typography.bodySmall, color = cityColor(city.color))

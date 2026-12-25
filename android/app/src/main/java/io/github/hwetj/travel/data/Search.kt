@@ -1,10 +1,5 @@
 package io.github.hwetj.travel.data
 
-import kotlin.math.asin
-import kotlin.math.cos
-import kotlin.math.pow
-import kotlin.math.sin
-import kotlin.math.sqrt
 
 data class SearchHit(val city: City, val place: Place, val score: Int, val reason: String)
 
@@ -59,22 +54,10 @@ fun popularTags(data: TravelData, limit: Int = 18): List<String> =
         .groupingBy { it }.eachCount().entries
         .sortedByDescending { it.value }.take(limit).map { it.key }
 
-/** 두 좌표 사이 거리 (km) */
-fun distanceKm(aLat: Double, aLng: Double, bLat: Double, bLng: Double): Double {
-    val r = 6371.0
-    val dLat = Math.toRadians(bLat - aLat)
-    val dLng = Math.toRadians(bLng - aLng)
-    val h = sin(dLat / 2).pow(2) + cos(Math.toRadians(aLat)) * cos(Math.toRadians(bLat)) * sin(dLng / 2).pow(2)
-    return 2 * r * asin(sqrt(h))
-}
-
-fun nearby(city: City, p: Place, maxKm: Double = 2.5, limit: Int = 6): List<Pair<Place, Double>> {
-    val lat = p.lat ?: return emptyList()
-    val lng = p.lng ?: return emptyList()
-    return city.places.asSequence()
-        .filter { it.id != p.id && it.lat != null && it.lng != null }
-        .map { it to distanceKm(lat, lng, it.lat!!, it.lng!!) }
-        .filter { it.second <= maxKm }
-        .sortedBy { it.second }
+/** 걸어서 30분 안에 갈 수 있는 장소 (실제 보행로 기준) */
+fun nearby(city: City, p: Place, limit: Int = 6): List<Pair<Place, Move>> =
+    city.places.asSequence().filter { it.id != p.id }
+        .mapNotNull { x -> city.moves?.between(p.id, x.id)?.let { x to it } }
+        .filter { (it.second.walk ?: 99) <= 30 }
+        .sortedBy { it.second.walk }
         .take(limit).toList()
-}

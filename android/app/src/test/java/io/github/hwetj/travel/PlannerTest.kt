@@ -16,6 +16,7 @@ class PlannerTest {
     private val osaka = cities[0]
     private fun stop(id: String, time: String = "", stay: Int? = null, reserved: Boolean = false) = PlanStop(id, time, osaka.key, id, "", "", stay, reserved)
     private val find = { s: PlanStop -> s.placeId?.let { osaka.place(it) } }
+    private val go = { a: PlanStop, b: PlanStop -> osaka.moves!!.between(a.placeId!!, b.placeId!!) }
     private fun d(s: String) = LocalDate.parse(s)
 
     @Test fun stayText() {
@@ -57,20 +58,34 @@ class PlannerTest {
 
     @Test fun times() {
         val day = PlanDay("", listOf(stop("S1", stay = 60), stop("S5", stay = 30), stop("S13", "18:30", 60, true)), "10:00")
-        val s = schedule(day, null, find)
+        val s = schedule(day, null, go, find)
         assertEquals(600, s[0].arrive)
         assertTrue(s[1].arrive - 660 - s[1].leg!!.minutes in 0..4); assertEquals(0, s[1].arrive % 5); assertTrue(s[1].estimated)
         assertEquals(1110, s[2].arrive); assertFalse(s[2].estimated); assertTrue(s[2].gap > 300)
-        val late = schedule(PlanDay("", listOf(stop("S1", stay = 120), stop("S13", "11:00")), "10:00"), null, find)
+        val late = schedule(PlanDay("", listOf(stop("S1", stay = 120), stop("S13", "11:00")), "10:00"), null, go, find)
         assertTrue(late[1].warnings.any { "늦어요" in it })
+    }
+
+    /** 데이터에 든 실제 이동 시간을 읽고, 고른 방법과 직접 넣은 시간을 따른다 */
+    @Test fun moves() {
+        val m = osaka.moves!!.between("S1", "S13")!!
+        assertEquals("rail", m.best()!!.mode); assertTrue(m.rail!! in 25..50); assertEquals("우메다", m.rides.last().to)
+        assertEquals("walk", osaka.moves!!.between("S1", "S5")!!.best()!!.mode)
+        assertNull(osaka.moves!!.between("S1", "없음"))
+        fun leg(s: PlanStop) = schedule(PlanDay("", listOf(stop("S1"), s)), null, go, find)[1].leg!!
+        assertEquals(m.car, leg(stop("S13").copy(move = "car")).minutes)
+        assertEquals(25, leg(stop("S13").copy(move = "custom", moveMin = 25, moveFrom = "S1")).minutes)
+        assertEquals("rail", leg(stop("S13").copy(move = "custom", moveMin = 25, moveFrom = "S5")).mode)
+        // 모든 장소 짝에 이동 시간이 있다
+        cities.forEach { c -> val p = c.places.filter { it.lat != null }; p.forEach { a -> p.forEach { b -> assertNotNull("${a.id}-${b.id}", c.moves!!.between(a.id, b.id)?.best()) } } }
     }
 
     @Test fun orderIsShortAndKeepsReserved() {
         val stops = listOf(stop("S1"), stop("S13"), stop("S5"), stop("S10", "18:00", reserved = true), stop("S14"), stop("S3"), stop("S20"))
-        val o = shortestOrder(stops, find)
+        val o = shortestOrder(stops, go)
         assertEquals(stops.toSet(), o.toSet()); assertEquals("S1", o[0].id); assertEquals("S10", o[3].id)
-        assertTrue(totalDistance(o, find) < totalDistance(stops, find))
-        assertEquals(o, shortestOrder(o, find))
+        assertTrue(moveMinutes(o, go) < moveMinutes(stops, go))
+        assertEquals(o, shortestOrder(o, go))
     }
 
     /** 1.3 이하에서 만든 일정도 열리고, 새 값도 저장됐다가 그대로 돌아온다 */
@@ -81,7 +96,7 @@ class PlannerTest {
         val store = PlanStore(ctx)
         val old = store.load().single()
         assertEquals("10:00", old.days[0].stops[0].time); assertEquals(DEFAULT_START, old.days[0].start); assertNull(old.days[0].stops[1].placeId)
-        val new = old.copy(days = listOf(old.days[0].copy(start = "08:30", stops = old.days[0].stops.map { it.copy(stayMin = 45, reserved = true, cost = 1200) })))
+        val new = old.copy(days = listOf(old.days[0].copy(start = "08:30", stops = old.days[0].stops.map { it.copy(stayMin = 45, reserved = true, cost = 1200, move = "custom", moveMin = 12, moveFrom = "x") })))
         store.save(listOf(new))
         assertEquals(new, store.load().single())
     }

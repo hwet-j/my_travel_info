@@ -258,8 +258,4 @@ private val WEEK = listOf("월", "화", "수", "목", "금", "토", "일")
 
 fun shortDate(d: java.time.LocalDate): String = "${d.monthValue}.${d.dayOfMonth}(${WEEK[d.dayOfWeek.value - 1]})"
 
-fun walkText(km: Double): String {
-    val m = (km * 1000).toInt()
-    val min = (km * 1000 / 80).toInt().coerceAtLeast(1)
-    return if (m < 1000) "${m}m · 도보 약 ${min}분" else "%.1fkm · 도보 약 %d분".format(km, min)
-}
+fun metersText(m: Int): String = if (m < 1000) "${m}m" else "%.1fkm".format(m / 1000.0)
