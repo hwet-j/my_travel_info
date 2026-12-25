@@ -80,6 +80,24 @@ class PlannerTest {
         cities.forEach { c -> val p = c.places.filter { it.lat != null }; p.forEach { a -> p.forEach { b -> assertNotNull("${a.id}-${b.id}", c.moves!!.between(a.id, b.id)?.best()) } } }
     }
 
+    /** 버스·배·신칸센, 주말 시간표, 막차, 택시 요금 */
+    @Test fun transit() {
+        val f = cities[1].moves!!
+        assertEquals(3, f.between("K3", "K8")!!.rides.single().kind)
+        assertTrue(f.between("K3", "K17")!!.rides.any { it.kind == 5 })
+        assertEquals(4, f.between("K3", "H13")!!.rides.single().kind)
+        assertTrue(f.between("K3", "K11")!!.rides.any { it.kind == 2 })
+        val m = osaka.moves!!.between("S1", "S13")!!
+        assertEquals(m, m.on(d("2027-01-08"))); assertEquals(m.sunday ?: m.rail, m.on(d("2027-01-10")).rail)
+        assertEquals(m.lastSunday ?: m.last, m.on(d("2027-01-11")).last) // 월요일이지만 성인의 날
+        val taxi = Taxi(600, 1200, 100, 231, 1.2)
+        assertEquals(600, taxi.fare(1200, 720)); assertEquals(700, taxi.fare(1201, 720)); assertEquals(700, taxi.fare(1431, 720)); assertEquals(840, taxi.fare(1431, 1380))
+        fun late(t: String, mode: String = "") = schedule(PlanDay("", listOf(stop("S1", t, 60), stop("S13").copy(move = mode))), null, go, find)[1]
+        assertEquals("rail", late("20:00").leg!!.mode)
+        assertEquals("car", late("23:30").leg!!.mode); assertTrue(late("23:30").warnings.any { "막차" in it })
+        assertEquals("rail", late("23:30", "rail").leg!!.mode); assertTrue(late("23:30", "rail").warnings.any { "놓쳐요" in it })
+    }
+
     @Test fun orderIsShortAndKeepsReserved() {
         val stops = listOf(stop("S1"), stop("S13"), stop("S5"), stop("S10", "18:00", reserved = true), stop("S14"), stop("S3"), stop("S20"))
         val o = shortestOrder(stops, go)

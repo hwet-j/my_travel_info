@@ -6,10 +6,13 @@ import kotlin.math.roundToInt
 /** 하루 일정의 도착 시각·이동 시간·주의점을 계산한다. 이동 시간은 데이터에 든 실제 경로 값(Moves)을 쓴다 */
 const val DEFAULT_START = "09:00"
 
-/** 앞 항목에서 오는 길. mode: walk, rail, car, custom */
-data class Leg(val mode: String, val minutes: Int, val move: Move?)
+/** 앞 항목에서 오는 길. mode: walk, rail(전철·버스·배), fast(신칸센·특급·예약 버스), car, custom. leave: 나서는 시각 */
+data class Leg(val mode: String, val minutes: Int, val move: Move?, val leave: Int = 720) {
+    val rides: List<Ride> get() = if (mode == "fast") move?.fastRides.orEmpty() else if (mode == "rail") move?.rides.orEmpty() else emptyList()
+    val taxiFare: Int? get() = move?.carMeters?.let { move.taxi?.fare(it, leave) }
+}
 
-fun Move.minutes(mode: String): Int? = when (mode) { "walk" -> walk; "rail" -> rail; "car" -> car; else -> null }
+fun Move.minutes(mode: String): Int? = when (mode) { "walk" -> walk; "rail" -> rail; "fast" -> fast; "car" -> car; else -> null }
 
 /** 걸어서 20분까지는 걷고, 그보다 멀면 전철, 전철이 없으면 차 */
 fun Move.best(): Leg? {
@@ -23,10 +26,15 @@ fun Move.best(): Leg? {
     return Leg(mode, minutes(mode)!!, this)
 }
 
-private fun legOf(prev: PlanStop, s: PlanStop, m: Move?): Leg? {
-    if (s.move == "custom" && s.moveFrom == prev.id) return Leg("custom", s.moveMin, m)
+/** 막차가 끊긴 뒤에 나서는지. 새벽 3시까지를 그 전날 밤으로 본다 */
+fun Move.missedLast(leave: Int): Boolean = last != null && leave > last && leave < 1620
+
+private fun legOf(prev: PlanStop, s: PlanStop, m: Move?, leave: Int): Leg? {
+    if (s.move == "custom" && s.moveFrom == prev.id) return Leg("custom", s.moveMin, m, leave)
     if (m == null) return null
-    return m.minutes(s.move)?.let { Leg(s.move, it, m) } ?: m.best()
+    m.minutes(s.move)?.let { return Leg(s.move, it, m, leave) }
+    val leg = m.best() ?: return null
+    return if (leg.mode == "rail" && m.missedLast(leave) && m.car != null) Leg("car", m.car, m, leave) else leg.copy(leave = leave)
 }
 
 data class Slot(
@@ -196,9 +204,13 @@ fun schedule(day: PlanDay, date: LocalDate?, go: (PlanStop, PlanStop) -> Move?, 
     for (s in day.stops) {
         val place = find(s)
         val prev = if (place != null) last else out.lastOrNull()
-        val leg = prev?.let { legOf(it.stop, s, if (place != null) go(it.stop, s) else null) }
+        val leg = prev?.let { legOf(it.stop, s, if (place != null) go(it.stop, s)?.on(date) else null, now) }
         val ready = now + (leg?.minutes ?: 0)
         val warn = mutableListOf<String>()
+        if (leg?.move?.missedLast(now) == true && s.move != "custom") {
+            val t = "막차(${clock(leg.move.last!!)}쯤 출발)"
+            if (leg.mode == "rail") warn += "${t}를 놓쳐요" else if (leg.mode == "car" && s.move.isEmpty()) warn += "${t}가 끊긴 뒤라 택시로 계산했어요"
+        }
         var fixed = parseTime(s.time)
         if (fixed != null && fixed + 720 < prevArrive) fixed += 1440 // 23시 다음의 00:30
         val arrive = fixed ?: if (out.isEmpty()) ready else (ready + 4) / 5 * 5 // 5분 단위로 올림

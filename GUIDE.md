@@ -22,9 +22,9 @@
 1. `templates/city/city.json`을 `countries/<나라>/cities/<도시>/city.json`으로 복사
 2. `id`, `name`, `base`(기준점), `map.views`(지도 범위), `places`를 채움
 3. `countries/<나라>/country.json`의 `cityOrder`에 도시 id 추가
-4. 장소를 추가했거나 좌표를 고쳤으면 이동 시간을 다시 계산: `python3 site/build_moves.py <철도 GTFS zip> <도시 id>` (받는 곳은 파일 머리말). `moves.json`이 바뀜
+4. 장소를 추가했거나 좌표를 고쳤으면 이동 시간을 다시 계산: `python3 site/build_moves.py <철도 GTFS zip> <도시 id>` (받는 곳은 파일 머리말). `moves.json`이 바뀜. 버스·고속버스·배 시간표와 택시 요금은 도시 폴더의 `transit.json`에 운행사 공식 자료로 적음
 5. `python3 site/build.py` 실행
-5. 루트 `README.md` 색인에 링크 추가
+6. 루트 `README.md` 색인에 링크 추가
 
 ## 3. 새 나라 추가
 

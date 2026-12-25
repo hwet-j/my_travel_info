@@ -74,13 +74,41 @@ data class City(
     fun district(id: String): District? = districts.firstOrNull { it.id == id }
 }
 
-/** 전철 한 구간. paid 면 특급권 요금이 따로 듦 */
-data class Ride(val from: String, val fromJa: String, val to: String, val toJa: String, val company: String, val paid: Boolean)
+/** 탈것 한 구간. info 는 버스·배의 요금과 주의점 */
+data class Ride(val from: String, val fromJa: String, val to: String, val toJa: String, val company: String, val kind: Int, val info: String) {
+    val train: Boolean get() = kind <= 2
+    /** 0 전철, 1 특급권, 2 신칸센, 3 버스, 4 예약 고속버스, 5 배 */
+    val vehicle: String get() = when (kind) { 1 -> "특급"; 2 -> "신칸센"; 3 -> "버스"; 4 -> "고속버스"; 5 -> "배"; else -> "전철" }
+    val fromName: String get() = if (train) "${from}역" else from
+    val toName: String get() = if (train) "${to}역" else to
+}
+
+/** 택시 요금표 (공식 인가 요금) */
+data class Taxi(val base: Int, val baseM: Int, val step: Int, val stepM: Int, val night: Double) {
+    /** 거리 요금. 밤 10시~새벽 5시는 할증 */
+    fun fare(m: Int, at: Int): Int {
+        val day = base + maxOf(0, (m - baseM + stepM - 1) / stepM) * step
+        return if (at % 1440 >= 1320 || at % 1440 < 300) (day * night / 10).toInt() * 10 else day
+    }
+}
 
 /** 두 장소 사이 실제 이동 시간(분). 저장소의 site/build_moves.py 가 보행로·도로·철도 시간표로 계산해 둔 값 */
-data class Move(val walk: Int?, val meters: Int?, val car: Int?, val rail: Int?, val rides: List<Ride>, val busTo: Boolean, val busFrom: Boolean)
+data class Move(
+    val walk: Int?, val meters: Int?, val car: Int?, val rail: Int?, val rides: List<Ride>, val busTo: Boolean, val busFrom: Boolean,
+    val carMeters: Int? = null, val taxi: Taxi? = null,
+    val fast: Int? = null, val fastRides: List<Ride> = emptyList(), // 신칸센·특급·예약 버스로 훨씬 빨라질 때
+    val sunday: Int? = null, val last: Int? = null, val lastSunday: Int? = null, // 막차: 늦어도 나서야 하는 시각 (분)
+    private val holidays: Set<String> = emptySet(),
+) {
+    /** 그날(주말·공휴일이면 휴일 시간표)에 맞춘 값 */
+    fun on(date: java.time.LocalDate?): Move =
+        if (date == null || (date.dayOfWeek.value < 6 && date.toString() !in holidays)) this else copy(rail = sunday ?: rail, last = lastSunday ?: last)
+}
 
-class Moves(private val index: Map<String, Int>, private val far: Set<String>, private val paths: List<String>, private val rows: List<String>) {
+class Moves(
+    private val index: Map<String, Int>, private val far: Set<String>, private val paths: List<String>, private val rows: List<String>,
+    private val taxi: Taxi? = null, private val holidays: Set<String> = emptySet(), private val lines: Map<String, String> = emptyMap(),
+) {
     private val cache = HashMap<Int, List<String>>()
 
     fun between(from: String, to: String): Move? {
@@ -88,11 +116,12 @@ class Moves(private val index: Map<String, Int>, private val far: Set<String>, p
         val j = index[to] ?: return null
         val cell = cache.getOrPut(i) { rows.getOrNull(i)?.split(";").orEmpty() }.getOrNull(j)?.split(",") ?: return null
         if (cell.size < 5) return null
-        val rides = cell[4].toIntOrNull()?.let { paths.getOrNull(it) }?.split(">").orEmpty().mapNotNull { r ->
+        fun n(k: Int) = cell.getOrNull(k)?.toIntOrNull()
+        fun rides(k: Int) = n(k)?.let { paths.getOrNull(it) }?.split(">").orEmpty().mapNotNull { r ->
             val x = r.split("|")
-            if (x.size < 6) null else Ride(x[0], x[1], x[2], x[3], x[4], x[5] == "1")
+            if (x.size < 6) null else Ride(x[0], x[1], x[2], x[3], x[4], x[5].toIntOrNull() ?: 0, lines[x[4]].orEmpty())
         }
-        return Move(cell[0].toIntOrNull(), cell[1].toIntOrNull(), cell[2].toIntOrNull(), cell[3].toIntOrNull(), rides, from in far, to in far)
+        return Move(n(0), n(1), n(2), n(3), rides(4), from in far, to in far, n(5)?.times(100), taxi, n(6), rides(7), n(8), n(9), n(10), holidays)
     }
 }
 
@@ -229,7 +258,10 @@ fun parseCity(o: JSONObject, countryId: String): City {
         },
         moves = o.optJSONObject("moves")?.let { m ->
             Moves(m.optJSONArray("ids").strings().withIndex().associate { it.value to it.index }, m.optJSONArray("far").strings().toSet(),
-                m.optJSONArray("paths").strings(), m.optJSONArray("rows").strings())
+                m.optJSONArray("paths").strings(), m.optJSONArray("rows").strings(),
+                m.optJSONObject("taxi")?.let { t -> Taxi(t.optInt("base"), t.optInt("baseM"), t.optInt("step"), t.optInt("stepM"), t.optDouble("night", 1.2)) },
+                m.optJSONArray("holidays").strings().toSet(),
+                m.optJSONObject("lines")?.let { l -> l.keys().asSequence().associateWith { k -> l.getJSONObject(k).let { listOf(it.optString("fare"), it.optString("note")).filter { x -> x.isNotEmpty() }.joinToString(" · ") } } }.orEmpty())
         },
     )
 }

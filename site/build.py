@@ -152,18 +152,22 @@ COMPANY = {"Osaka Metro": "오사카 메트로", "JR": "JR", "阪急電鉄": "�
            "神戸市交通局": "고베 지하철", "京都市交通局": "교토 지하철", "福岡市交通局": "후쿠오카 지하철", "西日本鉄道": "니시테쓰"}
 
 
-def moves(city):
+def moves(city, holidays):
     """build_moves.py 가 계산한 이동 시간. 역 이름을 한글로 바꿔 앱 데이터에 넣는다"""
     f = city["dir"] / "moves.json"
     if not f.exists(): return None
     m = json.loads(f.read_text())
     ko = json.loads((ROOT / "site/stations_ko.json").read_text())
-    ja = lambda n: n.split("(")[0]
+    tr = json.loads((city["dir"] / "transit.json").read_text())
+    ko = {**ko, **{k: v[0] for k, v in tr["stops"].items()}}
+    ja = lambda n: n if n in tr["stops"] else n.split("(")[0]
     lost = [p["id"] for p in city["places"] if p.get("lat") and p["id"] not in m["ids"]]
     if lost: print(f"! {city['name']}: 이동 시간이 없는 장소 {lost} → site/build_moves.py 를 다시 실행하세요")
-    # 경로 = 구간들을 '>'로, 구간 = 타는역|한자|내리는역|한자|회사|특급권(1)
-    paths = [">".join("|".join([ko.get(ja(a), ja(a)), ja(a), ko.get(ja(b), ja(b)), ja(b), COMPANY.get(g, g), "1" if e else ""]) for a, b, g, e in p) for p in m["paths"]]
-    return {"day": m["day"], "ids": m["ids"], "far": m["far"], "paths": paths, "rows": m["rows"]}
+    # 경로 = 구간들을 '>'로, 구간 = 타는역|한자|내리는역|한자|회사|종류(1 특급권, 2 신칸센, 3 버스, 4 예약 고속버스, 5 배)
+    paths = [">".join("|".join([ko.get(ja(a), ja(a)), ja(a), ko.get(ja(b), ja(b)), ja(b), COMPANY.get(g, g), str(e) if e else ""]) for a, b, g, e in p) for p in m["paths"]]
+    return {"day": m["day"], "ids": m["ids"], "far": m["far"], "paths": paths, "rows": m["rows"],
+            "taxi": tr["taxi"], "holidays": holidays,
+            "lines": {f"{l['company']} {l['name']}": {k: l[k] for k in ("fare", "note", "src", "checked") if k in l} for l in tr["lines"]}}
 
 
 def app_data(countries):
@@ -179,7 +183,7 @@ def app_data(countries):
         for city in c["cities"]:
             d = {k: v for k, v in city.items() if k not in ("dir", "trips")}
             d["kml"] = f"{REPO_URL}/{(city['dir'] / (city['id'] + '.kml')).relative_to(ROOT).as_posix()}"
-            d["moves"] = moves(city)
+            d["moves"] = moves(city, c.get("holidays", {}).get("days", []))
             name = f"cities/{c['id']}-{city['id']}.json"
             files[name] = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
             ce["cities"].append({"id": city["id"], "name": city["name"], "nameLocal": city.get("nameLocal", ""),
