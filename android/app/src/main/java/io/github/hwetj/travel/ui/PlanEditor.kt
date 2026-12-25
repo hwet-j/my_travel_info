@@ -217,7 +217,7 @@ fun PlanScreen(vm: TravelViewModel, data: TravelData, plan: Plan, nav: Nav) {
                 }
             }
             if (slots.any { it.leg != null }) item(key = "foot") {
-                Text("전철은 평일 낮 시간표, 걷기는 실제 보행로 기준이고 역까지 걷는 시간도 들어 있어요. 버스는 아직 반영하지 못했어요. 이동을 누르면 방법을 바꿀 수 있어요",
+                Text("전철·버스·배 시간표(평일·휴일)와 실제 보행로로 계산하고, 정류장까지 걷고 기다리는 시간도 들어 있어요. 시내버스 일부는 배차 간격으로 어림했어요. 이동을 누르면 방법을 바꿀 수 있어요",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
             }
         }
