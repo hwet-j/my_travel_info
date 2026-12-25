@@ -855,7 +855,7 @@
    "lng": 130.411,
    "hours": "숍 10:00~21:00, 레스토랑 11:00~23:00",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "level": "media",
    "src": [
     [
@@ -906,7 +906,7 @@
    "lng": 130.42,
    "hours": "",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "season": "winter",
    "period": "2026/11/7~12/25",
    "level": "media",
@@ -961,6 +961,10 @@
     [
      "Mapple",
      "https://www.mapple.net/article/7374/"
+    ],
+    [
+     "가격: GOOD LUCK TRIP (2026-08)",
+     "https://www.gltjp.com/ja/article/item/21461/"
     ]
    ],
    "checked": "2026-12-02",
@@ -990,6 +994,14 @@
     "by": "ｍｍｒｙ0241",
     "lic": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Nakasu-yatai.JPG"
+   },
+   "spend": {
+    "any": [
+     2000,
+     3000
+    ],
+    "basis": "media",
+    "of": "한 곳"
    }
   },
   {
@@ -1008,7 +1020,7 @@
    "lng": 130.399,
    "hours": "가게 10:00~20:00 (음식점 ~21:00)",
    "closed": "1/1, 2월·8월 (연 3일)",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "level": "official",
    "src": [
     [
@@ -1111,12 +1123,16 @@
    "lng": 130.535,
    "hours": "6:30~18:30 (12~3월), 1/1~3은 24시간",
    "closed": "",
-   "price": "",
+   "price": "본전 참배 무료",
    "level": "media",
    "src": [
     [
      "るるぶ",
      "https://rurubu.jp/andmore/spot/80038487"
+    ],
+    [
+     "가격: 교통비 (에키탄)",
+     "https://ekitan.com/transit/fare/sf-7824/st-7785"
     ]
    ],
    "checked": "2026-12-02",
@@ -1148,6 +1164,14 @@
     "by": "ScribblingGeek",
     "lic": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Dazaifu_Tenmangu_Shrine_Honden_(Main_Prayer_Hall).jpg"
+   },
+   "spend": {
+    "any": [
+     1500,
+     2500
+    ],
+    "basis": "guess",
+    "of": "교통 왕복 960엔+군것질"
    }
   },
   {
@@ -1195,6 +1219,14 @@
     "by": "Okojisan",
     "lic": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:%E7%B3%B8%E5%B3%B6%E5%B8%82%E6%A1%9C%E4%BA%95%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6.jpg"
+   },
+   "spend": {
+    "any": [
+     4500,
+     5500
+    ],
+    "basis": "guess",
+    "of": "버스 왕복 3,000엔+점심"
    }
   },
   {
@@ -1247,6 +1279,14 @@
     "by": "by Reggaeman",
     "lic": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Lake_Kinrin.JPG"
+   },
+   "spend": {
+    "any": [
+     8500,
+     10000
+    ],
+    "basis": "guess",
+    "of": "버스 왕복 6,500엔+온천+점심"
    }
   },
   {
@@ -1293,6 +1333,14 @@
     "by": "Bpcon98",
     "lic": "CC0",
     "url": "https://commons.wikimedia.org/wiki/File:Umi_Jigoku_(Sea_Hell)_in_Beppu.jpg"
+   },
+   "spend": {
+    "any": [
+     10000,
+     11000
+    ],
+    "basis": "guess",
+    "of": "버스 왕복 6,500엔+공통권+점심"
    }
   },
   {
@@ -1311,9 +1359,14 @@
    "lng": 130.9618,
    "hours": "지역이라 상시 (가게별 영업)",
    "closed": "",
-   "price": "",
+   "price": "신칸센을 타면 더 듦",
    "level": "none",
-   "src": [],
+   "src": [
+    [
+     "가격: 교통비 (에키탄)",
+     "https://ekitan.com/transit/fare/sf-7930/st-8149"
+    ]
+   ],
    "checked": "",
    "district": "kyushu",
    "station": "JR 모지코역 바로",
@@ -1338,6 +1391,14 @@
     "by": "jason199567",
     "lic": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85%E6%AD%A3%E9%9D%A2.jpg"
+   },
+   "spend": {
+    "any": [
+     4500,
+     6000
+    ],
+    "basis": "guess",
+    "of": "보통열차 왕복 3,460엔+점심"
    }
   },
   {
@@ -1364,6 +1425,10 @@
     [
      "후쿠오카 관광 (Crossroad Fukuoka)",
      "https://www.crossroadfukuoka.jp/spot/12901"
+    ],
+    [
+     "가격: 크로스로드 후쿠오카 (다자이후·야나가와 관광 티켓)",
+     "https://www.crossroadfukuoka.jp/feature/dazaifu_yanagawa"
     ]
    ],
    "checked": "2026-12-02",
@@ -1391,6 +1456,14 @@
     "by": "663highland",
     "lic": "CC BY 2.5",
     "url": "https://commons.wikimedia.org/wiki/File:Fukuoka_Yanagawa03bs3200.jpg"
+   },
+   "spend": {
+    "any": [
+     6500,
+     8500
+    ],
+    "basis": "guess",
+    "of": "전철+뱃놀이 세트권 3,620엔+장어 점심"
    }
   },
   {
@@ -1546,6 +1619,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hakataramen222.jpg",
     "ref": true,
     "cap": "하카타 라멘"
+   },
+   "spend": {
+    "any": [
+     850,
+     1200
+    ],
+    "basis": "guess",
+    "of": "시내 라멘 시세"
    }
   },
   {
@@ -1595,6 +1676,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hakata-style_ramen.jpg",
     "ref": true,
     "cap": "하카타 라멘"
+   },
+   "spend": {
+    "any": [
+     800,
+     800
+    ],
+    "basis": "media"
    }
   },
   {
@@ -1651,6 +1739,13 @@
     "by": "そらみみ",
     "lic": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Headquarters_of_Ichiran_Ramen.jpg"
+   },
+   "spend": {
+    "any": [
+     1000,
+     2000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -1705,6 +1800,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Motsunabe.jpg",
     "ref": true,
     "cap": "모츠나베"
+   },
+   "spend": {
+    "lunch": [
+     2000,
+     2000
+    ],
+    "dinner": [
+     4000,
+     4000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -1758,6 +1864,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Motsunabe.jpg",
     "ref": true,
     "cap": "모츠나베"
+   },
+   "spend": {
+    "lunch": [
+     1500,
+     1500
+    ],
+    "dinner": [
+     3000,
+     3000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -1782,6 +1899,10 @@
     [
      "후쿠오카 관광 (Crossroad Fukuoka)",
      "https://www.crossroadfukuoka.jp/inbound-shop/15199"
+    ],
+    [
+     "가격: 구루나비",
+     "https://r.gnavi.co.jp/f080605/"
     ]
    ],
    "checked": "2026-12-02",
@@ -1811,6 +1932,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Restaurante-shabu-shabu-Yokohama19.jpg",
     "ref": true,
     "cap": "전골"
+   },
+   "spend": {
+    "lunch": [
+     1100,
+     1100
+    ],
+    "dinner": [
+     5000,
+     5000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -1860,6 +1992,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Potstickers_RTE.jpg",
     "ref": true,
     "cap": "군만두"
+   },
+   "spend": {
+    "any": [
+     2000,
+     3000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -1878,7 +2017,7 @@
    "lng": 130.41792,
    "hours": "10:00~16:00, 17:00~21:00",
    "closed": "",
-   "price": "고기 우엉튀김 우동 약 800엔",
+   "price": "",
    "level": "media",
    "src": [
     [
@@ -1909,6 +2048,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hakata_udon.JPG",
     "ref": true,
     "cap": "하카타 우동"
+   },
+   "spend": {
+    "any": [
+     800,
+     1000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -1933,6 +2079,10 @@
     [
      "후쿠오카 관광 (Crossroad Fukuoka)",
      "https://www.crossroadfukuoka.jp/inbound-shop/15262"
+    ],
+    [
+     "가격: 멘타이쥬 공식 메뉴",
+     "https://www.mentaiju.com/menu/"
     ]
    ],
    "checked": "2026-12-02",
@@ -1947,14 +2097,21 @@
    "items": [
     [
      "원조 멘타이쥬",
-     ""
+     "1,980엔"
     ],
     [
      "멘타이 니코미 츠케멘",
-     ""
+     "1,980엔"
     ]
    ],
-   "tip": "아침 7시부터. 아침 식사로 가면 대기가 짧음"
+   "tip": "아침 7시부터. 아침 식사로 가면 대기가 짧음",
+   "spend": {
+    "any": [
+     1980,
+     3410
+    ],
+    "basis": "official"
+   }
   },
   {
    "id": "M10",
@@ -2014,6 +2171,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Chargrilled_oysters.jpg",
     "ref": true,
     "cap": "굴구이"
+   },
+   "spend": {
+    "any": [
+     2000,
+     3500
+    ],
+    "basis": "guess"
    }
   },
   {
@@ -2062,6 +2226,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Various_sushi,_beautiful_October_night_at_midnight.jpg",
     "ref": true,
     "cap": "초밥"
+   },
+   "spend": {
+    "any": [
+     1500,
+     4000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2111,6 +2282,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:Croissant.jpg",
     "ref": true,
     "cap": "크루아상"
+   },
+   "spend": {
+    "any": [
+     300,
+     500
+    ],
+    "basis": "guess",
+    "of": "3~5개"
    }
   },
   {
@@ -2133,6 +2312,10 @@
     [
      "Mapple",
      "https://www.mapple.net/article/5893/"
+    ],
+    [
+     "가격: Retty",
+     "https://retty.me/restaurant/100000013532/"
     ]
    ],
    "checked": "2026-12-02",
@@ -2158,6 +2341,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg",
     "ref": true,
     "cap": "오코노미야키"
+   },
+   "spend": {
+    "any": [
+     0,
+     1000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2204,6 +2394,14 @@
     "by": "Yasuhiro from Tokyo, Japan",
     "lic": "CC BY 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:Yufuin_Onsen_-Mus%C5%8Den_02.jpg"
+   },
+   "spend": {
+    "any": [
+     8500,
+     10000
+    ],
+    "basis": "guess",
+    "of": "버스 왕복 6,500엔+온천+점심"
    }
   },
   {
@@ -2254,6 +2452,14 @@
     "by": "大分帰省中",
     "lic": "CC BY 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Beppu_Takegawara_Onsen_1.jpg"
+   },
+   "spend": {
+    "any": [
+     8500,
+     9500
+    ],
+    "basis": "guess",
+    "of": "버스 왕복 6,500엔+온천+점심"
    }
   },
   {
@@ -2306,6 +2512,14 @@
     "by": "hiroooooki from Tokyo, Japan",
     "lic": "CC BY 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:Kurokawa_Onsen_-%E6%B8%A9%E6%B3%89%E8%A1%97.jpg"
+   },
+   "spend": {
+    "any": [
+     11000,
+     12000
+    ],
+    "basis": "guess",
+    "of": "버스 왕복 8,000엔+입탕 수형+점심"
    }
   },
   {
@@ -2330,6 +2544,10 @@
     [
      "るるぶ",
      "https://rurubu.jp/andmore/spot/80038922"
+    ],
+    [
+     "가격: 교통비 (2025-04 개정)",
+     "https://jr-shinkansen.net/articles/fare-nishikyushu/"
     ]
    ],
    "checked": "2026-12-02",
@@ -2357,6 +2575,14 @@
     "by": "Atsasebo",
     "lic": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Takeoonsen_rohmon.jpg"
+   },
+   "spend": {
+    "any": [
+     8000,
+     9000
+    ],
+    "basis": "guess",
+    "of": "특급 왕복+원탕+점심"
    }
   },
   {
@@ -2630,7 +2856,7 @@
    "pro": "배로 10분, 겨울에도 꽃이 피는 몇 안 되는 곳, 바다 풍경이 좋음",
    "con": "왕복 시간이 꽤 걸리고 바람이 차가움",
    "hours": "9:00~17:30",
-   "price": "성인 1,500엔 (+페리 왕복)",
+   "price": "성인 1,500엔 + 페리 왕복 460엔",
    "lat": 33.63252,
    "lng": 130.30107,
    "station": "메이노하마 도선장에서 페리 10분 → 버스 15분",
@@ -2649,7 +2875,7 @@
     ],
     [
      "노코노시마 페리 편도",
-     "약 460엔"
+     "왕복 460엔"
     ]
    ],
    "tip": "수선화는 12월 말~2월 초가 절정(약 5만 송이). 섬 안 카페에서 바다 보며 휴식",
@@ -2981,7 +3207,7 @@
    "pro": "넓고 한적, 마린월드(K18)와 같은 날 가능, 자전거로 돌기 좋음",
    "con": "겨울엔 꽃이 적고 바람이 강함",
    "hours": "11~2월 9:30~17:00",
-   "price": "입장료 공식 확인 (주차 600엔)",
+   "price": "대인 450엔, 중학생 이하 무료 (주차 600엔)",
    "address": "福岡市東区大字西戸崎18-25",
    "phone": "092-603-1111",
    "lat": 33.665,
@@ -3000,6 +3226,10 @@
     [
      "Walker+",
      "https://www.walkerplus.com/spot/ar1040s17896/"
+    ],
+    [
+     "가격: 리세맘 (2026-09 보도자료)",
+     "https://resemom.jp/release/prtimes/20260918/213979.html"
     ]
    ],
    "checked": "2026-12-15",
@@ -3356,6 +3586,14 @@
     "by": "LWY from Yanagibashi Rengo Ichiba in Haruyoshi, Chuo, Fukuok",
     "lic": "CC BY 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:Yanagibashi_Rengo_Ichiba_by_LWY_in_Fukuoka.jpg"
+   },
+   "spend": {
+    "any": [
+     1500,
+     2500
+    ],
+    "basis": "guess",
+    "of": "해산물 덮밥"
    }
   },
   {
@@ -3372,7 +3610,7 @@
    "pro": "극세면에 가볍고 진한 돈코츠, 저렴하고 회전이 빠름",
    "con": "꾸밈없는 노포, 이름이 비슷한 '元祖ラーメン長浜家'와 헷갈리기 쉬움",
    "hours": "미확인 (방문 전 확인)",
-   "price": "1,000엔 이하",
+   "price": "",
    "address": "福岡市中央区長浜2-5-25 トラストパーク長浜3 1F",
    "lat": 33.59243,
    "lng": 130.38661,
@@ -3415,6 +3653,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Tonkotsu_ramen.JPG",
     "ref": true,
     "cap": "돈코츠 라멘"
+   },
+   "spend": {
+    "any": [
+     600,
+     1000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3432,7 +3677,7 @@
    "con": "체인이라 한국에서도 먹을 수 있다는 평",
    "hours": "11:00~23:00",
    "closed": "연말",
-   "price": "1,000~1,500엔",
+   "price": "",
    "phone": "092-771-0880",
    "address": "福岡市中央区大名1-13-14",
    "lat": 33.588,
@@ -3470,6 +3715,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:TonkotsuRamen.jpg",
     "ref": true,
     "cap": "돈코츠 라멘"
+   },
+   "spend": {
+    "any": [
+     1000,
+     1500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3487,7 +3739,7 @@
    "con": "냄새가 강하고 휴무가 부정기",
    "hours": "대략 11:30~다음 날 1:00 (매체 정보)",
    "closed": "부정기",
-   "price": "1,000~1,500엔",
+   "price": "",
    "phone": "092-761-1958",
    "address": "福岡市中央区渡辺通1-8-25",
    "lat": 33.58528,
@@ -3529,6 +3781,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hakataramen222.jpg",
     "ref": true,
     "cap": "하카타 라멘"
+   },
+   "spend": {
+    "any": [
+     1000,
+     1500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3546,7 +3805,7 @@
    "con": "좁고 예약이 어려움, 영업시간 공식 미확인",
    "hours": "17:00~24:00 (매체 정보)",
    "closed": "미확인",
-   "price": "2,000~3,500엔",
+   "price": "",
    "phone": "092-741-4567",
    "address": "福岡市中央区警固2-16-10",
    "lat": 33.5835,
@@ -3588,6 +3847,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Typical_yakitori_001.jpg",
     "ref": true,
     "cap": "닭꼬치"
+   },
+   "spend": {
+    "any": [
+     2000,
+     3500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3605,7 +3871,7 @@
    "con": "가격이 높고 수요일 휴무, 현금만 가능하다는 정보",
    "hours": "10:30~21:00 (L.O. 20:00)",
    "closed": "수요일",
-   "price": "3,000~4,500엔",
+   "price": "",
    "address": "福岡市博多区中洲2-8-27",
    "lat": 33.59264,
    "lng": 130.40898,
@@ -3646,6 +3912,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Chikuyotei_Unadon01s2100.jpg",
     "ref": true,
     "cap": "장어덮밥"
+   },
+   "spend": {
+    "any": [
+     3000,
+     4500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3662,7 +3935,7 @@
    "pro": "1,000엔대 갓 튀긴 덴푸라, 회전이 빠름",
    "con": "점심엔 줄이 김, 예약 불가",
    "hours": "미확인 (방문 전 확인)",
-   "price": "약 1,000~1,500엔",
+   "price": "",
    "phone": "092-716-5511",
    "address": "福岡市中央区天神1-1-1 アクロス福岡 B2F",
    "lat": 33.5913,
@@ -3701,6 +3974,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Tempura_01.jpg",
     "ref": true,
     "cap": "튀김"
+   },
+   "spend": {
+    "any": [
+     1000,
+     1500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3718,7 +3998,7 @@
    "con": "점심만 영업, 이전 정보가 있어 위치 확인 필요",
    "hours": "11:00~15:00 무렵 (매체마다 다름)",
    "closed": "일요일·공휴일",
-   "price": "500~900엔",
+   "price": "",
    "phone": "092-431-9703",
    "lat": 33.58312,
    "lng": 130.41603,
@@ -3760,6 +4040,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hakata_udon.JPG",
     "ref": true,
     "cap": "하카타 우동"
+   },
+   "spend": {
+    "any": [
+     500,
+     900
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3776,7 +4063,7 @@
    "pro": "역 바로, 빠르고 저렴, 고보텐 우동+가시와메시 세트 명물",
    "con": "면이 부드러워 쫄깃한 사누키를 원하면 아쉬움",
    "hours": "미확인 (방문 전 확인)",
-   "price": "800엔 이하",
+   "price": "",
    "address": "福岡市博多区博多駅中央街2-1 博多バスターミナルB1F",
    "lat": 33.5905,
    "lng": 130.4195,
@@ -3819,6 +4106,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Udon_by_udono.jpg",
     "ref": true,
     "cap": "우동"
+   },
+   "spend": {
+    "any": [
+     500,
+     800
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3836,7 +4130,7 @@
    "con": "날 생선이 부담되면 비추천, 휴무일 정보 불일치",
    "hours": "11:00~14:30 / 17:30~22:30 (매체 정보)",
    "closed": "미확인",
-   "price": "1,000~1,800엔",
+   "price": "",
    "phone": "092-406-5848",
    "lat": 33.5895,
    "lng": 130.3925,
@@ -3877,6 +4171,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sashimi_for_sale.JPG",
     "ref": true,
     "cap": "회"
+   },
+   "spend": {
+    "any": [
+     1000,
+     1800
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3894,7 +4195,7 @@
    "con": "좌석이 적어 붐빔",
    "hours": "9:00~다음 날 1:00",
    "closed": "연중무휴(매체 정보)",
-   "price": "커피 500~700엔",
+   "price": "",
    "phone": "092-732-0737",
    "lat": 33.5878,
    "lng": 130.3935,
@@ -3931,6 +4232,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Latte.jpg",
     "ref": true,
     "cap": "라테"
+   },
+   "spend": {
+    "any": [
+     500,
+     700
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3948,7 +4256,7 @@
    "con": "주말엔 자리 잡기 어려움",
    "hours": "8:00~24:00 (금 ~1:00, 토 10:00~1:00, 일 10:00~24:00)",
    "closed": "부정기",
-   "price": "커피 500~800엔",
+   "price": "",
    "phone": "092-524-2280",
    "lat": 33.5816,
    "lng": 130.40353,
@@ -3981,6 +4289,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Latte_with_winged_tulip_art.jpg",
     "ref": true,
     "cap": "라테"
+   },
+   "spend": {
+    "any": [
+     500,
+     800
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4144,7 +4459,7 @@
    "pro": "고급스러운 료테이 분위기, 활어회, 단체·접대에 맞는 개별실",
    "con": "저녁은 1인 2만 엔 이상도 쉽게 나옴, 점심 코스 가능 여부는 확인 필요",
    "hours": "미확인 (점심·저녁 영업, 방문 전 확인)",
-   "price": "점심 정식 1,980엔 / 계절 회석 8,800·11,000엔~ / 활어 회석 11,000~33,000엔",
+   "price": "저녁은 코스에 따라 크게 다름",
    "phone": "092-721-4624",
    "address": "福岡市中央区大名2-2-17",
    "lat": 33.589,
@@ -4198,6 +4513,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Kaiseki_Kai_Tsugaru_Owani_Onsen_Aomori_pref_Japan03s.jpg",
     "ref": true,
     "cap": "가이세키"
+   },
+   "spend": {
+    "lunch": [
+     1980,
+     1980
+    ],
+    "dinner": [
+     8800,
+     33000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4215,7 +4541,7 @@
    "con": "역에서 걸어가기엔 멂, 서비스료 10%, 일요일 휴무",
    "hours": "점심 12:00~15:00 (LO 14:00), 저녁 영업",
    "closed": "일요일",
-   "price": "평균 점심 약 5,000엔 / 저녁 약 8,000엔 (+서비스료 10%)",
+   "price": "서비스료 10% 별도",
    "phone": "092-291-0821",
    "address": "福岡市博多区石城町21-12",
    "lat": 33.60531,
@@ -4258,6 +4584,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Restaurante-shabu-shabu-Yokohama19.jpg",
     "ref": true,
     "cap": "전골"
+   },
+   "spend": {
+    "lunch": [
+     5000,
+     5000
+    ],
+    "dinner": [
+     8000,
+     8000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4275,7 +4612,7 @@
    "con": "예약제이고 오징어 입하에 따라 양이 제한될 수 있음, 점심 시간이 짧음",
    "hours": "점심 12:00~13:30 (LO 13:00), 저녁 17:00~21:30 (LO 20:45)",
    "closed": "부정기",
-   "price": "오징어는 시가 (그램 단위)",
+   "price": "오징어는 시가라 더 나올 수 있음",
    "phone": "092-260-9442",
    "address": "福岡市博多区博多駅中央街8-1 JRJP博多ビル1F",
    "lat": 33.58907,
@@ -4310,6 +4647,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sashimi_for_sale.JPG",
     "ref": true,
     "cap": "회"
+   },
+   "spend": {
+    "lunch": [
+     3000,
+     3000
+    ],
+    "dinner": [
+     5000,
+     5000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4327,7 +4675,7 @@
    "con": "정통 에도마에를 원하면 취향이 갈림, 휴무일 정보가 매체마다 다름",
    "hours": "11:00~22:00 (LO 21:30)",
    "closed": "월요일 (무휴라는 매체도 있음)",
-   "price": "점심 평균 약 3,000엔 / 저녁 평균 약 10,000엔 (코스 6,000~16,000엔)",
+   "price": "코스 6,000~16,000엔",
    "phone": "092-263-1661",
    "address": "福岡市博多区下川端町8-5",
    "lat": 33.59609,
@@ -4370,6 +4718,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sushi_Kanagawa_Japan_(2013).JPG",
     "ref": true,
     "cap": "초밥"
+   },
+   "spend": {
+    "lunch": [
+     3000,
+     3000
+    ],
+    "dinner": [
+     10000,
+     10000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4387,7 +4746,7 @@
    "con": "점심 피크엔 대기",
    "hours": "11:00~21:30 (LO 21:00)",
    "closed": "1/1",
-   "price": "로스카츠 정식 약 1,950엔",
+   "price": "",
    "phone": "092-406-8686",
    "lat": 33.5893,
    "lng": 130.3975,
@@ -4428,6 +4787,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Tonkatsu_by_ayustety_in_Tokyo.jpg",
     "ref": true,
     "cap": "돈카츠"
+   },
+   "spend": {
+    "any": [
+     1350,
+     1950
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4489,7 +4855,7 @@
    "con": "저녁 7시 반이면 닫음",
    "hours": "11:00~19:30",
    "closed": "부정기",
-   "price": "통째 600엔~, 컵 680엔~",
+   "price": "",
    "address": "福岡市中央区警固1-15-38 CAITAC SQUARE GARDEN 1F",
    "phone": "092-733-0505",
    "station": "텐진미나미역·야쿠인오도리역 도보 10분",
@@ -4540,6 +4906,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:Candy_apples_in_a_row.jpg",
     "ref": true,
     "cap": "사과사탕"
+   },
+   "spend": {
+    "any": [
+     600,
+     880
+    ],
+    "basis": "official",
+    "of": "1개"
    }
   },
   {
@@ -4556,7 +4930,7 @@
    "pro": "어디서나 살 수 있고 싸게 한 끼 해결",
    "con": "매장마다 재고와 영업시간이 다름",
    "hours": "매장마다 다름 (24시간인 곳이 많음)",
-   "price": "225엔 (세금 포함, 2026-09-29 인하)",
+   "price": "",
    "station": "하카타역 주변 여러 곳",
    "tags": [
     "로손",
@@ -4593,6 +4967,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:Onigiri_002.jpg",
     "ref": true,
     "cap": "오니기리"
+   },
+   "spend": {
+    "any": [
+     225,
+     275
+    ],
+    "basis": "official",
+    "of": "1개"
    }
   },
   {
@@ -4610,7 +4992,7 @@
    "con": "주말과 정월에는 줄이 김",
    "hours": "9:00~18:00",
    "closed": "연중무휴",
-   "price": "떡 1개 150엔, 말차 세트 650엔",
+   "price": "",
    "address": "福岡県太宰府市宰府2-7-24",
    "phone": "092-922-1010",
    "station": "니시테쓰 다자이후역 도보 5분",
@@ -4648,6 +5030,13 @@
     "by": "Kyoww",
     "lic": "Public domain",
     "url": "https://commons.wikimedia.org/wiki/File:Umegaemochi_in_Dazaifu.jpg"
+   },
+   "spend": {
+    "any": [
+     150,
+     650
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4664,7 +5053,7 @@
    "pro": "하카타역에서 가깝고 빵 종류가 많아 아침으로 좋음",
    "con": "아침부터 줄이 생김",
    "hours": "7:00~ (닫는 시간은 확인 못함)",
-   "price": "빵 약 300~600엔",
+   "price": "",
    "address": "福岡市博多区博多駅前4-14-1",
    "phone": "092-477-1050",
    "station": "하카타역 도보 3~5분",
@@ -4707,6 +5096,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:Croissant.jpg",
     "ref": true,
     "cap": "빵"
+   },
+   "spend": {
+    "any": [
+     600,
+     1200
+    ],
+    "basis": "guess",
+    "of": "빵 2개"
    }
   },
   {
@@ -4735,7 +5132,7 @@
    "items": [
     [
      "딸기 찹쌀떡 (苺大福, 겨울~봄)",
-     ""
+     "335엔"
     ],
     [
      "스즈 파르페",
@@ -4757,6 +5154,10 @@
     [
      "ことりっぷ",
      "https://co-trip.jp/article/75095/"
+    ],
+    [
+     "가격: 요무노",
+     "https://yomuno.jp/posts/110835"
     ]
    ],
    "lat": 33.5949,
@@ -4768,7 +5169,16 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sexy_ichigo.jpg",
     "ref": true,
     "cap": "딸기 찹쌀떡"
-   }
+   },
+   "spend": {
+    "any": [
+     335,
+     335
+    ],
+    "basis": "media",
+    "of": "딸기 찹쌀떡 1개"
+   },
+   "price": ""
   }
  ]
 }

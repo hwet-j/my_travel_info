@@ -33,6 +33,8 @@ def load():
         country["cities"] = []
         for f in sorted(cfile.parent.glob("cities/*/city.json")):
             city = json.loads(f.read_text())
+            for p in city["places"]:
+                if p.get("spend"): p["price"] = " · ".join(x for x in [spend_text(p["spend"]), p.get("price")] if x)
             city["dir"] = f.parent
             ids = set()
             for p in city["places"]:
@@ -150,6 +152,18 @@ def trip_summary(readme):
 COMPANY = {"Osaka Metro": "오사카 메트로", "JR": "JR", "阪急電鉄": "한큐", "阪神電気鉄道": "한신", "近畿日本鉄道": "긴테쓰", "南海電気鉄道": "난카이",
            "京阪電気鉄道": "게이한", "阪堺電気軌道": "한카이 노면전차", "大阪モノレール": "오사카 모노레일", "神戸電鉄": "고베전철", "山陽電気鉄道": "산요전철",
            "神戸市交通局": "고베 지하철", "京都市交通局": "교토 지하철", "福岡市交通局": "후쿠오카 지하철", "西日本鉄道": "니시테쓰"}
+
+
+BASIS = {"official": "공식 가격", "media": "매체 기준", "guess": "어림"}
+
+
+def spend_text(s):
+    """1인 금액. any 또는 lunch/dinner = [최소, 최대] 엔"""
+    def r(v):
+        a, b = v
+        return f"{b:,}엔 이하" if a == 0 else f"약 {a:,}엔" if a == b else f"약 {a:,}~{b:,}엔"
+    t = r(s["any"]) if "any" in s else f"점심 {r(s['lunch'])}, 저녁 {r(s['dinner'])}"
+    return f"1인 {t} (" + " · ".join(x for x in [s.get("of"), BASIS[s["basis"]]] if x) + ")"
 
 
 def moves(city, holidays):

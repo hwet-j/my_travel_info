@@ -652,7 +652,7 @@
    "lng": 135.5013,
    "hours": "거리라 상시 개방 (가게별 영업)",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "level": "none",
    "src": [],
    "checked": "",
@@ -748,7 +748,7 @@
    "lng": 135.5017,
    "hours": "골목이라 상시 개방 (가게별 영업)",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "level": "none",
    "src": [],
    "checked": "",
@@ -794,7 +794,7 @@
    "lng": 135.5013,
    "hours": "가게별 (대개 11:00 전후~20:00~21:00)",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "level": "tourism",
    "src": [
     [
@@ -849,7 +849,7 @@
    "lng": 135.5066,
    "hours": "가게별, 대략 9:00~17:00",
    "closed": "일·공휴일 쉬는 가게가 많음",
-   "price": "",
+   "price": "1인 약 1,500~3,000엔 (군것질·해산물 덮밥 · 어림)",
    "level": "media",
    "src": [
     [
@@ -887,6 +887,14 @@
     "by": "ほっきー",
     "lic": "CC0",
     "url": "https://commons.wikimedia.org/wiki/File:%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4_2024(1).jpg"
+   },
+   "spend": {
+    "any": [
+     1500,
+     3000
+    ],
+    "basis": "guess",
+    "of": "군것질·해산물 덮밥"
    }
   },
   {
@@ -905,7 +913,7 @@
    "lng": 135.4985,
    "hours": "가게별 (대개 11:00~20:00)",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "level": "media",
    "src": [
     [
@@ -956,7 +964,7 @@
    "lng": 135.5062,
    "hours": "거리라 상시 개방 (가게별 영업)",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "level": "none",
    "src": [],
    "checked": "",
@@ -1168,7 +1176,7 @@
    "lng": 135.5228,
    "hours": "9:00~16:30 (11~2월)",
    "closed": "",
-   "price": "별도 입장료",
+   "price": "겨울 야간 일루미나주 대인 약 2,000엔 (지난 시즌 기준)",
    "season": "winter",
    "period": "일루미나주 2026/11/20~2027/2/14",
    "level": "tourism",
@@ -1176,6 +1184,10 @@
     [
      "오사카 관광국",
      "https://osaka-info.jp/spot/osaka-castle-nishinomaru-garden/"
+    ],
+    [
+     "가격: 워커플러스 (2025-26)",
+     "https://www.walkerplus.com/event/ar0727e572887/price.html"
     ]
    ],
    "checked": "2026-12-02",
@@ -1318,7 +1330,7 @@
    "lng": 135.4901,
    "hours": "",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "season": "winter",
    "period": "2026/11/13~12/25",
    "level": "media",
@@ -1420,7 +1432,7 @@
    "lng": 135.4985,
    "hours": "대체로 10:00~20:00 (층·시기별 차이)",
    "closed": "12/31 18:00까지, 1/1~2 휴무 (2026~27 연말연시 정리 사이트 기준)",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "level": "media",
    "src": [
     [
@@ -1476,7 +1488,7 @@
    "lng": 135.505,
    "hours": "가게별 (대개 12:00 전후~18:00), 월요일 휴무 많음",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "level": "media",
    "src": [
     [
@@ -1530,7 +1542,7 @@
    "lng": 135.504,
    "hours": "",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "season": "winter",
    "period": "2026/12/11~12/25",
    "level": "official",
@@ -1580,7 +1592,7 @@
    "lng": 135.5005,
    "hours": "",
    "closed": "",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "season": "winter",
    "period": "2026/11/3~12/31",
    "level": "official",
@@ -1834,7 +1846,7 @@
    "lng": 135.4323,
    "hours": "날짜별 (공식 캘린더)",
    "closed": "",
-   "price": "1데이 패스 8,600엔~ (2026-09부터 판매 후에도 가격 변동)",
+   "price": "1인 약 11,000~14,000엔 (입장권+식사 · 어림) · 1데이 패스 8,600엔~ (2026-09부터 판매 후에도 가격 변동)",
    "season": "winter",
    "period": "홀리데이 이벤트 ~2027/1/17",
    "level": "official",
@@ -1874,6 +1886,14 @@
     "by": "Rebirth10",
     "lic": "CC0",
     "url": "https://commons.wikimedia.org/wiki/File:Universal_Studios_Japan_2019,08.jpg"
+   },
+   "spend": {
+    "any": [
+     11000,
+     14000
+    ],
+    "basis": "guess",
+    "of": "입장권+식사"
    }
   },
   {
@@ -2037,12 +2057,16 @@
    "lng": 135.785,
    "hours": "기요미즈데라 6:00~18:00 무렵 (계절별 폐문 차이)",
    "closed": "",
-   "price": "기요미즈데라 500엔",
+   "price": "1인 약 3,500~5,000엔 (교통 왕복+입장+점심 · 어림) · 기요미즈데라 500엔",
    "level": "tourism",
    "src": [
     [
      "교토시 관광협회",
      "https://ja.kyoto.travel/times/morning/article/single.php?id=85"
+    ],
+    [
+     "가격: 교통비 (에키탄)",
+     "https://ekitan.com/transit/fare/sf-4958/st-5128"
     ]
    ],
    "checked": "2026-12-02",
@@ -2075,6 +2099,14 @@
     "by": "Martin Falbisoner",
     "lic": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg"
+   },
+   "spend": {
+    "any": [
+     3500,
+     5000
+    ],
+    "basis": "guess",
+    "of": "교통 왕복+입장+점심"
    }
   },
   {
@@ -2093,12 +2125,16 @@
    "lng": 135.843,
    "hours": "도다이지 대불전 8:00~17:00 (11~2월은 16:30까지라는 곳도 있음)",
    "closed": "",
-   "price": "대불전 800엔",
+   "price": "1인 약 3,500~4,500엔 (교통 왕복+대불전+점심 · 어림) · 대불전 800엔",
    "level": "media",
    "src": [
     [
      "airtrip",
      "https://www.airtrip.jp/travel-column/6299"
+    ],
+    [
+     "가격: 교통비 (에키탄)",
+     "https://ekitan.com/transit/fare/sf-5212/st-5429"
     ]
    ],
    "checked": "2026-12-02",
@@ -2126,6 +2162,14 @@
     "by": "Martin Falbisoner",
     "lic": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Sika_deer_in_Nara_Park,_November_2016.jpg"
+   },
+   "spend": {
+    "any": [
+     3500,
+     4500
+    ],
+    "basis": "guess",
+    "of": "교통 왕복+대불전+점심"
    }
   },
   {
@@ -2144,7 +2188,7 @@
    "lng": 135.195,
    "hours": "지역이라 상시 (가게별 영업)",
    "closed": "",
-   "price": "",
+   "price": "1인 약 2,500~4,000엔 (교통 왕복+점심 · 어림) · 고베규 스테이크는 별도",
    "level": "none",
    "src": [],
    "checked": "",
@@ -2176,6 +2220,14 @@
     "by": "Naokijp",
     "lic": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:KOBE_PORT_TOWER_001.jpg"
+   },
+   "spend": {
+    "any": [
+     2500,
+     4000
+    ],
+    "basis": "guess",
+    "of": "교통 왕복+점심"
    }
   },
   {
@@ -2194,7 +2246,7 @@
    "lng": 135.248,
    "hours": "금탕 8:00~22:00 (접수 21:30까지)",
    "closed": "금탕 2·4째 화요일·1/1, 은탕 1·3째 화요일",
-   "price": "금탕 650/800엔, 은탕 550/700엔, 2관권 1,200엔",
+   "price": "1인 약 5,000~6,000엔 (버스 왕복 2,800엔+금탕·은탕+점심 · 어림) · 금탕 650/800엔, 은탕 550/700엔, 2관권 1,200엔",
    "level": "official",
    "src": [
     [
@@ -2231,6 +2283,14 @@
     "by": "663highland",
     "lic": "CC BY 2.5",
     "url": "https://commons.wikimedia.org/wiki/File:170811_Rokko-Arima_Ropeway_Kobe_Japan00n.jpg"
+   },
+   "spend": {
+    "any": [
+     5000,
+     6000
+    ],
+    "basis": "guess",
+    "of": "버스 왕복 2,800엔+금탕·은탕+점심"
    }
   },
   {
@@ -2249,7 +2309,7 @@
    "lng": 135.503,
    "hours": "평일 10:00~23:00, 주말·공휴일 8:30~23:00",
    "closed": "연중무휴",
-   "price": "",
+   "price": "1인 약 400~500엔 (매체 기준)",
    "level": "media",
    "src": [
     [
@@ -2284,6 +2344,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%A8%E3%83%9D%E3%83%B3%E9%85%A2%E3%81%AE%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D.jpg",
     "ref": true,
     "cap": "다코야키"
+   },
+   "spend": {
+    "any": [
+     400,
+     500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2302,7 +2369,7 @@
    "lng": 135.5032,
    "hours": "대개 9:00~다음 날 2:00 (토요일 ~3:00)",
    "closed": "연중무휴",
-   "price": "",
+   "price": "1인 약 1,000엔 (매체 기준)",
    "level": "media",
    "src": [
     [
@@ -2340,6 +2407,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Takoyaki_by_yomi955.jpg",
     "ref": true,
     "cap": "다코야키"
+   },
+   "spend": {
+    "any": [
+     1000,
+     1000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2358,7 +2432,7 @@
    "lng": 135.4983,
    "hours": "10:30~20:30 (토·공휴일 전날 ~21:30)",
    "closed": "",
-   "price": "",
+   "price": "1인 약 600~650엔 (매체 기준)",
    "level": "media",
    "src": [
     [
@@ -2377,7 +2451,7 @@
    "items": [
     [
      "소스 마요 타코야키",
-     ""
+     "10개 600~650엔"
     ]
    ],
    "tip": "마요네즈를 듬뿍 올려 주는 스타일",
@@ -2388,6 +2462,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Takoyaki-osk.jpg",
     "ref": true,
     "cap": "다코야키"
+   },
+   "spend": {
+    "any": [
+     600,
+     650
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2406,12 +2487,16 @@
    "lng": 135.50087,
    "hours": "평일 11:00~21:00, 주말·공휴일 10:00~21:00",
    "closed": "",
-   "price": "",
+   "price": "1인 1,000엔 이하 (매체 기준)",
    "level": "media",
    "src": [
     [
      "るるぶ",
      "https://rurubu.jp/andmore/spot/80028639"
+    ],
+    [
+     "가격: 식베로그 요약(자매점)",
+     "https://tabelog.com/osaka/A2701/A270202/27057318/"
     ]
    ],
    "checked": "2026-12-02",
@@ -2440,6 +2525,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Takoyaki-osk.jpg",
     "ref": true,
     "cap": "다코야키"
+   },
+   "spend": {
+    "any": [
+     0,
+     1000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2458,12 +2550,16 @@
    "lng": 135.5025,
    "hours": "11:00~22:00 (LO 21:00)",
    "closed": "무휴",
-   "price": "",
+   "price": "1인 점심 약 1,500~2,000엔, 저녁 약 2,000~3,000엔 (매체 기준)",
    "level": "media",
    "src": [
     [
      "Retty",
      "https://retty.me/restaurant/100000014901/"
+    ],
+    [
+     "가격: 구루나비",
+     "https://r.gnavi.co.jp/k137800/"
     ]
    ],
    "checked": "2026-12-02",
@@ -2492,6 +2588,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg",
     "ref": true,
     "cap": "오코노미야키"
+   },
+   "spend": {
+    "lunch": [
+     1500,
+     2000
+    ],
+    "dinner": [
+     2000,
+     3000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2510,7 +2617,7 @@
    "lng": 135.4899,
    "hours": "11:30~21:30 (LO)",
    "closed": "",
-   "price": "",
+   "price": "1인 점심 약 800엔, 저녁 약 1,500엔 (매체 기준)",
    "level": "media",
    "src": [
     [
@@ -2544,6 +2651,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg",
     "ref": true,
     "cap": "오코노미야키"
+   },
+   "spend": {
+    "lunch": [
+     800,
+     800
+    ],
+    "dinner": [
+     1500,
+     1500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2562,7 +2680,7 @@
    "lng": 135.5039,
    "hours": "11:00~23:00 (LO 22:00)",
    "closed": "연중무휴",
-   "price": "",
+   "price": "1인 약 1,500엔 (매체 기준)",
    "level": "media",
    "src": [
     [
@@ -2596,6 +2714,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg",
     "ref": true,
     "cap": "오코노미야키"
+   },
+   "spend": {
+    "any": [
+     1500,
+     1500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2614,12 +2739,16 @@
    "lng": 135.506,
    "hours": "평일 11:00~22:30, 주말·공휴일 10:30~22:30 (LO 22:00)",
    "closed": "무휴",
-   "price": "",
+   "price": "1인 약 1,500엔 (매체 기준)",
    "level": "media",
    "src": [
     [
      "るるぶ",
      "https://rurubu.jp/andmore/spot/80027970"
+    ],
+    [
+     "가격: 구루나비",
+     "https://gurunavi.com/en/k471500/rev/rst"
     ]
    ],
    "checked": "2026-12-02",
@@ -2647,6 +2776,13 @@
     "by": "Aiko99ann",
     "lic": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:KushikatsuDaruma01.jpg"
+   },
+   "spend": {
+    "any": [
+     1500,
+     1500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2665,12 +2801,16 @@
    "lng": 135.5065,
    "hours": "10:30~21:00 (LO 20:45)",
    "closed": "목요일, 셋째 수요일",
-   "price": "",
+   "price": "1인 약 1,000~2,000엔 (어림)",
    "level": "media",
    "src": [
     [
      "Walker+ (2019)",
      "https://www.walkerplus.com/article/188893/"
+    ],
+    [
+     "가격: 워커플러스",
+     "https://www.walkerplus.com/article/217871/"
     ]
    ],
    "checked": "2026-12-02",
@@ -2700,6 +2840,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:KushikatsuDaruma01.jpg",
     "ref": true,
     "cap": "쿠시카츠"
+   },
+   "spend": {
+    "any": [
+     1000,
+     2000
+    ],
+    "basis": "guess"
    }
   },
   {
@@ -2718,7 +2865,7 @@
    "lng": 135.5036,
    "hours": "11:30~21:30 (LO 21:00)",
    "closed": "수요일 (공휴일이면 영업), 1/1",
-   "price": "키츠네우동 약 880엔",
+   "price": "1인 약 900~1,500엔 (어림)",
    "level": "media",
    "src": [
     [
@@ -2753,6 +2900,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Udon_(Kitsune_udon)_2.jpg",
     "ref": true,
     "cap": "기쓰네 우동"
+   },
+   "spend": {
+    "any": [
+     900,
+     1500
+    ],
+    "basis": "guess"
    }
   },
   {
@@ -2771,7 +2925,7 @@
    "lng": 135.5022,
    "hours": "24시간",
    "closed": "무휴",
-   "price": "",
+   "price": "1인 약 600~1,000엔 (매체 기준)",
    "level": "media",
    "src": [
     [
@@ -2792,11 +2946,11 @@
    "items": [
     [
      "라멘",
-     ""
+     "약 600엔~"
     ],
     [
      "차슈멘",
-     ""
+     "약 900엔~"
     ]
    ],
    "tip": "김치·마늘·부추는 무료로 덜어 먹음",
@@ -2805,6 +2959,13 @@
     "by": "Daderot",
     "lic": "CC0",
     "url": "https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka_-_DSC05719.JPG"
+   },
+   "spend": {
+    "any": [
+     600,
+     1000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2823,7 +2984,7 @@
    "lng": 135.5017,
    "hours": "본관 10:00~22:00 또는 24시간 (매체별 차이), 별관은 24시간",
    "closed": "",
-   "price": "",
+   "price": "1인 약 1,000~1,400엔 (면 추가 포함 · 매체 기준)",
    "level": "media",
    "src": [
     [
@@ -2833,6 +2994,10 @@
     [
      "ぐるなび 별관",
      "https://gurunavi.com/en/ke47500/rst"
+    ],
+    [
+     "가격: 프라이시 (2026-07 개정)",
+     "https://pricey.jp/web/articles/4683"
     ]
    ],
    "checked": "2026-12-02",
@@ -2848,11 +3013,11 @@
    "items": [
     [
      "돈코츠 라멘",
-     ""
+     "980~1,180엔"
     ],
     [
      "가에다마 (면 추가)",
-     ""
+     "약 210엔"
     ]
    ],
    "tip": "별관은 24시간. 주문지로 맛 농도 선택",
@@ -2863,6 +3028,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:TonkotsuRamen.jpg",
     "ref": true,
     "cap": "돈코츠 라멘"
+   },
+   "spend": {
+    "any": [
+     1000,
+     1400
+    ],
+    "basis": "media",
+    "of": "면 추가 포함"
    }
   },
   {
@@ -2881,12 +3054,16 @@
    "lng": 135.5043,
    "hours": "센니치마에점 0:00~7:00, 11:00~24:00 (도톤보리점은 미확인)",
    "closed": "",
-   "price": "",
+   "price": "1인 약 760~1,230엔 (공식 가격)",
    "level": "media",
    "src": [
     [
      "エキテン",
      "https://www.ekiten.jp/shop_643181/"
+    ],
+    [
+     "가격: 카무쿠라 공식 메뉴",
+     "https://kamukura.co.jp/menu/"
     ]
    ],
    "checked": "2026-12-02",
@@ -2901,7 +3078,7 @@
    "items": [
     [
      "오이시이 라멘 (배추 듬뿍)",
-     ""
+     "760엔"
     ]
    ],
    "tip": "새벽까지 열어 야식으로 좋음",
@@ -2912,6 +3089,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg",
     "ref": true,
     "cap": "쇼유 라멘"
+   },
+   "spend": {
+    "any": [
+     760,
+     1230
+    ],
+    "basis": "official"
    }
   },
   {
@@ -2930,12 +3114,16 @@
    "lng": 135.502,
    "hours": "11:00~23:00 (LO 22:00)",
    "closed": "연중무휴 (매체 기준)",
-   "price": "",
+   "price": "1인 약 1,900~2,600엔 (매체 기준) · 2024년 후기 기준이라 올랐을 수 있음",
    "level": "media",
    "src": [
     [
      "Airbnb 체험 정보",
      "https://www.airbnb.jp/things-to-do/places/1918254"
+    ],
+    [
+     "가격: 식베로그 후기 요약",
+     "https://ssl.tabelog.com/en/osaka/A2701/A270202/27091712/dtlrvwlst/"
     ]
    ],
    "checked": "2026-12-02",
@@ -2964,6 +3152,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Beef_cutlet_(8567066968).jpg",
     "ref": true,
     "cap": "소고기 커틀릿"
+   },
+   "spend": {
+    "any": [
+     1900,
+     2600
+    ],
+    "basis": "media"
    }
   },
   {
@@ -2982,7 +3177,7 @@
    "lng": 135.49873,
    "hours": "11:30~21:30 (LO 21:00)",
    "closed": "12/31~1/1",
-   "price": "치킨 오므라이스 약 1,080엔~",
+   "price": "1인 약 1,100~1,500엔 (매체 기준)",
    "level": "media",
    "src": [
     [
@@ -3015,6 +3210,13 @@
     "by": "Richard, enjoy my life!",
     "lic": "CC BY-SA 2.0",
     "url": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%A5%B5%E6%98%9F_(17400366753).jpg"
+   },
+   "spend": {
+    "any": [
+     1100,
+     1500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3033,7 +3235,7 @@
    "lng": 135.5025,
    "hours": "11:30~21:00",
    "closed": "월요일 (공휴일이면 화요일)",
-   "price": "명물 카레 650~800엔 (매체별 차이)",
+   "price": "1인 약 650~800엔 (매체 기준)",
    "level": "media",
    "src": [
     [
@@ -3064,6 +3266,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Beef_curry_rice_003.jpg",
     "ref": true,
     "cap": "카레"
+   },
+   "spend": {
+    "any": [
+     650,
+     800
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3082,7 +3291,7 @@
    "lng": 135.5019,
    "hours": "17:00~24:00, 주말·공휴일 점심 12:00~15:00",
    "closed": "무휴",
-   "price": "",
+   "price": "1인 점심 약 1,000엔, 저녁 약 5,500엔 (매체 기준)",
    "level": "tourism",
    "src": [
     [
@@ -3118,6 +3327,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Matsusaka_sirloin.jpg",
     "ref": true,
     "cap": "마츠자카규"
+   },
+   "spend": {
+    "lunch": [
+     1000,
+     1000
+    ],
+    "dinner": [
+     5500,
+     5500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3136,12 +3356,16 @@
    "lng": 135.51138,
    "hours": "11:00~21:30 (폐점 22:00)",
    "closed": "화요일, 12/31~1/4",
-   "price": "",
+   "price": "1인 점심 약 1,000~2,000엔, 저녁 약 2,000~3,000엔 (매체 기준)",
    "level": "media",
    "src": [
     [
      "co-trip",
      "https://co-trip.jp/spot/48670"
+    ],
+    [
+     "가격: Retty",
+     "https://retty.me/restaurant/100000007501/"
     ]
    ],
    "checked": "2026-12-02",
@@ -3167,6 +3391,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Various_sushi,_beautiful_October_night_at_midnight.jpg",
     "ref": true,
     "cap": "초밥"
+   },
+   "spend": {
+    "lunch": [
+     1000,
+     2000
+    ],
+    "dinner": [
+     2000,
+     3000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3185,12 +3420,16 @@
    "lng": 135.5064,
    "hours": "가게별, 대략 9:00~17:00",
    "closed": "일·공휴일 쉬는 가게가 많음",
-   "price": "",
+   "price": "1인 약 1,500~3,000엔 (어림)",
    "level": "media",
    "src": [
     [
      "るるぶ",
      "https://rurubu.jp/andmore/spot/80028577"
+    ],
+    [
+     "가격: LIVE JAPAN",
+     "https://livejapan.com/ja/in-kansai/in-pref-osaka/in-namba_dotonbori_shinsaibashi/article-a2000290/"
     ]
    ],
    "checked": "2026-12-02",
@@ -3225,6 +3464,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Osaka_market.jpg",
     "ref": true,
     "cap": "시장"
+   },
+   "spend": {
+    "any": [
+     1500,
+     3000
+    ],
+    "basis": "guess"
    }
   },
   {
@@ -3243,7 +3489,7 @@
    "lng": 135.48105,
    "hours": "5:00~14:00 (2019년 기준)",
    "closed": "일·공휴일",
-   "price": "",
+   "price": "1인 약 1,300~2,500엔 (5관 한 접시 1,240엔 (2021년) · 어림)",
    "level": "media",
    "src": [
     [
@@ -3274,6 +3520,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg",
     "ref": true,
     "cap": "초밥"
+   },
+   "spend": {
+    "any": [
+     1300,
+     2500
+    ],
+    "basis": "guess",
+    "of": "5관 한 접시 1,240엔 (2021년)"
    }
   },
   {
@@ -3292,7 +3546,7 @@
    "lng": 135.5008,
    "hours": "평일 12:00~22:30, 주말·공휴일 11:30~22:30",
    "closed": "무휴",
-   "price": "",
+   "price": "1인 약 6,800엔 (매체 기준) · 코스 6,900~21,000엔",
    "level": "media",
    "src": [
     [
@@ -3328,6 +3582,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Fugu-no-Sashimi(Totafugu).JPG",
     "ref": true,
     "cap": "복어회"
+   },
+   "spend": {
+    "any": [
+     6800,
+     6800
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3346,7 +3607,7 @@
    "lng": 135.5035,
    "hours": "가게별 (대개 17:00~24:00, 주말 낮 영업 가게 있음)",
    "closed": "",
-   "price": "",
+   "price": "1인 점심 약 1,000엔, 저녁 약 3,500엔 (매체 기준)",
    "level": "media",
    "src": [
     [
@@ -3382,6 +3643,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Izakaya_Exterior_Gotanda.jpg",
     "ref": true,
     "cap": "이자카야"
+   },
+   "spend": {
+    "lunch": [
+     1000,
+     1000
+    ],
+    "dinner": [
+     3500,
+     3500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3400,7 +3672,7 @@
    "lng": 135.5048,
    "hours": "16:00~22:30 무렵 (매체별 차이, 저녁만)",
    "closed": "연말연시",
-   "price": "",
+   "price": "1인 약 3,000~5,000엔 (어림)",
    "level": "media",
    "src": [
     [
@@ -3436,6 +3708,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Oden_001.jpg",
     "ref": true,
     "cap": "오뎅"
+   },
+   "spend": {
+    "any": [
+     3000,
+     5000
+    ],
+    "basis": "guess"
    }
   },
   {
@@ -3454,9 +3733,14 @@
    "lng": null,
    "hours": "",
    "closed": "",
-   "price": "",
+   "price": "1인 약 4,400~10,000엔 (매체 기준)",
    "level": "none",
-   "src": [],
+   "src": [
+    [
+     "가격: 핫페퍼 (규마루 신사이바시)",
+     "https://www.hotpepper.jp/strJ004493476/"
+    ]
+   ],
    "checked": "",
    "district": "minami",
    "station": "난바역 주변",
@@ -3475,6 +3759,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sukiyaki_01.jpg",
     "ref": true,
     "cap": "스키야키"
+   },
+   "spend": {
+    "any": [
+     4400,
+     10000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -3493,7 +3784,7 @@
    "lng": 135.5017,
    "hours": "",
    "closed": "화요일 휴무가 있음 (매체별로 1·3째 또는 매주, 확인 필요)",
-   "price": "부타만 2개 460엔",
+   "price": "1인 약 460엔 (부타만 2개 · 매체 기준)",
    "level": "media",
    "src": [
     [
@@ -3526,6 +3817,14 @@
     "by": "アイス",
     "lic": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Hourai_butaman.jpg"
+   },
+   "spend": {
+    "any": [
+     460,
+     460
+    ],
+    "basis": "media",
+    "of": "부타만 2개"
    }
   },
   {
@@ -3544,7 +3843,7 @@
    "lng": 135.50148,
    "hours": "",
    "closed": "",
-   "price": "6호 치즈케이크 약 765엔 (기사 시점 불명)",
+   "price": "1인 약 765엔 (6호 한 판, 여럿이 나눔 · 매체 기준)",
    "level": "media",
    "src": [
     [
@@ -3575,6 +3874,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:Souffl%C3%A9-style_cheesecake_001.jpg",
     "ref": true,
     "cap": "치즈케이크"
+   },
+   "spend": {
+    "any": [
+     765,
+     765
+    ],
+    "basis": "media",
+    "of": "6호 한 판, 여럿이 나눔"
    }
   },
   {
@@ -3593,7 +3900,7 @@
    "lng": 135.50128,
    "hours": "10:00~21:00 (매일)",
    "closed": "",
-   "price": "PABLO mini 약 490엔",
+   "price": "1인 약 490엔 (mini 1개 · 매체 기준)",
    "level": "media",
    "src": [
     [
@@ -3627,6 +3934,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:K%C3%A4sekuchen.JPG",
     "ref": true,
     "cap": "치즈케이크"
+   },
+   "spend": {
+    "any": [
+     490,
+     490
+    ],
+    "basis": "media",
+    "of": "mini 1개"
    }
   },
   {
@@ -3645,7 +3960,7 @@
    "lng": 135.4987,
    "hours": "10:00~20:00 (시기별 차이)",
    "closed": "",
-   "price": "",
+   "price": "1인 약 1,000~2,000엔 (도시락·디저트 · 어림)",
    "level": "media",
    "src": [
     [
@@ -3679,6 +3994,14 @@
     "by": "KishujiRapid",
     "lic": "CC BY-SA 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Umeda_Hankyu_Department_Store.JPG"
+   },
+   "spend": {
+    "any": [
+     1000,
+     2000
+    ],
+    "basis": "guess",
+    "of": "도시락·디저트"
    }
   },
   {
@@ -4234,12 +4557,16 @@
    "lng": 135.4945,
    "hours": "11:00~20:00",
    "closed": "",
-   "price": "",
+   "price": "1인 약 670~950엔 (1개 · 매체 기준)",
    "level": "media",
    "src": [
     [
      "FASHION PRESS",
      "https://www.fashion-press.net/news/147189"
+    ],
+    [
+     "가격: 라이브도어 뉴스",
+     "https://news.livedoor.com/article/detail/31489430/"
     ]
    ],
    "checked": "2026-12-02",
@@ -4254,7 +4581,7 @@
    "items": [
     [
      "치이카와 타코센 버거 (오사카 한정)",
-     ""
+     "670엔"
     ],
     [
      "캐릭터 빵",
@@ -4267,6 +4594,14 @@
     "by": "Yama0904",
     "lic": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:JP%E3%82%BF%E3%83%AF%E3%83%BC%E5%A4%A7%E9%98%AA.jpg"
+   },
+   "spend": {
+    "any": [
+     670,
+     950
+    ],
+    "basis": "media",
+    "of": "1개"
    }
   },
   {
@@ -4285,12 +4620,16 @@
    "lng": 135.5013,
    "hours": "11:00~23:00 (입장 22:00까지, 2024 개점 시점)",
    "closed": "신사이바시 PARCO에 준함",
-   "price": "",
+   "price": "1인 약 1,540~1,980엔 (매체 기준)",
    "level": "media",
    "src": [
     [
      "GAME Watch",
      "https://game.watch.impress.co.jp/docs/news/2045118.html"
+    ],
+    [
+     "가격: 전격온라인",
+     "https://dengekionline.com/articles/221444/"
     ]
    ],
    "checked": "2026-12-02",
@@ -4304,7 +4643,7 @@
    "items": [
     [
      "치이카와 라멘",
-     ""
+     "미니 1,540엔 / 소 1,760엔 / 대 1,980엔"
     ]
    ],
    "tip": "굿즈만 사러 들어갈 수 없음. 예약 우선",
@@ -4315,6 +4654,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hakataramen222.jpg",
     "ref": true,
     "cap": "라멘"
+   },
+   "spend": {
+    "any": [
+     1540,
+     1980
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4617,7 +4963,7 @@
     ]
    ],
    "checked": "2026-12-15",
-   "price": "",
+   "price": "구경 무료 (먹거리·쇼핑 별도)",
    "img": {
     "f": "a741ffc1ed.jpg",
     "by": "Mc681",
@@ -4683,7 +5029,7 @@
    "con": "웨이팅이 길고 휴무일 정보가 매체마다 다름",
    "hours": "11:00~22:00 (금·토 ~22:30)",
    "closed": "월요일 또는 부정기 (매체마다 다름)",
-   "price": "1,500~2,500엔",
+   "price": "1인 약 1,500~2,500엔 (매체 기준)",
    "phone": "050-1809-4021",
    "address": "大阪市中央区難波1-7-16 現代こいさんビル2F",
    "lat": 34.66808,
@@ -4721,6 +5067,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg",
     "ref": true,
     "cap": "오코노미야키"
+   },
+   "spend": {
+    "any": [
+     1500,
+     2500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4738,7 +5091,7 @@
    "con": "우동치고 비싼 편, 저녁엔 대기",
    "hours": "11:00~다음 날 8:00",
    "closed": "연중무휴",
-   "price": "1,500~2,500엔",
+   "price": "1인 약 1,500~2,500엔 (매체 기준)",
    "phone": "050-5492-1294",
    "address": "大阪市中央区東心斎橋2-3-29",
    "lat": 34.66927,
@@ -4776,6 +5129,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Udon_by_udono.jpg",
     "ref": true,
     "cap": "우동"
+   },
+   "spend": {
+    "any": [
+     1500,
+     2500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4793,7 +5153,7 @@
    "con": "가격이 높고 관광객 위주, 저녁은 예약 권장",
    "hours": "11:00~23:00 (L.O. 22:00)",
    "closed": "연중무휴",
-   "price": "점심 3,000엔~ / 코스 6,000엔~",
+   "price": "1인 점심 약 3,000~4,000엔, 저녁 약 6,000~10,000엔 (매체 기준)",
    "phone": "06-6211-8975",
    "address": "大阪市中央区道頓堀1-6-18",
    "lat": 34.6688,
@@ -4833,6 +5193,17 @@
     "by": "JKT-c",
     "lic": "CC BY 3.0",
     "url": "https://commons.wikimedia.org/wiki/File:Kani-Douraku_-_Head_Store.jpg"
+   },
+   "spend": {
+    "lunch": [
+     3000,
+     4000
+    ],
+    "dinner": [
+     6000,
+     10000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4850,7 +5221,7 @@
    "con": "시내 중심에서 조금 떨어져 있고 대기 김, 영업시간 정보 불확실",
    "hours": "11:30~14:00 / 18:00~22:00 (매체 정보)",
    "closed": "일요일 등 (매체마다 다름)",
-   "price": "1,000~1,500엔",
+   "price": "1인 약 1,000~1,500엔 (매체 기준)",
    "address": "大阪市淀川区西中島1-12-15",
    "lat": 34.72586,
    "lng": 135.49895,
@@ -4887,6 +5258,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg",
     "ref": true,
     "cap": "쇼유 라멘"
+   },
+   "spend": {
+    "any": [
+     1000,
+     1500
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4904,7 +5282,7 @@
    "con": "서서 먹거나 포장 위주",
    "hours": "11:00~22:00 (주말·공휴일 10:30~)",
    "closed": "연중무휴",
-   "price": "600~800엔",
+   "price": "1인 약 600~800엔 (매체 기준)",
    "address": "大阪市中央区道頓堀1-8-26",
    "lat": 34.6686,
    "lng": 135.503,
@@ -4937,6 +5315,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Takoyaki_by_yomi955.jpg",
     "ref": true,
     "cap": "다코야키"
+   },
+   "spend": {
+    "any": [
+     600,
+     800
+    ],
+    "basis": "media"
    }
   },
   {
@@ -4954,7 +5339,7 @@
    "con": "양이 적고 가격은 관광지 수준",
    "hours": "10:00~22:30",
    "closed": "연중무휴",
-   "price": "약 900엔",
+   "price": "1인 약 900엔 (매체 기준)",
    "phone": "06-6211-6455",
    "address": "大阪市中央区難波1-2-10",
    "lat": 34.668,
@@ -4988,6 +5373,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E8%B5%A4%E7%A6%8F%E3%81%9C%E3%82%93%E3%81%96%E3%81%84_(27883097869).jpg",
     "ref": true,
     "cap": "단팥죽 젠자이"
+   },
+   "spend": {
+    "any": [
+     900,
+     900
+    ],
+    "basis": "media"
    }
   },
   {
@@ -5018,15 +5410,15 @@
    "items": [
     [
      "플레인",
-     ""
+     "680엔"
     ],
     [
      "시나몬 슈거",
-     ""
+     "790엔"
     ],
     [
      "우지 말차",
-     ""
+     "790엔"
     ]
    ],
    "tip": "잘라 주는 컵으로 사면 걸으면서 먹기 편함. 시간이 지나면 사탕옷이 녹으니 바로 먹기",
@@ -5051,7 +5443,15 @@
     "url": "https://commons.wikimedia.org/wiki/File:Candy_apples_in_a_row.jpg",
     "ref": true,
     "cap": "사과사탕"
-   }
+   },
+   "spend": {
+    "any": [
+     680,
+     790
+    ],
+    "basis": "media"
+   },
+   "price": "1인 약 680~790엔 (매체 기준)"
   },
   {
    "id": "F39",
@@ -5067,7 +5467,7 @@
    "pro": "신사이바시 쇼핑 중간에 들르기 좋고 1,000엔 안쪽",
    "con": "저녁 7시(토 8시)에 닫고 품절되면 더 일찍 끝남",
    "hours": "월~금·일 11:00~19:00 / 토 11:00~20:00 (품절 시 종료)",
-   "price": "~999엔",
+   "price": "1인 1,000엔 이하 (매체 기준)",
    "address": "大阪市中央区西心斎橋1-16-17 塚本ビル1F",
    "station": "신사이바시역 7번 출구 도보 4분",
    "tags": [
@@ -5101,6 +5501,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Candy_apples_in_a_row.jpg",
     "ref": true,
     "cap": "사과사탕"
+   },
+   "spend": {
+    "any": [
+     0,
+     1000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -5118,7 +5525,7 @@
    "con": "먹고 갈 자리가 없음. 자료마다 영업시간이 다름",
    "hours": "12:00~21:00 (인스타그램 안내). 食べログ는 11:00~23:00",
    "closed": "부정기",
-   "price": "플레인 690엔, 화이트초코 760엔 (2024년 매장 가격)",
+   "price": "1인 약 690~760엔 (매체 기준) · 2024년 매장 가격",
    "address": "大阪市中央区博労町4-7-5 本町TSビル1F",
    "phone": "06-6210-3709",
    "station": "신사이바시역·혼마치역 도보 7분",
@@ -5161,6 +5568,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Candy_apples_in_a_row.jpg",
     "ref": true,
     "cap": "사과사탕"
+   },
+   "spend": {
+    "any": [
+     690,
+     760
+    ],
+    "basis": "media"
    }
   },
   {
@@ -5211,6 +5625,10 @@
     [
      "OSAKA-INFO",
      "https://osaka-info.jp/spot/daiki-suisan-kaitenzushi-dotombori/"
+    ],
+    [
+     "가격: 구루나비",
+     "https://gurunavi.com/en/kchn600/rst"
     ]
    ],
    "lat": 34.6687,
@@ -5222,7 +5640,19 @@
     "url": "https://commons.wikimedia.org/wiki/File:Kansaifoods_Co.,_Ltd.%E3%80%8C%E5%8A%9B%E4%B8%B8%E3%80%8D%E5%AF%BF%E5%8F%B8.jpg",
     "ref": true,
     "cap": "회전초밥"
-   }
+   },
+   "spend": {
+    "lunch": [
+     1500,
+     1500
+    ],
+    "dinner": [
+     2500,
+     2500
+    ],
+    "basis": "media"
+   },
+   "price": "1인 점심 약 1,500엔, 저녁 약 2,500엔 (매체 기준)"
   },
   {
    "id": "F42",
@@ -5271,6 +5701,10 @@
     [
      "KITTE 오사카점",
      "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101000"
+    ],
+    [
+     "가격: 히토사라",
+     "https://hitosara.com/0031552418/"
     ]
    ],
    "lat": 34.6664,
@@ -5282,7 +5716,19 @@
     "url": "https://commons.wikimedia.org/wiki/File:Various_sushi,_beautiful_October_night_at_midnight.jpg",
     "ref": true,
     "cap": "초밥"
-   }
+   },
+   "spend": {
+    "lunch": [
+     1000,
+     2000
+    ],
+    "dinner": [
+     2000,
+     3000
+    ],
+    "basis": "media"
+   },
+   "price": "1인 점심 약 1,000~2,000엔, 저녁 약 2,000~3,000엔 (매체 기준)"
   },
   {
    "id": "F43",
@@ -5339,7 +5785,19 @@
     "url": "https://commons.wikimedia.org/wiki/File:Kaisendon.jpg",
     "ref": true,
     "cap": "해산물 덮밥"
-   }
+   },
+   "spend": {
+    "lunch": [
+     1000,
+     1500
+    ],
+    "dinner": [
+     4000,
+     5000
+    ],
+    "basis": "media"
+   },
+   "price": "1인 점심 약 1,000~1,500엔, 저녁 약 4,000~5,000엔 (매체 기준)"
   },
   {
    "id": "F44",
@@ -5356,7 +5814,7 @@
    "con": "의자가 없고 오후에 한 번 쉼",
    "hours": "11:00~16:00 (마지막 주문 15:30) / 17:30~23:00 (22:30)",
    "closed": "부정기",
-   "price": "1개 55엔~ (매체 기준)",
+   "price": "1인 약 1,500~3,000엔 (어림) · 초밥 1개 55엔~",
    "address": "大阪市中央区千日前1-9-20 千日前ビル1F",
    "phone": "06-6213-2424",
    "station": "닛폰바시역 도보 4분",
@@ -5396,6 +5854,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sushi_Kanagawa_Japan_(2013).JPG",
     "ref": true,
     "cap": "초밥"
+   },
+   "spend": {
+    "any": [
+     1500,
+     3000
+    ],
+    "basis": "guess"
    }
   },
   {
@@ -5413,7 +5878,7 @@
    "con": "2026년 10월에 가격이 올랐고 저녁에는 붐빔",
    "hours": "11:00~22:00 (매체 기준)",
    "closed": "연중무휴, 정월 휴무 있음",
-   "price": "초밥 한 접시 220엔~",
+   "price": "1인 약 2,000~3,500엔 (어림) · 초밥 한 접시 220엔~",
    "address": "大阪市中央区難波千日前4-21",
    "phone": "06-6632-0366",
    "station": "난바역 도보 6분",
@@ -5456,6 +5921,13 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sushi_Kanagawa_Japan_(2013).JPG",
     "ref": true,
     "cap": "초밥"
+   },
+   "spend": {
+    "any": [
+     2000,
+     3500
+    ],
+    "basis": "guess"
    }
   },
   {
@@ -5473,7 +5945,7 @@
    "con": "전석 흡연 가능이라 담배 냄새가 날 수 있음. 자릿세 1인 399엔",
    "hours": "월~목·일·공휴일 11:30~22:30 / 금·토·공휴일 전날 11:30~23:00",
    "closed": "12/31~1/1 (예약 달력 기준)",
-   "price": "점심 1,500~2,000엔, 저녁 3,000~4,000엔",
+   "price": "1인 점심 약 1,500~2,000엔, 저녁 약 3,000~4,000엔 (매체 기준)",
    "address": "大阪市北区天神橋5-6-7",
    "phone": "06-6882-6698",
    "station": "JR 덴마역 도보 3분, 오기마치역 도보 7분",
@@ -5514,6 +5986,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:241109_Shigaraki_ware_Koga_Shiga_pref_Japan01s3.jpg",
     "ref": true,
     "cap": "회"
+   },
+   "spend": {
+    "lunch": [
+     1500,
+     2000
+    ],
+    "dinner": [
+     3000,
+     4000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -5531,7 +6014,7 @@
    "con": "인기 시간이 지나면 다 팔리기도 함",
    "hours": "24시간 (매장 정보 사이트 기준)",
    "closed": "연중무휴",
-   "price": "225엔 (세금 포함, 2026-09-29 인하)",
+   "price": "1인 약 225~300엔 (1개 · 공식 가격)",
    "station": "에비스초역 약 100m",
    "tags": [
     "로손",
@@ -5582,7 +6065,15 @@
     "cap": "오니기리"
    },
    "lat": 34.65469,
-   "lng": 135.50594
+   "lng": 135.50594,
+   "spend": {
+    "any": [
+     225,
+     300
+    ],
+    "basis": "official",
+    "of": "1개"
+   }
   },
   {
    "id": "F51",
@@ -5632,7 +6123,19 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg",
     "ref": true,
     "cap": "초밥"
-   }
+   },
+   "spend": {
+    "lunch": [
+     500,
+     1000
+    ],
+    "dinner": [
+     3000,
+     4000
+    ],
+    "basis": "media"
+   },
+   "price": "1인 점심 약 500~1,000엔, 저녁 약 3,000~4,000엔 (매체 기준)"
   },
   {
    "id": "F48",
@@ -5649,7 +6152,7 @@
    "con": "국물이 떨어지면 일찍 닫음",
    "hours": "11:00~20:00 (마지막 주문 19:30, 품절 시 종료)",
    "closed": "없음",
-   "price": "평균 1,000엔 (2026-12-21 가격 인상)",
+   "price": "1인 약 1,000엔 (매체 기준) · 2026-12-21 가격 인상",
    "address": "大阪市中央区難波千日前11-6 なんばグランド花月1F",
    "phone": "050-5488-2292",
    "station": "난바역 도보 4분",
@@ -5691,6 +6194,13 @@
     "by": "ja:User:W236",
     "lic": "GFDL",
     "url": "https://commons.wikimedia.org/wiki/File:Namba_Grand_Kagetsu.jpg"
+   },
+   "spend": {
+    "any": [
+     1000,
+     1000
+    ],
+    "basis": "media"
    }
   },
   {
@@ -5708,7 +6218,7 @@
    "con": "서서 먹는 자리라 오래 앉아 있을 수 없음",
    "hours": "10:00~22:00 (마지막 주문은 폐점 30분 전)",
    "closed": "한신백화점 휴무일",
-   "price": "이카야키 187엔, 달걀 넣은 '데라반' 242엔 (매체 기준)",
+   "price": "1인 약 187~242엔 (1장 · 매체 기준)",
    "address": "大阪市北区梅田1-13-13 阪神梅田本店B1F",
    "phone": "06-6345-1201",
    "station": "오사카우메다역(한신) 바로 연결",
@@ -5744,7 +6254,15 @@
     ]
    ],
    "lat": 34.7007,
-   "lng": 135.4975
+   "lng": 135.4975,
+   "spend": {
+    "any": [
+     187,
+     242
+    ],
+    "basis": "media",
+    "of": "1장"
+   }
   },
   {
    "id": "F50",
@@ -5761,7 +6279,7 @@
    "con": "자료마다 영업시간과 가격이 다름",
    "hours": "평일 11:30~19:00 / 토·일·공휴일 9:00~19:00 (매체 기준)",
    "closed": "없음",
-   "price": "믹스주스 약 500엔~",
+   "price": "1인 약 500엔 (1잔 · 매체 기준)",
    "address": "大阪市浪速区恵美須東3-4-15",
    "phone": "06-6645-1303",
    "station": "도부쓰엔마에역 도보 3분",
@@ -5800,6 +6318,14 @@
     "url": "https://commons.wikimedia.org/wiki/File:Mix_juice_001.jpg",
     "ref": true,
     "cap": "믹스주스"
+   },
+   "spend": {
+    "any": [
+     500,
+     500
+    ],
+    "basis": "media",
+    "of": "1잔"
    }
   }
  ],
