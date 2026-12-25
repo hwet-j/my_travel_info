@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.hwetj.travel"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.7.0"
+        versionCode = 9
+        versionName = "1.7.1"
         resourceConfigurations += listOf("ko")
         // 앱이 최신 데이터를 읽어 오는 곳 (기본 브랜치)
         buildConfigField("String", "DATA_BASE_URL", "\"https://raw.githubusercontent.com/hwet-j/my_travel_info/HEAD/data/\"")

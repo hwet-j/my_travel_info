@@ -1,5 +1,11 @@
 package io.github.hwetj.travel.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.saveable.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
@@ -137,7 +143,9 @@ fun TravelApp(vm: TravelViewModel = viewModel()) {
     val dark = isSystemInDarkTheme()
     if (top.detail !is Detail.PlaceD) StatusBarIcons(darkIcons = top.detail !is Detail.CityD && !dark)
 
-    CompositionLocalProvider(LocalNow provides rememberNow()) { Box(Modifier.fillMaxSize()) {
+    CompositionLocalProvider(LocalNow provides rememberNow()) {
+        // 가로로 돌리면 옆으로 오는 시스템 버튼과 카메라 구멍 자리를 비운다
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
         AnimatedContent(
             targetState = top,
             transitionSpec = {
