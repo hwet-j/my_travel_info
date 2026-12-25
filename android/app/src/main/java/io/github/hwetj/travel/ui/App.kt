@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.DateRange
@@ -30,7 +31,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -98,7 +101,13 @@ fun TravelApp(vm: TravelViewModel = viewModel()) {
         if (stack.isNotEmpty()) stack.removeAt(stack.lastIndex) else tab = 0
     }
     val msg = vm.message
-    LaunchedEffect(msg) { if (msg != null) { snack.showSnackbar(msg); vm.consumeMessage() } }
+    LaunchedEffect(msg) { 
+        if (msg != null) {
+            val r = snack.showSnackbar(msg, actionLabel = if (vm.undo != null) "되돌리기" else null, duration = if (vm.undo != null) SnackbarDuration.Long else SnackbarDuration.Short)
+            if (r == SnackbarResult.ActionPerformed) vm.undoLast()
+            vm.consumeMessage()
+        }
+    }
 
     if (data == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -159,7 +168,7 @@ fun TravelApp(vm: TravelViewModel = viewModel()) {
                 }
             }
         }
-        SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+        SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 68.dp))
     }
 }
 

@@ -1,5 +1,6 @@
 package io.github.hwetj.travel.ui
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -41,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -49,6 +51,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.hwetj.travel.data.City
 import io.github.hwetj.travel.data.Place
+import io.github.hwetj.travel.data.PlanStop
+import io.github.hwetj.travel.data.Slot
 import io.github.hwetj.travel.data.TravelData
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -57,6 +61,7 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.CustomZoomButtonsController
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.Polyline
 import java.io.File
 
 /** 도시 지도: OpenStreetMap 위에 장소를 분류 색으로 찍고, 누르면 아래 카드로 보여 준다 */
@@ -71,22 +76,7 @@ fun CityMap(data: TravelData, city: City, nav: Nav, modifier: Modifier = Modifie
 
     Box(modifier.clipToBounds()) {
         AndroidView(
-            factory = { ctx ->
-                Configuration.getInstance().apply {
-                    userAgentValue = ctx.packageName
-                    osmdroidBasePath = File(ctx.filesDir, "osmdroid")
-                    osmdroidTileCache = File(ctx.cacheDir, "osmdroid-tiles")
-                }
-                MapView(ctx).apply {
-                    setTileSource(TileSourceFactory.MAPNIK)
-                    setMultiTouchControls(true)
-                    zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
-                    minZoomLevel = 5.0
-                    maxZoomLevel = 19.0
-                    controller.setZoom(14.0)
-                    mapRef = this
-                }
-            },
+            factory = { ctx -> osmMap(ctx).also { mapRef = it } },
             update = { map ->
                 map.overlays.clear()
                 val density = map.resources.displayMetrics.density
@@ -167,12 +157,75 @@ private fun MapChip(label: String, selected: Boolean, onClick: () -> Unit) {
     )
 }
 
-private fun dot(color: Int, sizePx: Float): Bitmap {
+private fun dot(color: Int, sizePx: Float, label: String = ""): Bitmap {
     val s = sizePx.toInt().coerceAtLeast(8)
     val bmp = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
     val c = Canvas(bmp)
     val p = Paint(Paint.ANTI_ALIAS_FLAG)
     p.color = 0xFFFFFFFF.toInt(); c.drawCircle(s / 2f, s / 2f, s / 2f, p)
-    p.color = color; c.drawCircle(s / 2f, s / 2f, s / 2f - s * 0.16f, p)
+    p.color = color; c.drawCircle(s / 2f, s / 2f, s / 2f - s * (if (label.isEmpty()) 0.16f else 0.08f), p)
+    if (label.isNotEmpty()) {
+        p.color = 0xFFFFFFFF.toInt(); p.textAlign = Paint.Align.CENTER; p.isFakeBoldText = true; p.textSize = s * 0.46f
+        c.drawText(label, s / 2f, s / 2f - (p.ascent() + p.descent()) / 2, p)
+    }
     return bmp
+}
+
+private fun osmMap(ctx: Context): MapView {
+    Configuration.getInstance().apply {
+        userAgentValue = ctx.packageName
+        osmdroidBasePath = File(ctx.filesDir, "osmdroid")
+        osmdroidTileCache = File(ctx.cacheDir, "osmdroid-tiles")
+    }
+    return MapView(ctx).apply {
+        setTileSource(TileSourceFactory.MAPNIK)
+        setMultiTouchControls(true)
+        zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
+        minZoomLevel = 5.0
+        maxZoomLevel = 19.0
+        controller.setZoom(14.0)
+    }
+}
+
+/** 하루 일정을 번호와 선으로 보여 주는 지도. 번호를 누르면 그 항목 편집 */
+@Composable
+fun DayMap(slots: List<Slot>, color: Color, key: String, modifier: Modifier = Modifier, onTap: (PlanStop) -> Unit) {
+    val spots = slots.mapIndexedNotNull { i, x -> x.place?.takeIf { it.lat != null && it.lng != null }?.let { Triple(i + 1, x.stop, GeoPoint(it.lat!!, it.lng!!)) } }
+    if (spots.isEmpty()) { Box(modifier) { EmptyState("지도에 표시할 장소가 없어요", "장소를 추가하면 번호와 선으로 보여요") }; return }
+    var ref by remember { mutableStateOf<MapView?>(null) }
+    val c = color.toArgb()
+    Box(modifier.clipToBounds()) {
+        AndroidView(
+            factory = { ctx -> osmMap(ctx).also { ref = it } },
+            update = { map ->
+                map.overlays.clear()
+                val density = map.resources.displayMetrics.density
+                map.overlays.add(Polyline(map).apply {
+                    setPoints(spots.map { it.third })
+                    outlinePaint.color = c; outlinePaint.alpha = 170; outlinePaint.strokeWidth = 4 * density
+                    infoWindow = null
+                })
+                spots.reversed().forEach { (n, stop, at) ->
+                    map.overlays.add(Marker(map).apply {
+                        position = at
+                        icon = BitmapDrawable(map.resources, dot(c, 32 * density, "$n"))
+                        setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                        setOnMarkerClickListener { _, _ -> onTap(stop); true }
+                    })
+                }
+                map.invalidate()
+            },
+            onRelease = { it.onDetach() },
+            modifier = Modifier.fillMaxSize(),
+        )
+        LaunchedEffect(key, spots.map { it.third }.toSet(), ref) {
+            val map = ref ?: return@LaunchedEffect
+            map.post {
+                if (spots.size == 1) { map.controller.setZoom(16.0); map.controller.setCenter(spots[0].third) }
+                else map.zoomToBoundingBox(BoundingBox.fromGeoPoints(spots.map { it.third }), false, (48 * map.resources.displayMetrics.density).toInt(), 17.0, null)
+            }
+        }
+        Text("선은 순서만 보여 줘요 · © OpenStreetMap contributors", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.align(Alignment.BottomStart).padding(6.dp).background(MaterialTheme.colorScheme.background.copy(alpha = 0.7f)).padding(horizontal = 4.dp))
+    }
 }

@@ -7,9 +7,11 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isDialog
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -106,11 +108,62 @@ class ScreensTest {
         shot("10-plan-day1")
         rule.onNodeWithText("3일차").performClick()
         shot("11-plan-day3")
+        rule.onNode(androidx.compose.ui.test.hasTestTag("day-list"))
+            .performScrollToNode(hasText("우메다 스카이빌딩 공중정원"))
         // 대화상자가 열린 동안에는 Robolectric 이 '한가함' 상태를 못 잡아서 프레임을 직접 넘김
         rule.mainClock.autoAdvance = false
         rule.onNodeWithText("우메다 스카이빌딩 공중정원").performClick()
         repeat(30) { rule.mainClock.advanceTimeByFrame() }
         com.github.takahirom.roborazzi.captureScreenRoboImage("build/shots/12-stop-edit.png")
+    }
+
+    private fun vm(f: (io.github.hwetj.travel.ui.TravelViewModel) -> Unit) = rule.activityRule.scenario.onActivity { a ->
+        f(androidx.lifecycle.ViewModelProvider(a)[io.github.hwetj.travel.ui.TravelViewModel::class.java])
+    }
+
+    /** 일정 편집: 자동 시간, 경고, 끌어서 순서 바꾸기, 가까운 순서, 되돌리기, 지도, 장소 고르기 */
+    @Test fun planEditor() {
+        rule.waitText("여행 노트")
+        rule.onNodeWithText("일정").performClick()
+        var id = ""
+        fun ids(): List<String?> { var r = listOf<String?>(); vm { v -> r = v.plan(id)!!.days[0].stops.map { it.placeId } }; return r }
+        vm { v ->
+            val c = v.data!!.city("japan-osaka")!!
+            val p = v.createPlan("오사카 먹방", c, "2027-01-05", 3); id = p.id
+            fun s(k: String, pid: String, t: String = "", r: Boolean = false, cost: Int = 0) = io.github.hwetj.travel.data.PlanStop(k, t, c.key, pid, "", "", null, r, cost)
+            v.addStops(id, 0, listOf(s("a", "S10"), s("b", "F19"), s("c", "S1"), s("d", "F44", cost = 2000), s("e", "S20"), s("f", "F38", "18:30", true, 800)))
+        }
+        rule.onNodeWithText("오사카 먹방").performClick()
+        rule.waitForIdle(); Thread.sleep(500)
+        shot("21-plan-auto")
+        // 첫 항목의 손잡이를 아래로 끌기
+        val before = ids()
+        rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("끌어서 옮기기"), useUnmergedTree = true).onFirst().performTouchInput {
+            down(center); repeat(24) { moveBy(androidx.compose.ui.geometry.Offset(0f, 14f)); advanceEventTime(16) }; up()
+        }
+        rule.waitForIdle()
+        val after = ids()
+        org.junit.Assert.assertNotEquals(before, after)
+        org.junit.Assert.assertEquals(before.toSet(), after.toSet())
+        org.junit.Assert.assertNotEquals("S10", after[0])
+        shot("22-plan-dragged")
+        rule.onNodeWithText("가까운 순서로").performClick()
+        rule.waitText("되돌리기")
+        val short = ids()
+        org.junit.Assert.assertNotEquals(after, short)
+        org.junit.Assert.assertEquals("F38", short[after.indexOf("F38")])
+        shot("23-plan-short")
+        rule.onNodeWithText("되돌리기").performClick()
+        rule.waitForIdle()
+        org.junit.Assert.assertEquals(after, ids())
+        rule.onNodeWithText("지도").performClick()
+        rule.waitForIdle(); Thread.sleep(300)
+        shot("24-plan-map")
+        rule.onNodeWithText("목록").performClick()
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithText("장소 추가").performClick()
+        repeat(12) { rule.mainClock.advanceTimeBy(200); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(60) }
+        com.github.takahirom.roborazzi.captureScreenRoboImage("build/shots/25-plan-picker.png")
     }
 
     @Test fun tools() {

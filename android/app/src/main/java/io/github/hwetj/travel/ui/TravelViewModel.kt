@@ -25,6 +25,9 @@ import io.github.hwetj.travel.data.RefreshResult
 import io.github.hwetj.travel.data.Repository
 import io.github.hwetj.travel.data.TravelData
 import io.github.hwetj.travel.data.newId
+import io.github.hwetj.travel.data.parseTime
+import io.github.hwetj.travel.data.shortestOrder
+import io.github.hwetj.travel.data.totalDistance
 import io.github.hwetj.travel.data.toPlan
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -102,7 +105,7 @@ class TravelViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun toast(msg: String) { message = msg }
-    fun consumeMessage() { message = null }
+    fun consumeMessage() { message = null; undo = null }
 
     fun toggleStar(key: String) {
         stars = if (key in stars) stars - key else stars + key
@@ -111,7 +114,25 @@ class TravelViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------------- 일정 ----------------
 
+    /** 되돌리기용: 마지막으로 크게 바꾸기 전 상태 */
+    var undo by mutableStateOf<List<Plan>?>(null); private set
+
+    fun undoLast() {
+        val before = undo ?: return
+        savePlans(before)
+        message = null
+    }
+
+    /** 바꾼 뒤 되돌리기 버튼이 있는 알림을 띄운다 */
+    private fun undoable(msg: String, change: () -> Unit) {
+        val before = plans
+        change()
+        undo = before
+        message = msg
+    }
+
     private fun savePlans(new: List<Plan>) {
+        if (undo != null) { undo = null; message = null } // 그 뒤에 또 바꿨으면 되돌리기는 끝
         plans = new.sortedByDescending { it.createdAt }
         planStore.save(plans)
     }
@@ -131,7 +152,15 @@ class TravelViewModel(app: Application) : AndroidViewModel(app) {
         return p
     }
 
-    fun deletePlan(id: String) = savePlans(plans.filter { it.id != id })
+    fun deletePlan(id: String) = undoable("일정을 삭제했어요") { savePlans(plans.filter { it.id != id }) }
+
+    fun copyPlan(id: String): Plan? {
+        val p = plan(id) ?: return null
+        val c = p.copy(id = newId(), title = p.title + " (복사)", createdAt = System.currentTimeMillis(),
+            days = p.days.map { d -> d.copy(stops = d.stops.map { it.copy(id = newId()) }) })
+        savePlans(plans + c)
+        return c
+    }
 
     private fun update(id: String, f: (Plan) -> Plan) = savePlans(plans.map { if (it.id == id) f(it) else it })
 
@@ -146,34 +175,64 @@ class TravelViewModel(app: Application) : AndroidViewModel(app) {
         p.copy(days = p.days.mapIndexed { i, d -> if (i == day) d.copy(title = title) else d })
     }
 
-    fun addStop(id: String, day: Int, stop: PlanStop) = update(id) { p ->
-        p.copy(days = p.days.mapIndexed { i, d -> if (i == day) d.copy(stops = d.stops + stop) else d })
+    private fun editDay(id: String, day: Int, f: (PlanDay) -> PlanDay) = update(id) { p ->
+        p.copy(days = p.days.mapIndexed { i, d -> if (i == day) f(d) else d })
     }
 
-    fun addStops(id: String, day: Int, stops: List<PlanStop>) = update(id) { p ->
-        p.copy(days = p.days.mapIndexed { i, d -> if (i == day) d.copy(stops = d.stops + stops) else d })
+    /** after 다음에 넣는다. 없으면 맨 뒤 */
+    fun addStop(id: String, day: Int, stop: PlanStop, after: String? = null) = editDay(id, day) { d ->
+        val i = d.stops.indexOfFirst { it.id == after }
+        d.copy(stops = if (i < 0) d.stops + stop else d.stops.take(i + 1) + stop + d.stops.drop(i + 1))
     }
 
-    fun editStop(id: String, day: Int, stopId: String, time: String, title: String, memo: String) = update(id) { p ->
-        p.copy(days = p.days.mapIndexed { i, d ->
-            if (i != day) d else d.copy(stops = d.stops.map { s -> if (s.id == stopId) s.copy(time = time, title = title, memo = memo) else s })
-        })
+    fun addStops(id: String, day: Int, stops: List<PlanStop>) = editDay(id, day) { it.copy(stops = it.stops + stops) }
+
+    fun editStop(id: String, day: Int, stop: PlanStop) = editDay(id, day) { d ->
+        d.copy(stops = d.stops.map { if (it.id == stop.id) stop else it })
     }
 
-    fun deleteStop(id: String, day: Int, stopId: String) = update(id) { p ->
-        p.copy(days = p.days.mapIndexed { i, d -> if (i == day) d.copy(stops = d.stops.filter { it.id != stopId }) else d })
+    fun deleteStop(id: String, day: Int, stopId: String) = undoable("일정에서 뺐어요") {
+        editDay(id, day) { d -> d.copy(stops = d.stops.filter { it.id != stopId }) }
     }
 
-    fun moveStop(id: String, day: Int, stopId: String, delta: Int) = update(id) { p ->
-        p.copy(days = p.days.mapIndexed { i, d ->
-            if (i != day) return@mapIndexed d
-            val list = d.stops.toMutableList()
-            val from = list.indexOfFirst { it.id == stopId }
-            val to = from + delta
-            if (from < 0 || to !in list.indices) return@mapIndexed d
-            list.add(to, list.removeAt(from))
-            d.copy(stops = list)
-        })
+    fun setStart(id: String, day: Int, start: String) = editDay(id, day) { it.copy(start = start) }
+
+    fun reorder(id: String, day: Int, ids: List<String>) = editDay(id, day) { d ->
+        val by = d.stops.associateBy { it.id }
+        if (ids.toSet() != by.keys) d else d.copy(stops = ids.map { by.getValue(it) })
+    }
+
+    private fun PlanDay.autoTimes() = copy(stops = stops.map { if (it.reserved) it else it.copy(time = "") })
+
+    /** 예약이 아닌 시간을 지워서 머무는 시간·이동 시간으로 다시 계산되게 한다 */
+    fun autoTimes(id: String, day: Int) = undoable("예약만 두고 시간을 다시 계산했어요") { editDay(id, day) { it.autoTimes() } }
+
+    /** 가까운 순서로 정리. 순서가 바뀌면 예전 시간은 맞지 않으므로 예약만 남긴다 */
+    fun shorten(id: String, day: Int) {
+        val d = plan(id)?.days?.getOrNull(day) ?: return
+        val find = { s: PlanStop -> s.placeId?.let { data?.city(s.cityKey)?.place(it) } }
+        val new = shortestOrder(d.stops, find)
+        if (new == d.stops) { message = "이미 가까운 순서예요"; return }
+        val saved = (totalDistance(d.stops, find) - totalDistance(new, find)) / 1000.0
+        undoable("가까운 순서로 바꿨어요 (직선거리 %.1fkm 줄어듦)".format(saved)) {
+            editDay(id, day) { it.copy(stops = new).autoTimes() }
+        }
+    }
+
+    fun addDay(id: String, after: Int, copy: Boolean) = update(id) { p ->
+        if (p.days.size >= 30) return@update p
+        val src = p.days[after]
+        val new = if (copy) src.copy(stops = src.stops.map { it.copy(id = newId()) }) else PlanDay("", emptyList())
+        p.copy(days = p.days.take(after + 1) + new + p.days.drop(after + 1))
+    }
+
+    fun swapDays(id: String, a: Int, b: Int) = update(id) { p ->
+        if (a !in p.days.indices || b !in p.days.indices) p
+        else p.copy(days = p.days.toMutableList().also { val t = it[a]; it[a] = it[b]; it[b] = t })
+    }
+
+    fun deleteDay(id: String, day: Int) = undoable("${day + 1}일차를 삭제했어요") {
+        update(id) { p -> if (p.days.size <= 1) p else p.copy(days = p.days.filterIndexed { i, _ -> i != day }) }
     }
 
     /** 다른 날로 옮기기 */
@@ -188,11 +247,10 @@ class TravelViewModel(app: Application) : AndroidViewModel(app) {
         })
     }
 
-    /** 시간순 정렬 (시간이 빈 항목은 뒤로) */
-    fun sortDayByTime(id: String, day: Int) = update(id) { p ->
-        p.copy(days = p.days.mapIndexed { i, d ->
-            if (i == day) d.copy(stops = d.stops.sortedWith(compareBy({ it.time.isBlank() }, { it.time }))) else d
-        })
+    /** 정한 시간 순서로 정렬. 시간이 자동인 항목은 바로 앞 항목을 따라다닌다 */
+    fun sortDayByTime(id: String, day: Int) = editDay(id, day) { d ->
+        var last = parseTime(d.start) ?: 0
+        d.copy(stops = d.stops.map { s -> parseTime(s.time)?.let { last = it }; last to s }.sortedBy { it.first }.map { it.second })
     }
 
     // ---------------- 환율 ----------------

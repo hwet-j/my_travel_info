@@ -21,7 +21,7 @@ data class Plan(
     val stopCount: Int get() = days.sumOf { it.stops.size }
 }
 
-data class PlanDay(val title: String, val stops: List<PlanStop>)
+data class PlanDay(val title: String, val stops: List<PlanStop>, val start: String = DEFAULT_START)
 
 data class PlanStop(
     val id: String,
@@ -30,6 +30,9 @@ data class PlanStop(
     val placeId: String?, // null 이면 직접 적은 항목 (이동, 체크인 등)
     val title: String,
     val memo: String,
+    val stayMin: Int? = null, // null 이면 장소 정보의 머무는 시간
+    val reserved: Boolean = false, // 예약: 순서 정리·시간 자동 계산에서 건드리지 않음
+    val cost: Int = 0, // 엔
 )
 
 fun newId(): String = UUID.randomUUID().toString().take(8)
@@ -56,12 +59,15 @@ class PlanStore(context: Context) {
         put("days", JSONArray().apply {
             p.days.forEach { d ->
                 put(JSONObject().apply {
-                    put("title", d.title)
+                    put("title", d.title); put("start", d.start)
                     put("stops", JSONArray().apply {
                         d.stops.forEach { s ->
                             put(JSONObject().apply {
                                 put("id", s.id); put("time", s.time); put("cityKey", s.cityKey)
                                 put("placeId", s.placeId ?: JSONObject.NULL); put("title", s.title); put("memo", s.memo)
+                                s.stayMin?.let { put("stayMin", it) }
+                                if (s.reserved) put("reserved", true)
+                                if (s.cost > 0) put("cost", s.cost)
                             })
                         }
                     })
@@ -84,8 +90,9 @@ class PlanStore(context: Context) {
                         s.optString("id"), s.optString("time"), s.optString("cityKey"),
                         if (s.isNull("placeId")) null else s.optString("placeId"),
                         s.optString("title"), s.optString("memo"),
+                        if (s.has("stayMin")) s.optInt("stayMin") else null, s.optBoolean("reserved"), s.optInt("cost"),
                     )
-                })
+                }, d.optString("start").ifEmpty { DEFAULT_START })
             },
         )
     }
