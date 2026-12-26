@@ -12,7 +12,7 @@
 | 1.1.0 | (교체됨) | 2026-12-14 | 일정 만들기·편집, 메뉴·역·키워드 검색, 지도, 근처 장소, 환율·체크리스트 |
 | 1.0.0 | (교체됨) | 2026-12-14 | 첫 버전 |
 
-지난 버전은 1.7.1부터 [Releases](https://github.com/hwet-j/my_travel_info/releases)에서 받을 수 있습니다. 새 APK를 푸시하면 `.github/workflows/release.yml`이 위 표의 "바뀐 점"과 함께 자동으로 등록합니다. 그래서 APK를 바꿀 때 `versionName`과 이 표를 같이 고쳐야 합니다.
+지난 버전은 1.7.1부터 [Releases](https://github.com/hwet-j/my_travel_info/releases)에서 받을 수 있습니다. 새 APK를 푸시하면 `.github/workflows/release.yml`이 위 표의 "바뀐 점"과 함께 자동으로 등록합니다. 그래서 APK를 바꿀 때 `versionName`과 이 표를 같이 고쳐야 합니다. 저장소 비밀 값 `RELEASE_TOKEN`(이 저장소의 Contents 쓰기 권한만 있는 토큰)이 있으면 저장소 주인 이름으로 등록됩니다.
 
 ## 설치
 1. 휴대폰에서 위 링크를 열어 APK를 내려받습니다.
